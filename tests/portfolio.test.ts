@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { existsSync } from 'node:fs'
 import { projects, profile } from '../src/data/portfolio'
 import { filterProjects, normalizeCategory, normalizeType } from '../src/composables/projectFilters'
 
@@ -40,8 +41,11 @@ describe('honest public content', () => {
       }
     }
   })
-  it('does not expose the original private CV through a placeholder download', () => {
-    expect(profile.cvUrl).toBeNull()
+  it('only offers CV downloads for a PDF present in the public directory', () => {
+    if (profile.cvUrl) {
+      expect(profile.cvUrl).toMatch(/^\/cv\/[^/]+\.pdf$/i)
+      expect(existsSync(new URL(`../public${profile.cvUrl}`, import.meta.url))).toBe(true)
+    }
     expect(profile.github).toBe('https://github.com/Nyein-Changithub')
   })
 })

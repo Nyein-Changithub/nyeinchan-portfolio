@@ -1,13 +1,15 @@
 import type { Project } from '../types/portfolio'
 
+declare const __PUBLIC_CV_URL__: string | null
+
 export const profile = {
   name: 'Nyein Chan Aung',
   role: 'Backend & Mobile Application Developer',
   location: 'Yangon, Myanmar',
   email: 'nyeinchanos400@gmail.com',
   github: 'https://github.com/Nyein-Changithub',
-  // Set only after placing a reviewed, public-safe PDF in public/cv/.
-  cvUrl: null as string | null,
+  // Build-time detection; no link is shown until a public-safe PDF exists.
+  cvUrl: typeof __PUBLIC_CV_URL__ === 'undefined' ? null : __PUBLIC_CV_URL__,
 }
 
 export const strengths = [
@@ -107,6 +109,8 @@ export const experience = [
   },
 ]
 
+// Add verified public URLs to repository/liveDemo when available. Keep planned
+// work marked Planned until implementation is actually complete.
 export const projects: Project[] = [
   {
     slug: 'telemedicine-workflows',

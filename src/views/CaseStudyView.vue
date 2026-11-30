@@ -111,8 +111,7 @@ watch(
           </p>
           <ol class="overview-list">
             <li v-for="(item, index) in project.overview" :key="item">
-              <span>{{ String(index + 1).padStart(2, '0') }}</span
-              >{{ item }}
+              <span>{{ String(index + 1).padStart(2, '0') }}</span>{{ item }}
             </li>
           </ol>
         </section>
@@ -120,7 +119,9 @@ watch(
           <p class="eyebrow">04 / TECHNICAL SCOPE</p>
           <h2>
             {{
-              project.type === 'demo' ? 'Approaches to investigate.' : 'What the CV establishes.'
+              project.type === 'demo'
+                ? 'Approaches to investigate.'
+                : 'Technical contribution & boundaries.'
             }}
           </h2>
           <p v-if="project.type !== 'demo'">
@@ -173,6 +174,13 @@ watch(
               >Live demo <AppIcon name="arrow"
             /></a>
           </div>
+          <p v-if="!project.repository" class="repository-note">
+            {{
+              project.type === 'demo'
+                ? 'No public repository yet. This demo is planned and has not been built.'
+                : 'No public source repository is linked for this professional contribution.'
+            }}
+          </p>
           <div v-if="project.publicReferences.length" class="public-references">
             <h3>Public product references</h3>
             <p>

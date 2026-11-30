@@ -6,6 +6,7 @@ import SystemSketch from '../components/SystemSketch.vue'
 import ProjectCard from '../components/ProjectCard.vue'
 import ProjectFilters from '../components/ProjectFilters.vue'
 import ContactSection from '../components/ContactSection.vue'
+import CvLinks from '../components/CvLinks.vue'
 import { experience, profile, projects, standards, strengths } from '../data/portfolio'
 import { filterProjects, type CategoryFilter } from '../composables/projectFilters'
 const category = ref<CategoryFilter>('all')
@@ -39,12 +40,10 @@ const selected = computed(() =>
           rel="noopener noreferrer"
           class="button button-light"
           ><AppIcon name="github" :size="17" />GitHub</a
-        ><a v-if="profile.cvUrl" :href="profile.cvUrl" class="hero-cv" download
-          >Download CV <AppIcon name="download" :size="15" /></a
-        ><a v-else :href="`mailto:${profile.email}?subject=CV%20request`" class="hero-cv"
-          >Request CV <AppIcon name="arrow" :size="15"
-        /></a>
+        >
       </div>
+      <CvLinks />
+      <a :href="`mailto:${profile.email}`" class="hero-email">{{ profile.email }}</a>
       <div class="hero-location">
         <AppIcon name="location" :size="14" />Based in Yangon, Myanmar <span>·</span
         ><RouterLink to="/#contact">Let's connect <AppIcon name="arrow" :size="13" /></RouterLink>
@@ -107,7 +106,7 @@ const selected = computed(() =>
           number="02"
           eyebrow="SELECTED WORK"
           title="Real workflows. Considered contributions."
-          description="A closer look at the systems I've contributed to, and the work I owned."
+          description="Laravel backends, Flutter applications, and integrations—with my contribution and project status explained."
         /><RouterLink to="/work" class="text-link all-work"
           >View all work <AppIcon name="arrow"
         /></RouterLink>
@@ -178,8 +177,9 @@ const selected = computed(() =>
         <article v-for="item in experience" :key="item.title">
           <span class="timeline-dot" :class="{ current: item.current }"></span>
           <div class="timeline-meta">
-            <span>{{ item.period }}</span
-            ><span v-if="item.current" class="current-badge">CURRENT IN CV</span>
+            <span>{{ item.period }}</span><span v-if="item.current" class="current-badge"
+              >CURRENT IN CV</span
+            >
           </div>
           <h3>{{ item.title }}</h3>
           <p class="timeline-org">{{ item.organization }}</p>

@@ -17,14 +17,15 @@ defineProps<{ project: Project; index: number; featured?: boolean }>()
     >
     <div class="project-content">
       <div class="project-meta">
-        <span>{{ project.domain }}</span
-        ><span class="project-status" :class="{ 'is-planned': project.type === 'demo' }">{{
-          project.type === 'demo' ? 'Planned demo' : 'Professional work'
-        }}</span>
+        <span>{{ project.domain }}</span><span
+          class="project-status"
+          :class="{ 'is-planned': project.type === 'demo' }"
+          >{{ project.type === 'demo' ? 'Planned · not built' : project.status }}</span
+        >
       </div>
       <h3>
         <RouterLink :to="`/work/${project.slug}`"
-          >{{ project.shortTitle }}<AppIcon name="arrow" :size="22"
+          >{{ project.title }}<AppIcon name="arrow" :size="22"
         /></RouterLink>
       </h3>
       <p>{{ project.summary }}</p>

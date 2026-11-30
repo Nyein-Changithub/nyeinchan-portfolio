@@ -43,13 +43,15 @@ The original CV is intentionally not copied into the public directory. To enable
 
 1. Prepare a public-safe PDF with the contact information you want to share.
 2. Put it in `public/cv/nyein-chan-aung-cv.pdf`.
-3. Set `profile.cvUrl` in `src/data/portfolio.ts` to `/cv/nyein-chan-aung-cv.pdf`.
+3. Rebuild or redeploy. Restart Vite if developing locally. `vite.config.ts` detects the PDF automatically.
 
-Until then, both CV actions compose a CV request via email. The public profile contains city, email, and GitHub, not phone numbers or a detailed home address.
+The preferred filename wins; a single differently named PDF also works. Multiple PDFs without the preferred filename leave the request fallback enabled. No network probe is used, so Vercel’s SPA fallback cannot be mistaken for a PDF.
+
+Until then, Request CV links to the contact section, where visitors can copy the address, compose an email, or open Gmail. With a PDF present, View CV opens it in a new tab and Download CV uses a direct same-origin download link. The public profile contains city, email, and GitHub, not phone numbers or a detailed home address.
 
 ### Contact behavior
 
-The form validates name, email, and message in the browser, then opens a `mailto:` draft in the visitor's configured email app. It never claims that an email was sent. The site has no submission endpoint and stores no messages. A copy-email button and direct email link are available as fallbacks. To add actual form delivery later, connect an appropriate service and implement server-side validation, abuse protection, and honest error states.
+The form validates name, email, and message in the browser, then opens a `mailto:` draft in the visitor's configured email app. It never claims that an email was sent. The site has no submission endpoint and stores no messages. A copy-email button, direct email link, copy-draft button, and browser Gmail composer are available as fallbacks. Clipboard failures show manual-copy instructions and a selectable draft. Feedback never claims delivery, and form contents remain available after composing or copying. Gmail receives draft fields only when the visitor follows its link and may require sign-in. To add actual form delivery later, connect an appropriate service and implement server-side validation, abuse protection, and honest error states.
 
 ## Vercel deployment
 
@@ -75,3 +77,23 @@ DM Sans and Manrope variable fonts are bundled locally through Fontsource with s
 ## မြန်မာလို အကျဉ်း
 
 Content ပြင်ရန် `src/data/portfolio.ts` ကို အသုံးပြုပါ။ CV မှာ မဖော်ပြထားတဲ့ technical အသေးစိတ်တွေကို ခန့်မှန်းမရေးထားပါဘူး။ Demo ကို planned အဖြစ်သာပြထားပါတယ်။ Contact form က email app ဖွင့်ပေးတာဖြစ်ပြီး website ကနေ message တိုက်ရိုက်မပို့ပါဘူး။ Public CV မထည့်ရသေးသ၍ “Request CV” action ကို ပြထားပါတယ်။
+
+## Recruiter readiness
+
+Primary prose is 16px with 1.65 line height; labels and diagram captions have a
+12px minimum across breakpoints. Cards name the actual projects and show their
+CV-reported status. Professional contributions are separate from planned work.
+The hero and contact section expose GitHub, direct email, and shared CV actions.
+
+Before making stronger mid/senior claims, supply evidence: a public-safe CV,
+verified repository URLs, and a concrete engineering decision from actual work
+(problem, personal responsibility, alternatives, tradeoff, verification, result).
+Add measurements only when documented. The original CV is not in this checkout;
+this refinement preserves the existing CV-based content rather than independently
+verifying it. Ongoing employment and project status still need current confirmation.
+
+Set each project's `repository` / `liveDemo` in `src/data/portfolio.ts` only when
+the public URL exists. A repository containing a plan does not mean the demo is
+built: update status, evidence, and contributions together when implementation is
+verified. Do not publish employer code. This local refinement does not deploy to
+Vercel; push the reviewed changes through the existing deployment workflow.

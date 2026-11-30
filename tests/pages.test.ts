@@ -3,6 +3,7 @@ import { renderToString } from 'vue/server-renderer'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from '../src/App.vue'
+import { profile } from '../src/data/portfolio'
 import HomeView from '../src/views/HomeView.vue'
 import WorkView from '../src/views/WorkView.vue'
 import CaseStudyView from '../src/views/CaseStudyView.vue'
@@ -26,16 +27,31 @@ async function renderPage(path: string) {
   return renderToString(app)
 }
 
-afterEach(() => vi.unstubAllGlobals())
+const originalCvUrl = profile.cvUrl
+afterEach(() => {
+  profile.cvUrl = originalCvUrl
+  vi.unstubAllGlobals()
+})
 
 describe('public page rendering', () => {
   it('shows professional featured work and honest contact/CV actions on the homepage', async () => {
+    profile.cvUrl = null
     const html = await renderPage('/')
     expect(html).toContain('Backend &amp; Mobile Application Developer')
     expect(html).toContain('Request CV')
     expect(html).toContain('Compose email')
     expect(html).toContain('Nothing is submitted or stored')
     expect(html).not.toContain('/work/booking-consistency-demo')
+  })
+
+  it('offers direct view and download links when a public CV is configured', async () => {
+    profile.cvUrl = '/cv/nyein-chan-aung-cv.pdf'
+    const html = await renderPage('/')
+    expect(html).toContain('View CV (PDF)')
+    expect(html).toContain('Download CV')
+    expect(html).toContain('href="/cv/nyein-chan-aung-cv.pdf"')
+    expect(html).toContain('download')
+    expect(html).not.toContain('Request CV')
   })
 
   it('renders the empty state for a shared mobile/demo filter combination', async () => {

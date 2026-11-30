@@ -1,39 +1,63 @@
 <script setup lang="ts">
-import { computed, onUnmounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import AppIcon from './AppIcon.vue'
+import CvLinks from './CvLinks.vue'
 import { profile } from '../data/portfolio'
 const name = ref('')
 const email = ref('')
 const message = ref('')
 const feedback = ref('')
-let timer: ReturnType<typeof setTimeout> | undefined
+const emailFeedback = ref('')
+const manualDraft = ref('')
+const form = ref<HTMLFormElement | null>(null)
+const subject = computed(
+  () => `Portfolio enquiry${name.value.trim() ? ` from ${name.value.trim()}` : ''}`,
+)
+const body = computed(
+  () => `Name: ${name.value.trim()}\nReply email: ${email.value.trim()}\n\n${message.value.trim()}`,
+)
 const mailUrl = computed(
   () =>
-    `mailto:${profile.email}?subject=${encodeURIComponent(`Portfolio enquiry${name.value.trim() ? ` from ${name.value.trim()}` : ''}`)}&body=${encodeURIComponent(`Name: ${name.value.trim()}\nReply email: ${email.value.trim()}\n\n${message.value.trim()}`)}`,
+    `mailto:${profile.email}?subject=${encodeURIComponent(subject.value)}&body=${encodeURIComponent(body.value)}`,
 )
-function compose() {
+const gmailUrl = computed(
+  () =>
+    `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent(subject.value)}&body=${encodeURIComponent(body.value)}`,
+)
+function validDraft() {
+  if (!form.value?.reportValidity()) return false
   if (!name.value.trim() || !message.value.trim()) {
-    feedback.value = 'Please add your name and a message before composing your email.'
-    return
+    feedback.value = 'Please add your name and a message; spaces alone are not enough.'
+    return false
   }
-  clearTimeout(timer)
+  return true
+}
+function compose() {
+  if (!validDraft()) return
   window.location.href = mailUrl.value
   feedback.value =
-    'Your email app was requested. Review and send your message there. If it did not open, use the email address on the left.'
+    'Email app requested. Your message has not been sent. If no app opens, copy the draft or open Gmail below.'
 }
 async function copyEmail() {
   try {
     await navigator.clipboard.writeText(profile.email)
-    feedback.value = 'Email address copied.'
+    emailFeedback.value = 'Email address copied. Paste it into your preferred email service.'
   } catch {
-    feedback.value = `Copy this address: ${profile.email}`
+    emailFeedback.value = `Clipboard unavailable. Select and copy the address above: ${profile.email}`
   }
-  clearTimeout(timer)
-  timer = setTimeout(() => {
-    feedback.value = ''
-  }, 8000)
 }
-onUnmounted(() => clearTimeout(timer))
+async function copyDraft() {
+  if (!validDraft()) return
+  const draft = `To: ${profile.email}\nSubject: ${subject.value}\n\n${body.value}`
+  try {
+    await navigator.clipboard.writeText(draft)
+    manualDraft.value = ''
+    feedback.value = 'Draft copied. Paste it into any email service, review it, then send.'
+  } catch {
+    manualDraft.value = draft
+    feedback.value = 'Clipboard unavailable. Select and copy your draft below.'
+  }
+}
 </script>
 <template>
   <section id="contact" class="contact-section">
@@ -54,12 +78,17 @@ onUnmounted(() => clearTimeout(timer))
             ><AppIcon name="github" :size="16" />GitHub <AppIcon name="arrow" :size="14"
           /></a>
         </div>
+        <p class="contact-feedback" role="status" aria-live="polite">{{ emailFeedback }}</p>
+        <CvLinks request-via-email />
+        <p class="contact-help">
+          No email app? Copy the address and use any email service. You can also request my CV here.
+        </p>
         <span class="contact-location"
           ><AppIcon name="location" :size="15" />{{ profile.location }}
           <span>· UTC +06:30</span></span
         >
       </div>
-      <form class="contact-form" @submit.prevent="compose">
+      <form ref="form" class="contact-form" @submit.prevent="compose">
         <div class="form-topline">
           <span>START A CONVERSATION</span><AppIcon name="mail" :size="19" />
         </div>
@@ -84,7 +113,7 @@ onUnmounted(() => clearTimeout(timer))
           /></label>
         </div>
         <label
-          >What are you working on?<textarea
+          >Role or project details<textarea
             v-model="message"
             name="message"
             placeholder="A little about the role, team, or project…"
@@ -95,10 +124,28 @@ onUnmounted(() => clearTimeout(timer))
         ><button type="submit" class="button button-dark">
           Compose email <AppIcon name="arrow" :size="17" />
         </button>
+        <div class="draft-actions">
+          <button type="button" class="button button-light" @click="copyDraft">
+            Copy email draft <AppIcon name="copy" :size="16" />
+          </button>
+          <a :href="gmailUrl" target="_blank" rel="noopener noreferrer" class="text-link"
+            >Open Gmail <AppIcon name="arrow" :size="16"
+          /></a>
+        </div>
         <p class="form-note">
-          Opens your email app. Nothing is submitted or stored on this website.
+          Compose email opens your email app; Gmail opens a browser draft and may require sign-in.
+          Review and send there. Nothing is submitted or stored on this website.
         </p>
         <p class="contact-feedback" role="status" aria-live="polite">{{ feedback }}</p>
+        <label v-if="manualDraft" class="manual-draft"
+          >Your draft — select and copy
+          <textarea
+            :value="manualDraft"
+            readonly
+            rows="8"
+            @focus="($event.target as HTMLTextAreaElement).select()"
+          ></textarea>
+        </label>
       </form>
     </div>
   </section>
