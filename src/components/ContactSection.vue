@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import AppIcon from './AppIcon.vue'
 import CvLinks from './CvLinks.vue'
 import { profile } from '../data/portfolio'
@@ -10,6 +10,15 @@ const feedback = ref('')
 const emailFeedback = ref('')
 const manualDraft = ref('')
 const form = ref<HTMLFormElement | null>(null)
+const emailCopied = ref(false)
+const draftCopied = ref(false)
+const copyingEmail = ref(false)
+const copyingDraft = ref(false)
+watch([name, email, message], () => {
+  draftCopied.value = false
+  manualDraft.value = ''
+  feedback.value = ''
+})
 const subject = computed(
   () => `Portfolio enquiry${name.value.trim() ? ` from ${name.value.trim()}` : ''}`,
 )
@@ -39,23 +48,33 @@ function compose() {
     'Email app requested. Your message has not been sent. If no app opens, copy the draft or open Gmail below.'
 }
 async function copyEmail() {
+  copyingEmail.value = true
+  emailCopied.value = false
   try {
     await navigator.clipboard.writeText(profile.email)
+    emailCopied.value = true
     emailFeedback.value = 'Email address copied. Paste it into your preferred email service.'
   } catch {
     emailFeedback.value = `Clipboard unavailable. Select and copy the address above: ${profile.email}`
+  } finally {
+    copyingEmail.value = false
   }
 }
 async function copyDraft() {
   if (!validDraft()) return
+  copyingDraft.value = true
+  draftCopied.value = false
   const draft = `To: ${profile.email}\nSubject: ${subject.value}\n\n${body.value}`
   try {
     await navigator.clipboard.writeText(draft)
     manualDraft.value = ''
+    draftCopied.value = true
     feedback.value = 'Draft copied. Paste it into any email service, review it, then send.'
   } catch {
     manualDraft.value = draft
     feedback.value = 'Clipboard unavailable. Select and copy your draft below.'
+  } finally {
+    copyingDraft.value = false
   }
 }
 </script>
@@ -73,7 +92,15 @@ async function copyDraft() {
           >{{ profile.email }}<AppIcon name="arrow" :size="21"
         /></a>
         <div class="contact-actions">
-          <button @click="copyEmail"><AppIcon name="copy" :size="15" />Copy email</button
+          <button
+            type="button"
+            :disabled="copyingEmail"
+            :aria-busy="copyingEmail"
+            @click="copyEmail"
+          >
+            <AppIcon :name="emailCopied ? 'check' : 'copy'" :size="15" />{{
+              copyingEmail ? 'Copying…' : emailCopied ? 'Email copied' : 'Copy email'
+            }}</button
           ><a :href="profile.github" target="_blank" rel="noopener noreferrer"
             ><AppIcon name="github" :size="16" />GitHub <AppIcon name="arrow" :size="14"
           /></a>
@@ -125,10 +152,25 @@ async function copyDraft() {
           Compose email <AppIcon name="arrow" :size="17" />
         </button>
         <div class="draft-actions">
-          <button type="button" class="button button-light" @click="copyDraft">
-            Copy email draft <AppIcon name="copy" :size="16" />
+          <button
+            type="button"
+            class="button button-light"
+            :disabled="copyingDraft"
+            :aria-busy="copyingDraft"
+            @click="copyDraft"
+          >
+            {{ copyingDraft ? 'Copying…' : draftCopied ? 'Draft copied' : 'Copy email draft' }}
+            <AppIcon :name="draftCopied ? 'check' : 'copy'" :size="16" />
           </button>
-          <a :href="gmailUrl" target="_blank" rel="noopener noreferrer" class="text-link"
+          <a
+            :href="gmailUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-link"
+            @click="
+              feedback =
+                'Gmail draft requested in a new tab. Sign in if needed, then review and send. Your message has not been sent.'
+            "
             >Open Gmail <AppIcon name="arrow" :size="16"
           /></a>
         </div>

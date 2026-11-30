@@ -3364,3 +3364,105 @@ section[id] {
     gap: 8px;
   }
 }
+
+/* Compact desktop hero without reducing reading or touch-target sizes. */
+@media (min-width: 1001px) {
+  .hero {
+    padding-top: 36px;
+    padding-bottom: 40px;
+  }
+  .hero-eyebrow {
+    margin-bottom: 16px;
+  }
+  .hero-name {
+    margin-bottom: 8px;
+  }
+  .hero h2 {
+    margin-top: 16px;
+  }
+  .hero-description {
+    margin-top: 10px;
+  }
+  .hero-actions {
+    margin-top: 20px;
+  }
+  .hero-copy > .cv-links {
+    margin-top: 8px;
+  }
+  .hero-location {
+    margin-top: 10px;
+  }
+}
+@media (min-width: 1001px) and (max-height: 800px) {
+  .hero h1 {
+    font-size: clamp(48px, 4.5vw, 64px);
+  }
+}
+
+/* Keep the transport caption below the rotated ticket, in normal flow. */
+.sketch-transport.compact {
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 32px;
+}
+.project-visual > .sketch-transport.compact {
+  height: auto;
+  min-height: 250px;
+}
+.case-visual > .sketch-transport.compact {
+  height: auto;
+  min-height: 300px;
+}
+.sketch-transport .mini-ticket {
+  flex-shrink: 0;
+}
+.sketch-transport .transport-caption {
+  position: static;
+  flex-shrink: 0;
+  line-height: 1.6;
+}
+
+.eyebrow,
+.hero-eyebrow,
+.case-header > .eyebrow,
+.visual-caption,
+.current-badge,
+.project-status,
+.form-topline {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: #53634f;
+}
+.contact-feedback:not(:empty),
+.cv-feedback:not(:empty) {
+  padding: 12px 14px;
+  border: 1px solid #b5c8af;
+  border-radius: 6px;
+  background: #e7efdf;
+  color: #284f3e;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.cv-feedback {
+  flex-basis: 100%;
+  margin: 0;
+}
+.cv-feedback:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+.contact-actions > button {
+  color: inherit;
+}
+.draft-actions > .button,
+.contact-actions > button {
+  min-height: 44px;
+}

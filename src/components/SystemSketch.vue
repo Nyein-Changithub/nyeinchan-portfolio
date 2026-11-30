@@ -61,7 +61,7 @@ defineProps<{
           <span>Flutter application</span><span>API → App → Release</span>
         </div>
       </div>
-      <span class="visual-caption">CONCEPTUAL WORKFLOW</span>
+      <span class="visual-caption transport-caption">CONCEPTUAL WORKFLOW</span>
     </template>
     <template v-else-if="variant === 'hotel'">
       <div class="mini-integration">
