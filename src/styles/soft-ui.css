@@ -271,6 +271,37 @@ body {
   border-radius: 14px;
   --button-tone: var(--accent-text);
 }
+.feedback-notice:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.feedback-notice > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.feedback-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--accent-border);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+}
+.feedback-dismiss:is(:hover, :focus-visible) {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+.feedback-dismiss:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
 .button:nth-child(3n + 2) {
   --button-tone: var(--cyan);
 }
@@ -307,7 +338,9 @@ body {
   color: var(--button-tone);
   border-color: var(--button-tone);
   background: color-mix(in srgb, var(--button-tone) 12%, var(--surface));
-  box-shadow: var(--shadow-inset), 0 0 18px color-mix(in srgb, var(--button-tone) 22%, transparent);
+  box-shadow:
+    var(--shadow-inset),
+    0 0 18px color-mix(in srgb, var(--button-tone) 22%, transparent);
 }
 :is(.button, .header-hire):focus-visible {
   outline: 2px solid var(--cyan);
@@ -318,16 +351,24 @@ body {
     color: var(--button-tone);
     border-color: var(--button-tone);
     background: color-mix(in srgb, var(--button-tone) 10%, var(--surface));
-    box-shadow: var(--shadow-raised-small), 0 0 20px color-mix(in srgb, var(--button-tone) 24%, transparent);
+    box-shadow:
+      var(--shadow-raised-small),
+      0 0 20px color-mix(in srgb, var(--button-tone) 24%, transparent);
   }
   :is(.button-dark, .header-contact.header-hire):hover {
-    box-shadow: var(--shadow-raised-small), 0 0 22px rgb(var(--cyan-glow) / 28%);
+    box-shadow:
+      var(--shadow-raised-small),
+      0 0 22px rgb(var(--cyan-glow) / 28%);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-motion='on'] :is(.button, .header-hire) {
-    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease,
-      box-shadow 180ms ease, transform 180ms ease;
+    transition:
+      color 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
   }
   @media (hover: hover) and (pointer: fine) {
     [data-motion='on'] :is(.button, .header-hire):hover {

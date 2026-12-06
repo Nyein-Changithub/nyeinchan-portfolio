@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { profile } from '../data/portfolio'
 import AppIcon from './AppIcon.vue'
+import FeedbackNotice from './FeedbackNotice.vue'
 import { useTransientFeedback } from '../composables/transientFeedback'
 defineProps<{ requestViaEmail?: boolean; prominent?: boolean; requestOnly?: boolean }>()
-const { feedback, showFeedback } = useTransientFeedback()
+const { feedback, showFeedback, dismissFeedback } = useTransientFeedback()
 </script>
 
 <template>
@@ -55,6 +56,6 @@ const { feedback, showFeedback } = useTransientFeedback()
     <RouterLink v-else to="/#contact" :class="prominent ? 'button button-light' : 'text-link'">
       Request CV <AppIcon name="arrow" :size="16" />
     </RouterLink>
-    <p class="cv-feedback" role="status" aria-live="polite">{{ feedback }}</p>
+    <FeedbackNotice class="cv-feedback" :message="feedback" @dismiss="dismissFeedback" />
   </div>
 </template>

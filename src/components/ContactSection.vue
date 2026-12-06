@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import AppIcon from './AppIcon.vue'
 import CvLinks from './CvLinks.vue'
+import FeedbackNotice from './FeedbackNotice.vue'
 import { profile } from '../data/portfolio'
 import { useTransientFeedback } from '../composables/transientFeedback'
 const name = ref('')
@@ -11,10 +12,14 @@ const manualDraft = ref('')
 const form = ref<HTMLFormElement | null>(null)
 const emailCopied = ref(false)
 const draftCopied = ref(false)
-const { feedback, showFeedback, clearFeedback } = useTransientFeedback(() => {
+const { feedback, showFeedback, clearFeedback, dismissFeedback } = useTransientFeedback(() => {
   draftCopied.value = false
 })
-const { feedback: emailFeedback, showFeedback: showEmailFeedback } = useTransientFeedback(() => {
+const {
+  feedback: emailFeedback,
+  showFeedback: showEmailFeedback,
+  dismissFeedback: dismissEmailFeedback,
+} = useTransientFeedback(() => {
   emailCopied.value = false
 })
 const copyingEmail = ref(false)
@@ -155,7 +160,11 @@ async function copyDraft() {
             }}
           </button>
         </div>
-        <p class="contact-feedback" role="status" aria-live="polite">{{ emailFeedback }}</p>
+        <FeedbackNotice
+          class="contact-feedback"
+          :message="emailFeedback"
+          @dismiss="dismissEmailFeedback"
+        />
         <details class="contact-composer">
           <summary>Write a message instead <AppIcon name="chevron" :size="16" /></summary>
           <form ref="form" class="contact-form" @submit.prevent="compose">
@@ -211,8 +220,9 @@ async function copyDraft() {
                 rel="noopener noreferrer"
                 class="text-link"
                 @click="
-                  feedback =
-                    'Gmail draft requested in a new tab. Sign in if needed, then review and send. Your message has not been sent.'
+                  showFeedback(
+                    'Gmail draft requested in a new tab. Sign in if needed, then review and send. Your message has not been sent.',
+                  )
                 "
                 >Open Gmail <AppIcon name="arrow" :size="16"
               /></a>
@@ -221,7 +231,11 @@ async function copyDraft() {
               Compose email opens your email app; Gmail opens a browser draft and may require
               sign-in. Review and send there. Nothing is submitted or stored on this website.
             </p>
-            <p class="contact-feedback" role="status" aria-live="polite">{{ feedback }}</p>
+            <FeedbackNotice
+              class="contact-feedback"
+              :message="feedback"
+              @dismiss="dismissFeedback"
+            />
             <label v-if="manualDraft" class="manual-draft"
               >Your draft — select and copy
               <textarea

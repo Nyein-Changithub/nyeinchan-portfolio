@@ -12,6 +12,19 @@ function setup(onExpire = vi.fn()) {
 }
 
 describe('temporary action feedback', () => {
+  it('dismisses manually, resets copied state, and cancels automatic expiry', () => {
+    const action = setup()
+    action.showFeedback('Email copied')
+    vi.advanceTimersByTime(1000)
+    action.dismissFeedback()
+    expect(action.feedback.value).toBe('')
+    expect(action.onExpire).toHaveBeenCalledOnce()
+    expect(vi.getTimerCount()).toBe(0)
+    vi.advanceTimersByTime(6000)
+    expect(action.onExpire).toHaveBeenCalledOnce()
+    action.scope.stop()
+  })
+
   it('announces an action then clears its message and copied state after six seconds', () => {
     const action = setup()
     action.showFeedback('Email copied')

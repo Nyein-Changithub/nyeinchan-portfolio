@@ -16,11 +16,13 @@ export function useTransientFeedback(onExpire?: () => void, duration = 6000) {
     clearFeedback()
     feedback.value = message
     if (message) {
-      timer = setTimeout(() => {
-        clearFeedback()
-        onExpire?.()
-      }, duration)
+      timer = setTimeout(dismissFeedback, duration)
     }
+  }
+
+  function dismissFeedback() {
+    clearFeedback()
+    onExpire?.()
   }
 
   onScopeDispose(() => {
@@ -28,5 +30,5 @@ export function useTransientFeedback(onExpire?: () => void, duration = 6000) {
     clearFeedback()
   })
 
-  return { feedback, showFeedback, clearFeedback }
+  return { feedback, showFeedback, clearFeedback, dismissFeedback }
 }
