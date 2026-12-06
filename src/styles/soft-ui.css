@@ -1210,7 +1210,7 @@ textarea::placeholder {
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-motion='on'] .toolkit-track {
-    animation: toolkit-travel 48s linear infinite;
+    animation: toolkit-travel 145s linear infinite;
   }
   [data-motion='on'] .toolkit-marquee:is(:hover, :focus-within) .toolkit-track {
     animation-play-state: paused;
