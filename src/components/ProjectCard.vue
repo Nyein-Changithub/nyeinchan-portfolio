@@ -2,64 +2,52 @@
 import type { Project } from '../types/portfolio'
 import { projectLabels } from '../data/portfolio'
 import AppIcon from './AppIcon.vue'
-defineProps<{ project: Project; index: number; featured?: boolean }>()
+import ProjectVisual from './ProjectVisual.vue'
+defineProps<{ project: Project; index: number }>()
 </script>
 <template>
-  <article class="project-card" :class="{ 'project-featured': featured }">
-    <div class="project-card-heading">
-      <div class="project-domain">
-        <span class="project-index" aria-hidden="true">{{
-          String(index + 1).padStart(2, '0')
-        }}</span><span>{{ project.domain }}</span
-        ><span class="project-kind">{{ projectLabels[project.type] }}</span>
-      </div>
-      <span
-        class="project-status"
-        :class="{
-          'is-current': project.status === 'Ongoing in CV' || project.status === 'Published',
-        }"
-        >{{ project.status }}</span
-      >
-    </div>
-    <div class="project-content">
-      <div class="project-story">
-        <h3>{{ project.title }}</h3>
-        <p v-if="featured" class="project-summary">{{ project.summary }}</p>
-        <dl class="project-highlights">
-          <div>
-            <dt>My role</dt>
-            <dd>{{ project.role }}</dd>
-          </div>
-        </dl>
-      </div>
-      <div class="project-scope">
-        <p class="eyebrow">Selected contributions</p>
-        <ul class="project-bullets" aria-label="Key contributions">
-          <li
-            v-for="highlight in project.cardHighlights.slice(0, featured ? 3 : 2)"
-            :key="highlight"
-          >
-            {{ highlight }}
-          </li>
-        </ul>
-      </div>
+  <article class="project-card compact-project" data-depth>
+    <ProjectVisual :variant="project.visual" compact />
+    <div class="compact-project-body">
+      <p class="compact-project-type">
+        {{ projectLabels[project.type]
+        }}<span v-if="project.status === 'Ongoing in CV'"> · Ongoing in CV</span>
+      </p>
+      <h3>{{ project.title }}</h3>
+      <p class="compact-project-description">{{ project.summary }}</p>
       <div class="tag-list" aria-label="Technologies">
-        <span v-for="tech in project.stack.slice(0, 5)" :key="tech">{{ tech }}</span>
+        <span v-for="tech in project.stack.slice(0, 4)" :key="tech">{{ tech }}</span>
       </div>
-      <div class="project-bottom">
+      <div class="compact-project-actions">
         <RouterLink
           :to="`/work/${project.slug}`"
           class="text-link"
           :aria-label="`Read case study: ${project.title}`"
-          >Read case study <AppIcon name="arrow" :size="17"
+          >Case study <AppIcon name="arrow" :size="16"
         /></RouterLink>
-        <details class="project-disclosure">
-          <summary>
-            {{ project.type === 'professional' ? 'Confidentiality note' : 'About this project' }}
-          </summary>
-          <p>{{ project.disclosure }}</p>
-        </details>
+        <a
+          v-if="project.type === 'independent' && project.liveDemo"
+          :href="project.liveDemo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-link"
+          >Live demo <AppIcon name="external" :size="15"
+        /></a>
+        <a
+          v-if="project.type === 'independent' && project.repository"
+          :href="project.repository"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-link"
+          :aria-label="`GitHub source: ${project.title}`"
+          >GitHub <AppIcon name="github" :size="15"
+        /></a>
       </div>
+      <details class="compact-project-scope">
+        <summary>Role &amp; scope</summary>
+        <p><strong>My role:</strong> {{ project.role }}</p>
+        <p>{{ project.disclosure }}</p>
+      </details>
     </div>
   </article>
 </template>

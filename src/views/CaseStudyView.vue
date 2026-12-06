@@ -2,6 +2,7 @@
 import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import AppIcon from '../components/AppIcon.vue'
+import ProjectVisual from '../components/ProjectVisual.vue'
 import NotFoundView from './NotFoundView.vue'
 import { projectLabels, publicProjects } from '../data/portfolio'
 const route = useRoute()
@@ -52,6 +53,7 @@ watch(
         </div>
       </div>
     </section>
+    <div class="shell case-domain-visual"><ProjectVisual :variant="project.visual" /></div>
     <div class="shell case-body">
       <nav class="case-nav" aria-label="Case study sections">
         <span>In this case study</span>
@@ -90,7 +92,12 @@ watch(
         <section id="decisions">
           <p class="eyebrow">04 / Scope &amp; evidence</p>
           <h2>Technical contribution &amp; boundaries.</h2>
-          <article v-for="note in project.technicalNotes" :key="note.title" class="technical-note">
+          <article
+            v-for="note in project.technicalNotes"
+            :key="note.title"
+            class="technical-note"
+            data-depth
+          >
             <h3>{{ note.title }}</h3>
             <p>{{ note.confirmed }}</p>
             <details class="scope-boundary">

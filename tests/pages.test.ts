@@ -4,7 +4,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { existsSync } from 'node:fs'
 import App from '../src/App.vue'
-import { profile, publicProjects } from '../src/data/portfolio'
+import { education, profile, publicProjects } from '../src/data/portfolio'
 import HomeView from '../src/views/HomeView.vue'
 import WorkView from '../src/views/WorkView.vue'
 import CaseStudyView from '../src/views/CaseStudyView.vue'
@@ -55,9 +55,10 @@ describe('recruiter-facing pages', () => {
     expect(hero).toContain('server setup')
     expect(hero).toContain('mobile releases')
     expect(html).toContain('Production experience since 2025')
-    expect(hero).toContain('Work at a glance')
-    expect(hero).toContain('Choose a professional contribution')
-    expect(hero).toContain('aria-controls="contribution-preview-content"')
+    expect(hero).toContain('portrait-featured')
+    expect(hero).toContain('Nyein Chan Aung initials')
+    expect(hero).not.toContain('developer-mascot')
+    expect(hero).not.toContain('Work at a glance')
     expect(html).not.toContain('View Demo')
     expect(html).not.toContain('Booking Consistency')
     expect(html).not.toContain('OpsBoard')
@@ -67,16 +68,23 @@ describe('recruiter-facing pages', () => {
     expect(html).toContain('Healthcare Appointment &amp; Consultation Platform')
     expect(html).toContain('/work/hotel-api-integration')
     const order = [
-      'id="work"',
-      'id="engineering"',
+      'id="home"',
+      'id="about"',
       'id="expertise"',
       'id="experience"',
+      'id="work"',
+      'id="engineering"',
+      'id="education"',
       'id="contact"',
     ].map((id) => html.indexOf(id))
     expect(order.every((position) => position > 0)).toBe(true)
     expect(order).toEqual([...order].sort((a, b) => a - b))
   })
   it.each([
+    ['/', '/#home', 'location'],
+    ['/#home', '/#home', 'location'],
+    ['/#about', '/#about', 'location'],
+    ['/#education', '/#education', 'location'],
     ['/#work', '/#work', 'location'],
     ['/#expertise', '/#expertise', 'location'],
     ['/#experience', '/#experience', 'location'],
@@ -95,6 +103,62 @@ describe('recruiter-facing pages', () => {
     }
   })
 
+  it('provides all seven destinations in order without losing the engineering evidence', async () => {
+    const { html } = await renderPage('/')
+    const ids = ['home', 'about', 'expertise', 'experience', 'work', 'education', 'contact']
+    for (const nav of html.matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/g)) {
+      const destinations = [...nav[0].matchAll(/href="\/#([^"]+)"/g)].map((match) => match[1])
+      expect(destinations).toEqual(ids)
+    }
+    for (const id of ids) expect(html.match(new RegExp(`id="${id}"`, 'g'))).toHaveLength(1)
+    expect(html).toContain('Backend foundations. Connected applications.')
+    expect(html).toContain('Engineering &amp; delivery')
+    expect(html).toContain('Ask about education')
+    expect(html).not.toMatch(/IBM|Bachelor|Master of|university|graduated/i)
+  })
+  it('renders only supplied education entries and keeps the enquiry fallback honest', async () => {
+    education.push({
+      qualification: 'Verified qualification fixture',
+      institution: 'Verified institution fixture',
+      period: 'Test period',
+      status: 'Completed',
+    })
+    try {
+      const { html } = await renderPage('/')
+      expect(html).toContain('Verified qualification fixture')
+      expect(html).toContain('Verified institution fixture')
+      expect(html).toContain('Completed')
+      expect(html).not.toContain('Ask about education')
+    } finally {
+      education.pop()
+    }
+  })
+
+  it('keeps pointer decoration hidden from assistive technology and defers the chatbot', async () => {
+    const { html } = await renderPage('/')
+    expect(html).toMatch(/class="pointer-effects[^"]*"[^>]*aria-hidden="true"/)
+    expect(html).not.toContain('developer-mascot')
+    expect(html).not.toContain('chatbot')
+    expect(html).not.toContain('Naveen')
+  })
+
+  it('keeps cards compact while preserving descriptions, full case studies, and real independent links', async () => {
+    const { html } = await renderPage('/work')
+    const cards = [...html.matchAll(/<article class="project-card[^>]*>[\s\S]*?<\/article>/g)].map(
+      (match) => match[0],
+    )
+    expect(cards.length).toBe(publicProjects.length)
+    for (const card of cards) {
+      expect(card).toContain('compact-project-description')
+      expect(card).toContain('Role &amp; scope')
+      expect(card).toContain('Conceptual illustration')
+      expect(card).not.toContain('project-bullets')
+      expect(card).not.toContain('project-featured')
+      expect(card).not.toContain('Live demo')
+    }
+    expect(html).toContain('https://github.com/Nyein-Changithub/nyeinchan-portfolio')
+  })
+
   it('keeps the CV request fallback when the PDF is absent', async () => {
     profile.cvUrl = null
     const { html } = await renderPage('/')
@@ -107,6 +171,21 @@ describe('recruiter-facing pages', () => {
     expect(html).toContain('View CV (PDF)')
     expect(html).toContain(`href="${profile.cvUrl}"`)
     expect(html).toMatch(/href="\/cv\/[^\"]+"[^>]*download/)
+  })
+  it('offers a compact direct-contact card and keeps the optional composer collapsed', async () => {
+    const { html } = await renderPage('/')
+    const contact = html.slice(html.indexOf('id="contact"')).split('</section>')[0]
+    expect(contact).toContain('compact-contact-card')
+    expect(contact).toContain('contact-detail-list')
+    expect(contact).toContain('Send Email')
+    expect(contact).toContain('+959 257 412 865')
+    expect(contact).toContain('href="tel:+959257412865"')
+    expect(contact).toContain(`mailto:${profile.email}?subject=Portfolio%20enquiry`)
+    expect(contact).toContain('Download CV')
+    expect(contact).toContain('Write a message instead')
+    expect(contact).toMatch(/<details class="contact-composer">/)
+    expect(contact).not.toContain('Request CV')
+    expect(contact).not.toContain('contact-grid')
   })
   it('provides an honest contact composer and accessible navigation controls', async () => {
     const { html } = await renderPage('/')
@@ -165,7 +244,7 @@ describe('recruiter-facing pages', () => {
         expect(href).not.toBe('#')
         const url = new URL(href, `https://portfolio.test${path}`)
         if (url.origin !== 'https://portfolio.test') {
-          expect(['https:', 'mailto:']).toContain(url.protocol)
+          expect(['https:', 'mailto:', 'tel:']).toContain(url.protocol)
           continue
         }
         if (url.pathname.startsWith('/cv/')) {

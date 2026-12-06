@@ -82,6 +82,10 @@ describe('public content boundaries', () => {
     const path = new URL(`../public${profile.cvUrl}`, import.meta.url)
     expect(existsSync(path)).toBe(true)
     expect(readFileSync(path).subarray(0, 5).toString()).toBe('%PDF-')
+    if (profile.portraitUrl) {
+      expect(profile.portraitUrl).toMatch(/^\/profile\/portrait\.(webp|avif|jpe?g|png)$/)
+      expect(existsSync(new URL(`../public${profile.portraitUrl}`, import.meta.url))).toBe(true)
+    }
     expect(profile.github).toBe('https://github.com/Nyein-Changithub')
   })
 })

@@ -16,9 +16,20 @@ const cvFile = pdfs.includes('nyein-chan-aung-cv.pdf')
     ? pdfs[0]
     : null
 
+// Only link a portrait that actually exists. An initials mark is the fallback.
+const portraitDirectory = fileURLToPath(new URL('./public/profile/', import.meta.url))
+const portraitFile = [
+  'portrait.webp',
+  'portrait.avif',
+  'portrait.jpg',
+  'portrait.jpeg',
+  'portrait.png',
+].find((filename) => existsSync(`${portraitDirectory}/${filename}`))
+
 export default defineConfig({
   plugins: [vue(), tailwindcss()],
   define: {
+    __PROFILE_PORTRAIT_URL__: JSON.stringify(portraitFile ? `/profile/${portraitFile}` : null),
     __PUBLIC_CV_URL__: JSON.stringify(cvFile ? `/cv/${encodeURIComponent(cvFile)}` : null),
   },
 })

@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import type { Project } from '../types/portfolio'
 import AppIcon from './AppIcon.vue'
+import ProjectVisual from './ProjectVisual.vue'
 const props = defineProps<{ projects: Project[] }>()
 const selectedSlug = ref(props.projects[0]?.slug ?? '')
 const selected = computed(
@@ -28,14 +29,10 @@ const selected = computed(
         {{ project.domain }}
       </button>
     </div>
+    <ProjectVisual :key="selected.slug" :variant="selected.visual" compact />
     <div id="contribution-preview-content" class="preview-content" aria-live="polite">
       <p class="preview-provenance">Professional Contribution</p>
       <h3>{{ selected.title }}</h3>
-      <ul>
-        <li v-for="item in selected.cardHighlights.slice(0, 2)" :key="item">
-          <AppIcon name="check" :size="16" />{{ item }}
-        </li>
-      </ul>
       <div class="tag-list">
         <span v-for="tech in selected.stack.slice(0, 4)" :key="tech">{{ tech }}</span>
       </div>

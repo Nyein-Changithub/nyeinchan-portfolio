@@ -2,8 +2,13 @@
 import { nextTick, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import AppIcon from './AppIcon.vue'
+import ThemeToggle from './ThemeToggle.vue'
 import { profile } from '../data/portfolio'
-import { useActiveNavigation, type NavigationSection } from '../composables/activeNavigation'
+import {
+  navigationItems,
+  useActiveNavigation,
+  type NavigationSection,
+} from '../composables/activeNavigation'
 const open = ref(false)
 const menuButton = ref<HTMLButtonElement | null>(null)
 const route = useRoute()
@@ -19,12 +24,7 @@ watch(
     open.value = false
   },
 )
-const links: { id: NavigationSection; label: string; to: string }[] = [
-  { id: 'work', label: 'Work', to: '/#work' },
-  { id: 'expertise', label: 'Skills', to: '/#expertise' },
-  { id: 'experience', label: 'Experience', to: '/#experience' },
-  { id: 'contact', label: 'Contact', to: '/#contact' },
-]
+const links = navigationItems
 async function followSection(
   event: MouseEvent,
   id: NavigationSection,
@@ -77,12 +77,24 @@ async function followSection(
           >
         </RouterLink>
       </nav>
-      <a v-if="profile.cvUrl" :href="profile.cvUrl" class="header-contact" download
-        >Download CV <AppIcon name="download" :size="15"
+      <ThemeToggle />
+      <a
+        v-if="profile.cvUrl"
+        :href="profile.cvUrl"
+        class="header-contact"
+        aria-label="Download CV"
+        title="Download CV"
+        download
+        ><span class="header-cv-label">Download CV</span> <AppIcon name="download" :size="15"
       /></a>
-      <a v-else :href="`mailto:${profile.email}?subject=CV%20request`" class="header-contact"
-        >Request CV</a
-      >
+      <a
+        v-else
+        :href="`mailto:${profile.email}?subject=CV%20request`"
+        class="header-contact"
+        aria-label="Request CV"
+        title="Request CV"
+        ><span class="header-cv-label">Request CV</span><AppIcon name="mail" :size="15"
+      /></a>
       <button
         ref="menuButton"
         class="mobile-toggle"

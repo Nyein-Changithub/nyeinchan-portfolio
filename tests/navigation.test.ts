@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createRenderer, defineComponent, h, nextTick } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import {
+  navigationSections,
   sectionFromPositions,
   sectionFromRoute,
   useActiveNavigation,
@@ -13,25 +14,28 @@ describe('navigation destination and scroll selection', () => {
     expect(sectionFromRoute('/', '#experience')).toBe('experience')
     expect(sectionFromRoute('/', '#contact')).toBe('contact')
     expect(sectionFromRoute('/', '#engineering')).toBeNull()
-    expect(sectionFromRoute('/', '')).toBeNull()
+    expect(sectionFromRoute('/', '')).toBe('home')
+    expect(sectionFromRoute('/', '#home')).toBe('home')
+    expect(sectionFromRoute('/', '#about')).toBe('about')
+    expect(sectionFromRoute('/', '#education')).toBe('education')
+    expect(sectionFromRoute('/', '#unknown')).toBeNull()
     expect(sectionFromRoute('/work', '')).toBe('work')
     expect(sectionFromRoute('/work/hotel-api-integration', '#stack')).toBe('work')
     expect(sectionFromRoute('/workshop', '')).toBeNull()
   })
-  it('keeps the preceding section active between headings while scrolling down or up', () => {
-    const positions = [
-      { id: 'work' as const, top: -900 },
-      { id: 'expertise' as const, top: 100 },
-      { id: 'experience' as const, top: 900 },
-      { id: 'contact' as const, top: 1800 },
-    ]
-    expect(sectionFromPositions(positions, 112)).toBe('expertise')
-    expect(sectionFromPositions(positions, 80)).toBe('work')
-    expect(sectionFromPositions(positions, 1000)).toBe('experience')
-    expect(sectionFromPositions(positions, 1800)).toBe('contact')
+  it('selects every destination at its boundary in actual document order', () => {
+    const positions = navigationSections.map((id, index) => ({ id, top: index * 700 }))
+    for (const [index, id] of navigationSections.entries()) {
+      expect(sectionFromPositions(positions, index * 700)).toBe(id)
+      if (index > 0)
+        expect(sectionFromPositions(positions, index * 700 - 1)).toBe(navigationSections[index - 1])
+    }
+    // Reversing boundary checks exercises the same selection while scrolling up.
+    for (let index = positions.length - 1; index >= 0; index--)
+      expect(sectionFromPositions(positions, index * 700 + 100)).toBe(navigationSections[index])
   })
-  it('does not highlight a section before the visitor reaches the work section', () => {
-    expect(sectionFromPositions([{ id: 'work', top: 700 }], 112)).toBeNull()
+  it('does not highlight a section on unrelated or empty documents', () => {
+    expect(sectionFromPositions([{ id: 'home', top: 700 }], 112)).toBeNull()
     expect(sectionFromPositions([], 112)).toBeNull()
   })
 })
@@ -44,7 +48,7 @@ it('updates selected navigation after route changes, interrupted clicks, and scr
   const frames = new Map<number, FrameRequestCallback>()
   let frameId = 0
   let offset = 0
-  let pageHeight = 4000
+  let pageHeight = 4800
   const win = {
     scrollY: 0,
     innerHeight: 800,
@@ -57,10 +61,13 @@ it('updates selected navigation after route changes, interrupted clicks, and scr
     cancelAnimationFrame: vi.fn((id: number) => frames.delete(id)),
   }
   const tops: Record<string, number> = {
-    work: 700,
+    home: 0,
+    about: 700,
     expertise: 1600,
     experience: 2400,
-    contact: 3300,
+    work: 3000,
+    education: 3500,
+    contact: 4300,
   }
   vi.stubGlobal('window', win)
   vi.stubGlobal('document', {
@@ -106,7 +113,7 @@ it('updates selected navigation after route changes, interrupted clicks, and scr
   try {
     app.mount({})
     flushFrames()
-    expect(navigation?.activeSection.value).toBeNull()
+    expect(navigation?.activeSection.value).toBe('home')
     offset = 1650
     win.scrollY = offset
     handlers.get('scroll')?.()
@@ -128,7 +135,17 @@ it('updates selected navigation after route changes, interrupted clicks, and scr
     handlers.get('scroll')?.()
     flushFrames()
     expect(navigation?.activeSection.value).toBe('experience')
-    pageHeight = 3200
+    await router.push('/#education')
+    await nextTick()
+    expect(navigation?.activeSection.value).toBe('education')
+    offset = 3500
+    win.scrollY = offset
+    handlers.get('scroll')?.()
+    flushFrames()
+    expect(navigation?.activeSection.value).toBe('education')
+    offset = 4000
+    win.scrollY = offset
+    pageHeight = 4800
     handlers.get('scroll')?.()
     flushFrames()
     expect(navigation?.activeSection.value).toBe('contact')

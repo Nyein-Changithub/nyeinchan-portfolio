@@ -79,19 +79,65 @@ async function copyDraft() {
 }
 </script>
 <template>
-  <section id="contact" class="contact-section">
-    <div class="shell contact-grid">
-      <div class="contact-copy">
-        <p class="eyebrow">Next conversation</p>
-        <h2>Have a backend or mobile role in mind?</h2>
-        <p>
-          I'm open to backend, mobile, and application development roles. Get in touch about your
-          team or project.
+  <section id="contact" class="contact-section compact-contact" aria-labelledby="contact-title">
+    <div class="shell">
+      <div class="section-heading contact-heading">
+        <p class="eyebrow"><span class="section-number" aria-hidden="true">06</span> Contact</p>
+        <h2 id="contact-title">Let's work together</h2>
+      </div>
+      <div class="compact-contact-card">
+        <p class="compact-contact-intro">
+          Open to <strong>backend, mobile, and application development</strong> opportunities. Get
+          in touch about your team or project.
         </p>
-        <a class="contact-email" :href="`mailto:${profile.email}`"
-          >{{ profile.email }}<AppIcon name="arrow" :size="21"
-        /></a>
-        <div class="contact-actions">
+        <dl class="contact-detail-list">
+          <div class="contact-detail-row">
+            <dt>
+              <span class="contact-detail-icon" aria-hidden="true"
+                ><AppIcon name="mail" :size="19" /></span
+              >Email
+            </dt>
+            <dd>
+              <a :href="`mailto:${profile.email}`">{{ profile.email }}</a>
+            </dd>
+          </div>
+          <div class="contact-detail-row">
+            <dt>
+              <span class="contact-detail-icon" aria-hidden="true"
+                ><AppIcon name="phone" :size="19" /></span
+              >Phone
+            </dt>
+            <dd>
+              <a :href="profile.phoneUri">{{ profile.phone }}</a>
+            </dd>
+          </div>
+          <div class="contact-detail-row">
+            <dt>
+              <span class="contact-detail-icon" aria-hidden="true"
+                ><AppIcon name="location" :size="19" /></span
+              >Location
+            </dt>
+            <dd>{{ profile.location }} <span class="contact-timezone">· UTC +06:30</span></dd>
+          </div>
+        </dl>
+        <div class="compact-contact-primary">
+          <a
+            :href="`mailto:${profile.email}?subject=Portfolio%20enquiry`"
+            class="button button-dark"
+            >Send Email <AppIcon name="arrow" :size="16"
+          /></a>
+          <CvLinks v-if="profile.cvUrl" prominent />
+          <a
+            v-else
+            :href="`mailto:${profile.email}?subject=CV%20request`"
+            class="button button-light"
+            >Request CV <AppIcon name="mail" :size="16"
+          /></a>
+        </div>
+        <div class="compact-contact-secondary">
+          <a :href="profile.github" target="_blank" rel="noopener noreferrer"
+            ><AppIcon name="github" :size="15" />GitHub <AppIcon name="arrow" :size="14"
+          /></a>
           <button
             type="button"
             :disabled="copyingEmail"
@@ -100,101 +146,88 @@ async function copyDraft() {
           >
             <AppIcon :name="emailCopied ? 'check' : 'copy'" :size="15" />{{
               copyingEmail ? 'Copying…' : emailCopied ? 'Email copied' : 'Copy email'
-            }}</button
-          ><a :href="profile.github" target="_blank" rel="noopener noreferrer"
-            ><AppIcon name="github" :size="16" />GitHub <AppIcon name="arrow" :size="14"
-          /></a>
+            }}
+          </button>
         </div>
         <p class="contact-feedback" role="status" aria-live="polite">{{ emailFeedback }}</p>
-        <a
-          :href="`mailto:${profile.email}?subject=CV%20request`"
-          class="button button-light contact-cv"
-          >Request CV <AppIcon name="mail" :size="16"
-        /></a>
-        <CvLinks request-via-email />
-        <p class="contact-help">
-          No email app? Copy the address and use any email service.
-          {{ profile.cvUrl ? 'My CV is also available above.' : 'You can request my CV here.' }}
-        </p>
-        <span class="contact-location"
-          ><AppIcon name="location" :size="15" />{{ profile.location }}
-          <span>· UTC +06:30</span></span
-        >
+        <details class="contact-composer">
+          <summary>Write a message instead <AppIcon name="chevron" :size="16" /></summary>
+          <form ref="form" class="contact-form" @submit.prevent="compose">
+            <div class="form-topline">
+              <span>Start a conversation</span><AppIcon name="mail" :size="19" />
+            </div>
+            <div class="form-row">
+              <label
+                >Your name<input
+                  v-model="name"
+                  name="name"
+                  autocomplete="name"
+                  placeholder="Alex Morgan"
+                  required
+                  maxlength="100" /></label
+              ><label
+                >Email address<input
+                  v-model="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="alex@company.com"
+                  required
+                  maxlength="254"
+              /></label>
+            </div>
+            <label
+              >Role or project details<textarea
+                v-model="message"
+                name="message"
+                placeholder="A little about the role, team, or project…"
+                rows="4"
+                required
+                maxlength="3000"
+              ></textarea></label
+            ><button type="submit" class="button button-dark">
+              Compose email <AppIcon name="arrow" :size="17" />
+            </button>
+            <div class="draft-actions">
+              <button
+                type="button"
+                class="button button-light"
+                :disabled="copyingDraft"
+                :aria-busy="copyingDraft"
+                @click="copyDraft"
+              >
+                {{ copyingDraft ? 'Copying…' : draftCopied ? 'Draft copied' : 'Copy email draft' }}
+                <AppIcon :name="draftCopied ? 'check' : 'copy'" :size="16" />
+              </button>
+              <a
+                :href="gmailUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+                @click="
+                  feedback =
+                    'Gmail draft requested in a new tab. Sign in if needed, then review and send. Your message has not been sent.'
+                "
+                >Open Gmail <AppIcon name="arrow" :size="16"
+              /></a>
+            </div>
+            <p class="form-note">
+              Compose email opens your email app; Gmail opens a browser draft and may require
+              sign-in. Review and send there. Nothing is submitted or stored on this website.
+            </p>
+            <p class="contact-feedback" role="status" aria-live="polite">{{ feedback }}</p>
+            <label v-if="manualDraft" class="manual-draft"
+              >Your draft — select and copy
+              <textarea
+                :value="manualDraft"
+                readonly
+                rows="8"
+                @focus="($event.target as HTMLTextAreaElement).select()"
+              ></textarea>
+            </label>
+          </form>
+        </details>
       </div>
-      <form ref="form" class="contact-form" @submit.prevent="compose">
-        <div class="form-topline">
-          <span>Start a conversation</span><AppIcon name="mail" :size="19" />
-        </div>
-        <div class="form-row">
-          <label
-            >Your name<input
-              v-model="name"
-              name="name"
-              autocomplete="name"
-              placeholder="Alex Morgan"
-              required
-              maxlength="100" /></label
-          ><label
-            >Email address<input
-              v-model="email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              placeholder="alex@company.com"
-              required
-              maxlength="254"
-          /></label>
-        </div>
-        <label
-          >Role or project details<textarea
-            v-model="message"
-            name="message"
-            placeholder="A little about the role, team, or project…"
-            rows="4"
-            required
-            maxlength="3000"
-          ></textarea></label
-        ><button type="submit" class="button button-dark">
-          Compose email <AppIcon name="arrow" :size="17" />
-        </button>
-        <div class="draft-actions">
-          <button
-            type="button"
-            class="button button-light"
-            :disabled="copyingDraft"
-            :aria-busy="copyingDraft"
-            @click="copyDraft"
-          >
-            {{ copyingDraft ? 'Copying…' : draftCopied ? 'Draft copied' : 'Copy email draft' }}
-            <AppIcon :name="draftCopied ? 'check' : 'copy'" :size="16" />
-          </button>
-          <a
-            :href="gmailUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-link"
-            @click="
-              feedback =
-                'Gmail draft requested in a new tab. Sign in if needed, then review and send. Your message has not been sent.'
-            "
-            >Open Gmail <AppIcon name="arrow" :size="16"
-          /></a>
-        </div>
-        <p class="form-note">
-          Compose email opens your email app; Gmail opens a browser draft and may require sign-in.
-          Review and send there. Nothing is submitted or stored on this website.
-        </p>
-        <p class="contact-feedback" role="status" aria-live="polite">{{ feedback }}</p>
-        <label v-if="manualDraft" class="manual-draft"
-          >Your draft — select and copy
-          <textarea
-            :value="manualDraft"
-            readonly
-            rows="8"
-            @focus="($event.target as HTMLTextAreaElement).select()"
-          ></textarea>
-        </label>
-      </form>
     </div>
   </section>
 </template>

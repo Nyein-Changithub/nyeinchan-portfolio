@@ -1,14 +1,18 @@
 import type { Project } from '../types/portfolio'
 
 declare const __PUBLIC_CV_URL__: string | null
+declare const __PROFILE_PORTRAIT_URL__: string | null
 
 export const profile = {
   name: 'Nyein Chan Aung',
+  portraitUrl: typeof __PROFILE_PORTRAIT_URL__ === 'undefined' ? null : __PROFILE_PORTRAIT_URL__,
   role: 'Backend & Mobile Application Developer',
   focus: 'PHP / Laravel · Flutter · MySQL',
   availability: 'Open to full-time onsite opportunities',
   location: 'Yangon, Myanmar',
   email: 'nyeinchanos400@gmail.com',
+  phone: '+959 257 412 865',
+  phoneUri: 'tel:+959257412865',
   github: 'https://github.com/Nyein-Changithub',
   // Build-time detection; no link is shown until a public-safe PDF exists.
   cvUrl: typeof __PUBLIC_CV_URL__ === 'undefined' ? null : __PUBLIC_CV_URL__,
@@ -78,6 +82,22 @@ export const engineeringEvidence = [
     basis: 'CV-reported skills',
     detail:
       'Git-based collaboration, CI/CD pipeline configuration, application version updates, and release preparation.',
+  },
+]
+
+// Working principles express an approach, not unverified production outcomes.
+export const workingPrinciples = [
+  {
+    title: 'Understand the workflow',
+    detail: 'Clarify states and data relationships before implementation.',
+  },
+  {
+    title: 'Protect the boundaries',
+    detail: 'Keep input validation and access decisions at the API boundary.',
+  },
+  {
+    title: 'Make failures clear',
+    detail: 'Treat integration errors and recovery paths as part of the workflow.',
   },
 ]
 
@@ -159,6 +179,37 @@ export const experience = [
     current: false,
   },
 ]
+
+// Add only owner-confirmed academic credentials. No course or degree is inferred.
+export interface EducationEntry {
+  qualification: string
+  institution: string
+  period: string
+  status: 'Completed' | 'In progress'
+}
+export const education: EducationEntry[] = []
+
+export const about = {
+  introduction: 'Backend foundations. Connected applications.',
+  description:
+    'I work across Laravel backends, relational databases, third-party integrations, and Flutter applications. My experience includes developing new features, extending existing production systems, and supporting deployment and mobile releases.',
+  background:
+    'Before software development, I worked in finance and banking. That background shapes how I approach business workflows and data accuracy.',
+  strengths: [
+    {
+      title: 'Backend & data',
+      detail: 'Laravel REST APIs, authentication, business logic, and MySQL models.',
+    },
+    {
+      title: 'Infrastructure & integrations',
+      detail: 'Redis, background jobs, external APIs, server setup, and deployment.',
+    },
+    {
+      title: 'Mobile & releases',
+      detail: 'Flutter features, Google Play publishing, and App Store release participation.',
+    },
+  ],
+}
 
 // Publish only evidence-backed work. Unbuilt experiments have no public entry.
 export const projects: Project[] = [
@@ -472,7 +523,7 @@ export const projects: Project[] = [
     status: 'Published',
     evidence: 'repository_demonstrated',
     featured: false,
-    visual: 'commerce',
+    visual: 'lab',
     summary:
       'The Vue 3 and TypeScript application you are browsing, built with reusable components and responsive layouts.',
     context:

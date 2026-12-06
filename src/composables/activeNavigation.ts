@@ -1,12 +1,23 @@
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
-export const navigationSections = ['work', 'expertise', 'experience', 'contact'] as const
+// Follow the actual document order so scroll selection stays correct in both directions.
+export const navigationItems = [
+  { id: 'home', label: 'Home', to: '/#home' },
+  { id: 'about', label: 'About', to: '/#about' },
+  { id: 'expertise', label: 'Skills', to: '/#expertise' },
+  { id: 'experience', label: 'Experience', to: '/#experience' },
+  { id: 'work', label: 'Projects', to: '/#work' },
+  { id: 'education', label: 'Education', to: '/#education' },
+  { id: 'contact', label: 'Contact', to: '/#contact' },
+] as const
+export const navigationSections = navigationItems.map((item) => item.id)
 export type NavigationSection = (typeof navigationSections)[number]
 
 export function sectionFromRoute(path: string, hash: string): NavigationSection | null {
   if (path === '/work' || path.startsWith('/work/')) return 'work'
   if (path !== '/') return null
+  if (!hash) return 'home'
   const id = hash.slice(1)
   return navigationSections.includes(id as NavigationSection) ? (id as NavigationSection) : null
 }
