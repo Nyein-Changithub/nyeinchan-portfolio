@@ -237,9 +237,9 @@ describe('recruiter-facing pages', () => {
   })
   it.each([
     ['payment-gateway-package', 'Independent Library / Package', 'View package'],
-    ['employee-self-assessment', 'Independent Application', 'Open app (sign-in)'],
+    ['employee-self-assessment', 'Independent Application', 'Try sample demo'],
     ['flutter-engineering-guide', 'Engineering Writing', 'Read guide'],
-    ['qr-vcard', 'Independent Application', 'Open app (sign-in)'],
+    ['qr-vcard', 'Independent Application', 'Try sample demo'],
   ])('exposes the source and correct resource type for %s', async (slug, kind, action) => {
     const project = publicProjects.find((item) => item.slug === slug)!
     expect(project.repository).toBeTruthy()
@@ -267,6 +267,24 @@ describe('recruiter-facing pages', () => {
     expect(html).not.toContain('/work/developer-portfolio')
     expect(html).not.toContain('Vue.js')
   })
+  it.each(['employee-self-assessment', 'qr-vcard'])(
+    'shows only the isolated public demo access for %s',
+    async (slug) => {
+      const project = publicProjects.find((item) => item.slug === slug)!
+      expect(project.resource!.url).toMatch(/\/demo\/login$/)
+      expect(project.demoAccess?.password).toBe('PortfolioDemo2026!')
+      for (const path of ['/', '/work?type=independent', `/work/${slug}`]) {
+        const { html } = await renderPage(path)
+        expect(html).toContain('Demo credentials')
+        expect(html).toContain('Copy demo credentials')
+        expect(html).toContain('PortfolioDemo2026!')
+        expect(html).toContain(`href="${project.resource!.url}"`)
+      }
+      const { html } = await renderPage(`/work/${slug}`)
+      if (slug === 'employee-self-assessment') expect(html).toContain('demo@example.com')
+      else expect(html).toContain('no email is required')
+    },
+  )
   it('offers recovery for empty category/type combinations', async () => {
     const { html } = await renderPage('/work?category=mobile&type=independent')
     expect(html).toContain('No projects in this combination.')

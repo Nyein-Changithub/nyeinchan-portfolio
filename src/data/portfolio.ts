@@ -811,7 +811,7 @@ export const projects: Project[] = [
         confirmed:
           'Routes use authentication and permission middleware. Public feature tests exercise submission behavior and RBAC restrictions.',
         limitation:
-          'Repository tests were inspected, not executed during this portfolio update. Hosted data and admin credentials are not included.',
+          'The public demo is a session-only fixture preview, not access to the database-backed admin application. Employee records and real admin credentials are excluded.',
       },
     ],
     stack: [
@@ -825,13 +825,18 @@ export const projects: Project[] = [
       'PHPUnit',
     ],
     outcome:
-      'Public source demonstrates forms, transactional submissions, admin permissions, and export workflows. The hosted entry point opens a sign-in page; unrestricted demo access is not provided.',
+      'Public source demonstrates forms, transactional submissions, admin permissions, and exports. A separate sample-only sandbox demonstrates form submission and review without granting real admin access.',
     repository: 'https://github.com/Nyein-Changithub/employee-self-assessment',
     liveDemo: null,
     resource: {
-      label: 'Open app (sign-in)',
-      url: 'https://employee-self-assessment-psi.vercel.app',
-      note: 'Hosted application entry point requires sign-in. No public demo credentials or access to stored assessments are provided.',
+      label: 'Try sample demo',
+      url: 'https://employee-self-assessment-psi.vercel.app/demo/login',
+      note: 'Separate portfolio sandbox: fictional assessment data and browser-session submissions. Full admin workflows remain outside public demo access.',
+    },
+    demoAccess: {
+      email: 'demo@example.com',
+      password: 'PortfolioDemo2026!',
+      note: 'Public sample credentials. Try the form, review the result, and reset your sample. Use fictional answers only; this does not sign in to the real admin application.',
     },
     disclosure:
       'Independent application, confirmed by the owner. This case study excludes employee records, internal screenshots, access credentials, and company identities.',
@@ -947,13 +952,17 @@ export const projects: Project[] = [
     ],
     stack: ['PHP', 'Supabase', 'JavaScript', 'CSS', 'vCard', 'Vercel'],
     outcome:
-      'Public source demonstrates editable contact cards, QR customization, and vCard export. The hosted entry point requires sign-in; no unrestricted admin demo or private contact records are presented.',
+      'Public source demonstrates editable contact cards, QR customization, and vCard export. A separate read-only sandbox provides a fictional contact card, working QR designer, and sample vCard download.',
     repository: 'https://github.com/Nyein-Changithub/qr-vcard',
     liveDemo: null,
     resource: {
-      label: 'Open app (sign-in)',
-      url: 'https://qr-vcard-cyan.vercel.app',
-      note: 'Hosted application entry point requires sign-in. Public sample cards and demo credentials have not been supplied.',
+      label: 'Try sample demo',
+      url: 'https://qr-vcard-cyan.vercel.app/demo/login',
+      note: 'Separate read-only sample workspace. Card preview, QR customization, and vCard export use a fictional contact without loading company or staff records.',
+    },
+    demoAccess: {
+      password: 'PortfolioDemo2026!',
+      note: 'Password only; no email is required. Public sample access opens the card, QR designer, and vCard download. Real workspace admin access and data changes are excluded.',
     },
     disclosure:
       'Independent application, confirmed by the owner. Company identities, staff records, private images, and credentials are excluded from this case study.',

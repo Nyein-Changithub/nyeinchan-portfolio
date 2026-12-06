@@ -40,5 +40,6 @@ export interface Project {
   repository: string | null
   liveDemo: string | null
   resource?: { label: string; url: string; note: string }
+  demoAccess?: { email?: string; password: string; note: string }
   disclosure: string
 }
