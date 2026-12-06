@@ -460,6 +460,27 @@ body {
 .education-section {
   border: 0;
 }
+.case-nav a {
+  padding: 8px 12px;
+  border-left: 3px solid transparent;
+  border-radius: 0 10px 10px 0;
+  color: var(--text-secondary);
+}
+.case-nav a.case-nav-current {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-left-color: var(--cyan);
+  font-weight: 650;
+}
+.case-nav a:is(:hover, :focus-visible) {
+  color: var(--cyan);
+  background: var(--cyan-soft);
+  text-decoration: none;
+}
+.case-nav a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
 .about-intro {
   background: var(--surface);
   border: 1px solid var(--glass-edge);

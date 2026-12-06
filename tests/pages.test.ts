@@ -253,6 +253,16 @@ describe('recruiter-facing pages', () => {
     expect(html).toContain('Reset filters')
     expect(html).not.toContain('class="project-card')
   })
+  it('marks only the selected case-study section for a direct section link', async () => {
+    const { html } = await renderPage('/work/transport-mobile-maintenance#overview')
+    const nav = html.match(/<nav class="case-nav"[^>]*>[\s\S]*?<\/nav>/)?.[0]
+    expect(nav).toBeDefined()
+    expect(nav?.match(/aria-current="location"/g)).toHaveLength(1)
+    expect(nav).toMatch(
+      /<a(?=[^>]*href="\/work\/transport-mobile-maintenance#overview")(?=[^>]*case-nav-current)(?=[^>]*aria-current="location")[^>]*>/,
+    )
+    expect(nav?.match(/href="\/work\/transport-mobile-maintenance#/g)).toHaveLength(6)
+  })
   it.each(publicProjects.map((project) => [project.slug, project.title]))(
     'renders the direct case-study route for %s',
     async (slug, title) => {

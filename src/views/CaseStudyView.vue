@@ -5,7 +5,9 @@ import AppIcon from '../components/AppIcon.vue'
 import ProjectVisual from '../components/ProjectVisual.vue'
 import NotFoundView from './NotFoundView.vue'
 import { projectLabels, publicProjects } from '../data/portfolio'
+import { caseStudySections, useCaseStudyNavigation } from '../composables/caseStudyNavigation'
 const route = useRoute()
+const { activeSection, activateSection } = useCaseStudyNavigation()
 const project = computed(() => publicProjects.find((item) => item.slug === route.params.slug))
 const nextProject = computed(() => {
   const index = publicProjects.findIndex((item) => item.slug === route.params.slug)
@@ -57,10 +59,15 @@ watch(
     <div class="shell case-body">
       <nav class="case-nav" aria-label="Case study sections">
         <span>In this case study</span>
-        <a href="#context">01 · Context</a><a href="#contributions">02 · My contribution</a>
-        <a href="#overview">03 · Technical highlights</a
-        ><a href="#decisions">04 · Scope &amp; evidence</a> <a href="#outcome">05 · Status</a
-        ><a href="#stack">06 · Tech stack</a>
+        <RouterLink
+          v-for="section in caseStudySections"
+          :key="section.id"
+          :to="{ path: route.path, hash: `#${section.id}` }"
+          :class="{ 'case-nav-current': activeSection === section.id }"
+          :aria-current="activeSection === section.id ? 'location' : undefined"
+          @click="activateSection(section.id)"
+          >{{ section.label }}</RouterLink
+        >
       </nav>
       <div class="case-article">
         <section id="context">
