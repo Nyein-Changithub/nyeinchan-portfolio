@@ -5,8 +5,8 @@ declare const __PUBLIC_CV_URL__: string | null
 export const profile = {
   name: 'Nyein Chan Aung',
   portraitUrl: '/profile/portrait.png' as string | null,
-  role: 'Backend & Mobile Application Developer',
-  focus: 'PHP / Laravel · Flutter · MySQL',
+  role: 'Full-Stack & Mobile Engineer',
+  focus: 'Laravel · Flutter · REST APIs · MySQL · Redis',
   availability: 'Open to full-time onsite opportunities',
   location: 'Yangon, Myanmar',
   email: 'nyeinchanos400@gmail.com',

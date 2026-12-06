@@ -38,17 +38,17 @@ describe('recruiter-facing pages', () => {
   it('leads with the target stack, real CTAs, and at most three professional contributions', async () => {
     const { html } = await renderPage('/')
     const hero = html.split('<section class="hero')[1]?.split('</section>')[0]
-    expect(hero).toContain('Backend &amp; Mobile Application Developer')
+    expect(hero).toContain('Full-Stack &amp; Mobile Engineer')
     for (const term of [
       'PHP',
       'Laravel',
       'Flutter',
       'REST APIs',
       'MySQL',
-      'View Work',
+      'View Case Studies',
       'Download CV',
       'GitHub',
-      'Contact Me',
+      'Contact',
     ])
       expect(hero).toContain(term)
     expect(hero?.split('class="toolkit-marquee"')[0]).not.toContain('Vue.js')
@@ -60,8 +60,8 @@ describe('recruiter-facing pages', () => {
     expect(hero).toContain('Cloudflare Workers')
     expect(hero).toContain('ZEGOCLOUD')
     expect(hero).toContain('Supabase')
-    expect(hero).toContain('server setup')
-    expect(hero).toContain('mobile releases')
+    expect(hero).toContain('server deployment')
+    expect(hero).toContain('mobile store releases')
     expect(html).toContain('Production experience since 2025')
     expect(hero).toContain('portrait-featured')
     if (profile.portraitUrl) {

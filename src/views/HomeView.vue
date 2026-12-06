@@ -43,12 +43,13 @@ const featuredProjects = publicProjects
         <RoleTypewriter class="hero-role-animation" />
         <p class="hero-focus">{{ profile.focus }}</p>
         <p class="hero-description">
-          I build Laravel backends and Flutter apps, from database design and REST APIs to
-          integrations, server setup, deployment, and mobile releases.
+          I build and maintain Laravel applications and Flutter apps for business workflows. My
+          experience spans database design, integrations, real-time features, server deployment, and
+          mobile store releases.
         </p>
         <div class="hero-actions" aria-label="Portfolio actions">
           <RouterLink to="/work" class="button button-dark"
-            >View Work <AppIcon name="arrow"
+            >View Case Studies <AppIcon name="arrow"
           /></RouterLink>
           <CvLinks prominent />
           <a
@@ -59,7 +60,7 @@ const featuredProjects = publicProjects
             ><AppIcon name="github" :size="17" />GitHub</a
           >
           <RouterLink to="/#contact" class="button button-quiet"
-            >Contact Me <AppIcon name="mail" :size="17"
+            >Contact <AppIcon name="mail" :size="17"
           /></RouterLink>
         </div>
         <div class="hero-meta">
@@ -157,10 +158,22 @@ const featuredProjects = publicProjects
             </div>
           </article>
         </div>
-        <div class="about-links">
-          <RouterLink to="/#experience" class="text-link"
-            >My experience <AppIcon name="arrow" /></RouterLink
-          ><CvLinks />
+        <div class="about-links" role="group" aria-label="Experience and CV">
+          <RouterLink to="/#experience" class="button button-light"
+            >My Experience <AppIcon name="arrow" /></RouterLink
+          >
+          <a
+            v-if="profile.cvUrl"
+            :href="profile.cvUrl"
+            class="button button-light"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View CV (PDF, opens in a new tab)"
+            >View CV (PDF) <AppIcon name="arrow" /></a
+          >
+          <RouterLink v-else to="/#contact" class="button button-light"
+            >Request CV <AppIcon name="mail" /></RouterLink
+          >
         </div>
       </div>
     </section>
