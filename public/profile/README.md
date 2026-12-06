@@ -3,10 +3,9 @@
 `portrait.png` is the owner-supplied `dev-pp.png`, copied unchanged for the hero
 and About portrait. Existing image detection and initials-on-error behavior apply.
 
-Add an owner-approved image named `portrait.webp` (preferred), `portrait.avif`,
-`portrait.jpg`, `portrait.jpeg`, or `portrait.png` here. Vite detects the first
-matching filename in that order at startup/build time. Restart Vite and rebuild
-or redeploy after adding it. Until then, an NCA initials mark is displayed in the circular hero frame.
+The profile links directly to `/profile/portrait.png`; replacing that file updates
+both Hero and About. If you use a different filename, update `profile.portraitUrl`
+in `src/data/portfolio.ts`. Failed loads show initials instead of a broken image.
 The previous robot was decorative artwork, not a chatbot or a portrait placeholder;
 it is no longer rendered in the hero. Its reusable source remains in the repository.
 

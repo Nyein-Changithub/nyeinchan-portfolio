@@ -1,11 +1,10 @@
 import type { Project } from '../types/portfolio'
 
 declare const __PUBLIC_CV_URL__: string | null
-declare const __PROFILE_PORTRAIT_URL__: string | null
 
 export const profile = {
   name: 'Nyein Chan Aung',
-  portraitUrl: typeof __PROFILE_PORTRAIT_URL__ === 'undefined' ? null : __PROFILE_PORTRAIT_URL__,
+  portraitUrl: '/profile/portrait.png' as string | null,
   role: 'Backend & Mobile Application Developer',
   focus: 'PHP / Laravel · Flutter · MySQL',
   availability: 'Open to full-time onsite opportunities',

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import DeveloperPortrait from '../components/DeveloperPortrait.vue'
+import RoleTypewriter from '../components/RoleTypewriter.vue'
 import { useRevealMotion } from '../composables/revealMotion'
 import AppIcon from '../components/AppIcon.vue'
 import SectionHeading from '../components/SectionHeading.vue'
@@ -39,6 +40,7 @@ const featuredProjects = publicProjects
           <span class="hero-name-highlight">{{ profile.name }}</span>
         </h1>
         <h2 class="hero-role">{{ profile.role }}</h2>
+        <RoleTypewriter class="hero-role-animation" />
         <p class="hero-focus">{{ profile.focus }}</p>
         <p class="hero-description">
           I build Laravel backends and Flutter apps, from database design and REST APIs to
@@ -106,6 +108,7 @@ const featuredProjects = publicProjects
         <DeveloperPortrait />
         <h3>{{ profile.name }}</h3>
         <p>{{ profile.role }}</p>
+        <RoleTypewriter class="about-role-animation" />
         <dl class="about-facts">
           <div>
             <dt>Location</dt>

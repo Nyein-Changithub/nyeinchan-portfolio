@@ -1468,3 +1468,64 @@ textarea::placeholder {
 :root[data-theme='light'] .theme-toggle {
   color: #926700;
 }
+
+/* Typewriter roles: static professional title stays readable above the animation. */
+.role-typewriter {
+  min-width: 0;
+  margin-top: 14px;
+}
+.role-typewriter-label {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+}
+.role-typewriter-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 3px;
+  min-height: 2.9em;
+  color: var(--accent-text);
+  font-size: clamp(0.875rem, 1.3vw, 1.0625rem);
+  font-weight: 650;
+  letter-spacing: 0.045em;
+}
+.role-typewriter-text {
+  overflow-wrap: anywhere;
+}
+.role-typewriter-caret {
+  color: var(--cyan);
+  font-weight: 400;
+}
+.role-interest {
+  color: var(--text-secondary);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  margin-left: 7px;
+}
+.about-role-animation {
+  text-align: center;
+  margin-top: 15px;
+}
+.about-role-animation .role-typewriter-line {
+  justify-content: center;
+  font-size: 0.875rem;
+}
+@keyframes typewriter-caret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='on'] .role-typewriter.is-running .role-typewriter-caret {
+    animation: typewriter-caret 1s step-end infinite;
+  }
+}
