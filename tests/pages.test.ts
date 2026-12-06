@@ -76,8 +76,9 @@ describe('recruiter-facing pages', () => {
     const cards = html.match(/<article class="project-card(?:\s|")/g) || []
     expect(cards.length).toBeGreaterThan(0)
     expect(cards.length).toBeLessThanOrEqual(3)
-    expect(html).toContain('Healthcare Appointment &amp; Consultation Platform')
-    expect(html).toContain('/work/hotel-api-integration')
+    expect(html).toContain('Real-Time Healthcare &amp; Consultation Platform')
+    expect(html).toContain('/work/ai-sales-agent')
+    expect(html).not.toContain('/work/hotel-api-integration')
     const order = [
       'id="home"',
       'id="about"',
@@ -262,6 +263,41 @@ describe('recruiter-facing pages', () => {
       /<a(?=[^>]*href="\/work\/transport-mobile-maintenance#overview")(?=[^>]*case-nav-current)(?=[^>]*aria-current="location")[^>]*>/,
     )
     expect(nav?.match(/href="\/work\/transport-mobile-maintenance#/g)).toHaveLength(6)
+  })
+  it.each(['telemedicine-workflows', 'transport-mobile-maintenance', 'ai-sales-agent'])(
+    'renders the structured contribution and conceptual flow for %s',
+    async (slug) => {
+      const { html } = await renderPage(`/work/${slug}`)
+      const headings = [
+        '01 / Problem',
+        '02 / My contribution',
+        '03 / Simplified flow',
+        '04 / Decisions',
+        '05 / Outcome',
+      ]
+      let previous = -1
+      for (const heading of headings) {
+        const position = html.indexOf(heading)
+        expect(position).toBeGreaterThan(previous)
+        previous = position
+      }
+      expect(html).toContain('<figure class="case-flow">')
+      expect(html).toContain('aria-label="Simplified workflow"')
+      expect(html).toContain('Supporting capabilities')
+      expect(html).toContain('Technical rationale:')
+      expect(html).toContain('does not imply sole ownership')
+      if (slug === 'ai-sales-agent') {
+        expect(html).toContain('after-hours freelance')
+        expect(html).toContain('Python')
+        expect(html).toContain('webhook')
+        expect(html).toContain('not a completed or publicly deployed agent')
+      }
+    },
+  )
+  it('retains hotel and commerce contributions in the work archive', async () => {
+    const { html } = await renderPage('/work')
+    expect(html).toContain('/work/hotel-api-integration')
+    expect(html).toContain('/work/ecommerce-maintenance')
   })
   it.each(publicProjects.map((project) => [project.slug, project.title]))(
     'renders the direct case-study route for %s',

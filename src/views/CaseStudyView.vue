@@ -3,6 +3,7 @@ import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import AppIcon from '../components/AppIcon.vue'
 import ProjectVisual from '../components/ProjectVisual.vue'
+import CaseStudyFlow from '../components/CaseStudyFlow.vue'
 import NotFoundView from './NotFoundView.vue'
 import { projectLabels, publicProjects } from '../data/portfolio'
 import { caseStudySections, useCaseStudyNavigation } from '../composables/caseStudyNavigation'
@@ -44,12 +45,12 @@ watch(
           <p>{{ project.status }}</p>
         </div>
         <div>
-          <span>Content basis</span>
+          <span>Contribution scope</span>
           <p>
             {{
               project.evidence === 'cv_reported'
-                ? 'CV-based contribution summary'
-                : 'Implemented in this portfolio repository'
+                ? 'Professional contribution · Anonymized'
+                : 'Independent portfolio project'
             }}
           </p>
         </div>
@@ -71,8 +72,8 @@ watch(
       </nav>
       <div class="case-article">
         <section id="context">
-          <p class="eyebrow">01 / Context</p>
-          <h2>The business workflow.</h2>
+          <p class="eyebrow">01 / Problem</p>
+          <h2>The workflow to support.</h2>
           <p>{{ project.context }}</p>
         </section>
         <section id="contributions">
@@ -85,20 +86,22 @@ watch(
           </ul>
         </section>
         <section id="overview">
-          <p class="eyebrow">03 / Technical highlights</p>
-          <h2>The work involved.</h2>
-          <p class="scope-caption">
-            High-level scope only; no confidential internal architecture is shown.
-          </p>
-          <ol class="overview-list">
+          <p class="eyebrow">03 / Simplified flow</p>
+          <h2>How the workflow connects.</h2>
+          <CaseStudyFlow v-if="project.flow" :flow="project.flow" />
+          <ol v-else class="overview-list">
             <li v-for="(item, index) in project.overview" :key="item">
               <span>{{ String(index + 1).padStart(2, '0') }}</span>{{ item }}
             </li>
           </ol>
         </section>
         <section id="decisions">
-          <p class="eyebrow">04 / Scope &amp; evidence</p>
-          <h2>Technical contribution &amp; boundaries.</h2>
+          <p class="eyebrow">04 / Decisions</p>
+          <h2>Engineering choices &amp; contribution.</h2>
+          <p class="scope-caption">
+            Contribution describes my work. Technical rationale explains the approach; it does not
+            imply sole ownership of team architecture decisions.
+          </p>
           <article
             v-for="note in project.technicalNotes"
             :key="note.title"
@@ -107,6 +110,9 @@ watch(
           >
             <h3>{{ note.title }}</h3>
             <p>{{ note.confirmed }}</p>
+            <p v-if="note.rationale" class="decision-rationale">
+              <strong>Technical rationale:</strong> {{ note.rationale }}
+            </p>
             <details class="scope-boundary">
               <summary>Scope limitation</summary>
               <p>{{ note.limitation }}</p>
@@ -114,8 +120,8 @@ watch(
           </article>
         </section>
         <section id="outcome">
-          <p class="eyebrow">05 / Status</p>
-          <h2>Current status and limitations.</h2>
+          <p class="eyebrow">05 / Outcome</p>
+          <h2>What the contribution supports.</h2>
           <p>{{ project.outcome }}</p>
         </section>
         <section id="stack">

@@ -2,11 +2,11 @@ import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 export const caseStudySections = [
-  { id: 'context', label: '01 · Context' },
+  { id: 'context', label: '01 · Problem' },
   { id: 'contributions', label: '02 · My contribution' },
-  { id: 'overview', label: '03 · Technical highlights' },
-  { id: 'decisions', label: '04 · Scope & evidence' },
-  { id: 'outcome', label: '05 · Status' },
+  { id: 'overview', label: '03 · Simplified flow' },
+  { id: 'decisions', label: '04 · Decisions' },
+  { id: 'outcome', label: '05 · Outcome' },
   { id: 'stack', label: '06 · Tech stack' },
 ] as const
 export type CaseSection = (typeof caseStudySections)[number]['id']

@@ -292,7 +292,7 @@ export const about = {
 export const projects: Project[] = [
   {
     slug: 'telemedicine-workflows',
-    title: 'Healthcare Appointment & Consultation Platform',
+    title: 'Real-Time Healthcare & Consultation Platform',
     shortTitle: 'Connecting care, from API to app.',
     type: 'professional',
     published: true,
@@ -302,9 +302,10 @@ export const projects: Project[] = [
     evidence: 'cv_reported',
     featured: true,
     visual: 'health',
-    summary: 'Laravel APIs and Flutter features supporting appointment and consultation workflows.',
+    summary:
+      'Laravel APIs, Flutter features, real-time consultation updates, and queued background workflows for healthcare.',
     context:
-      'A healthcare application brings together patient, doctor, appointment, consultation, prescription, payment, and notification workflows. I contributed across database design, Laravel backend, REST APIs, and Flutter development in a new application. This remains ongoing as reported in the CV.',
+      'Appointment and consultation workflows need connected patient, doctor, prescription, payment, and notification data. Mobile features also need consultation status updates, video communication, and document uploads. My contribution covered relational data design, Laravel APIs, integrations, and Flutter features.',
     role: 'Database design, Laravel APIs, backend workflows, and Flutter features.',
     cardHighlights: [
       'Designed relational healthcare data models.',
@@ -324,25 +325,53 @@ export const projects: Project[] = [
       'Background processing and real-time communication',
       'External video consultation and media storage services',
     ],
+    flow: {
+      caption:
+        'Anonymized conceptual flow of the contribution. Supporting capabilities are grouped separately; this is not the private production topology or an exact request sequence.',
+      steps: [
+        { title: 'Flutter app', detail: 'Appointment and consultation interactions.' },
+        { title: 'Laravel APIs', detail: 'Access checks and healthcare workflow logic.' },
+        { title: 'MySQL', detail: 'Related patient, doctor, appointment, and prescription data.' },
+      ],
+      supporting: [
+        {
+          title: 'Redis queues & scheduler',
+          detail: 'Background notifications, media tasks, and scheduled reminders.',
+        },
+        { title: 'Laravel Reverb', detail: 'Real-time consultation status updates.' },
+        {
+          title: 'ZEGOCLOUD & Cloudflare R2',
+          detail: 'Video consultation integration and document/media storage.',
+        },
+      ],
+    },
     technicalNotes: [
       {
-        title: 'Business-logic boundaries',
-        confirmed: 'Covered across Laravel APIs and workflow logic as noted in the CV.',
+        title: 'Relational data and API workflows',
+        confirmed:
+          'Designed relational healthcare data models and developed Laravel REST APIs for appointment and consultation workflows.',
+        rationale:
+          'Relational models express connected business records, while API access checks keep authorization at the application boundary.',
         limitation:
-          'Specific per-workflow Service, Repository, and DTO class boundaries are not detailed in the CV.',
+          'Private schemas, endpoint contracts, and exact transaction or locking rules are excluded.',
       },
       {
-        title: 'State consistency',
+        title: 'Why background jobs and Redis?',
         confirmed:
-          'The CV describes appointment and consultation workflows and backend business-logic development.',
+          'Used Redis-backed Laravel queues and scheduled tasks for notifications, media processing, and reminders.',
+        rationale:
+          'Queues allow background work to run separately from an interactive request. Scheduling supports work that needs to run later or at recurring times.',
         limitation:
-          'Exact transaction, locking, and race-condition implementation details are not specified in the CV.',
+          'No measured latency improvement is claimed. Worker topology, retry policies, and job payloads are not disclosed.',
       },
       {
-        title: 'Background work & integrations',
+        title: 'Real-time updates and external services',
         confirmed:
-          'The CV reports work with Redis, Laravel Queues / Jobs / Scheduler, Reverb, Cloudflare R2, and external video services.',
-        limitation: 'Specific job-by-job retry and failure rules are not detailed in the CV.',
+          'Worked with Laravel Reverb for live updates, ZEGOCLOUD for video consultations, and Cloudflare R2 for media storage.',
+        rationale:
+          'Status updates, video sessions, and stored documents serve different workflow needs and can be explained as separate capabilities.',
+        limitation:
+          'This describes integration contributions, not ownership of the external services or all architecture decisions.',
       },
     ],
     stack: [
@@ -356,17 +385,17 @@ export const projects: Project[] = [
       'Laravel Queues',
       'Laravel Reverb',
       'Cloudflare R2',
-      'Video integration',
+      'ZEGOCLOUD',
     ],
     outcome:
-      'Described as ongoing in the CV. The available material does not include measured performance results or a confirmed launch date.',
+      'Contributions support connected appointment and consultation workflows across APIs and Flutter, including live updates, video, media storage, and background tasks. The work remains ongoing; no launch date or measured performance result is claimed.',
     repository: null,
     liveDemo: null,
     disclosure: contributionDisclaimer,
   },
   {
     slug: 'transport-mobile-maintenance',
-    title: 'Intercity Transport Booking Applications',
+    title: 'Intercity Booking & Mobile Release Workflows',
     shortTitle: 'Keeping booking apps moving.',
     type: 'professional',
     published: true,
@@ -383,7 +412,7 @@ export const projects: Project[] = [
     role: 'Web frontend and admin dashboard maintenance, Flutter features, REST API integration, and mobile releases.',
     cardHighlights: [
       'Updated booking web interfaces, mobile layouts, and admin dashboards.',
-      'Integrated REST APIs and push notifications.',
+      'Integrated REST APIs and OneSignal notifications.',
       'Contributed to mobile updates and store releases.',
     ],
     contributions: [
@@ -400,25 +429,64 @@ export const projects: Project[] = [
       'Application-specific feature and notification work',
       'Version updates and store release processes',
     ],
+    flow: {
+      caption:
+        'Anonymized conceptual booking flow. Release preparation is a separate delivery workflow; this is not a production infrastructure diagram.',
+      steps: [
+        {
+          title: 'Web & Flutter interfaces',
+          detail: 'Customer booking views and mobile app features.',
+        },
+        {
+          title: 'Laravel APIs',
+          detail: 'Existing booking workflows and application integration.',
+        },
+        { title: 'MySQL', detail: 'Relational booking data used by the existing applications.' },
+      ],
+      supporting: [
+        { title: 'OneSignal', detail: 'Booking confirmations and trip-alert notifications.' },
+        {
+          title: 'Admin dashboards',
+          detail: 'Maintenance of existing operational web interfaces.',
+        },
+        {
+          title: 'Mobile release workflow',
+          detail:
+            'OS/SDK compliance updates, version preparation, Google Play publishing, and App Store release contributions.',
+        },
+      ],
+    },
     technicalNotes: [
       {
-        title: 'Working within existing codebases',
+        title: 'Extend existing booking workflows',
         confirmed:
-          'Worked within existing Flutter codebases to add features, integrate APIs and notifications, and prepare updates as listed in the CV.',
+          'Maintained existing Flutter applications, customer-facing web views, admin dashboards, and backend integration workflows.',
+        rationale:
+          'Working within an existing application requires understanding its current business flow before extending features and connected interfaces.',
         limitation:
-          'Specific regression-prevention procedures and application-by-application state-management choices are not detailed in the CV.',
+          'No high-concurrency throughput, seat-locking strategy, or ownership of the full booking product is claimed.',
       },
       {
-        title: 'Release responsibility',
+        title: 'Booking communication',
         confirmed:
-          'The CV describes Google Play publishing, Apple App Store release participation, and preparation of application version updates.',
+          'Integrated REST APIs and OneSignal notification workflows for booking confirmations and trip alerts.',
+        rationale:
+          'In-app booking data and push notifications address different interaction needs: opening a workflow and receiving an update.',
+        limitation: 'Private payloads, notification routing, and delivery guarantees are excluded.',
+      },
+      {
+        title: 'Prepare mobile releases',
+        confirmed:
+          'Worked on OS/SDK compliance, application version updates, Google Play publishing, and Apple App Store release contributions.',
+        rationale:
+          'Maintaining an app includes keeping it compatible with platform requirements and preparing updates for distribution.',
         limitation:
-          'Exact store-account ownership, signing responsibility, release versions, and dates are not specified in the CV.',
+          'Store credentials, signing material, internal release processes, and exact release versions are excluded.',
       },
     ],
-    stack: ['Flutter', 'Dart', 'REST APIs', 'Push notifications'],
+    stack: ['Laravel', 'PHP', 'MySQL', 'Flutter', 'Dart', 'REST APIs', 'OneSignal'],
     outcome:
-      'The CV reports feature updates and release contributions. Exact version numbers, release dates, and measured outcomes are not provided.',
+      'Delivered feature and maintenance contributions across existing booking interfaces and mobile apps, notification integrations, and production mobile updates. No release-frequency, booking-volume, or performance metrics are claimed.',
     repository: null,
     liveDemo: null,
     disclosure: contributionDisclaimer,
@@ -433,7 +501,7 @@ export const projects: Project[] = [
     domain: 'Travel',
     status: 'Contribution',
     evidence: 'cv_reported',
-    featured: true,
+    featured: false,
     visual: 'hotel',
     summary:
       'Hotel API integration alongside web interface, responsive layout, and admin dashboard maintenance in an existing booking platform.',
@@ -541,7 +609,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'ai-sales-agent',
-    title: 'AI-Assisted Sales Workflow Integration',
+    title: 'AI-Assisted Sales & Booking Integration',
     shortTitle: 'Connecting sales and booking systems.',
     type: 'professional',
     published: true,
@@ -549,48 +617,82 @@ export const projects: Project[] = [
     domain: 'Sales & transport',
     status: 'Ongoing in CV',
     evidence: 'cv_reported',
-    featured: false,
+    featured: true,
     visual: 'integration',
     summary:
-      'Backend and system integration contributions within a small engineering team, connected to an existing transport booking ecosystem.',
+      'Ongoing team-based integration of an AI sales workflow with existing booking APIs and webhooks, using Python and Laravel.',
     context:
-      'An ongoing professional AI-assisted sales workflow integration project connected to an existing transport booking ecosystem. The CV describes team collaboration, architecture analysis, and backend integration work.',
-    role: 'Backend and API integration contributor within a small engineering team.',
+      'An AI-assisted sales workflow needs to connect booking enquiries with an existing transport system. The contribution focuses on understanding legacy workflows and integrating backend APIs and webhook handlers without describing the private system architecture.',
+    role: 'Backend API and webhook integration contributor in an ongoing team project, assigned as after-hours freelance work.',
     cardHighlights: [
-      'Supported backend and system integration.',
-      'Analyzed existing integration requirements.',
-      'Collaborated on technical planning.',
+      'Analyze legacy booking integration requirements.',
+      'Contribute Laravel APIs and webhook handlers.',
+      'Collaborate on a Python / LLM-agent integration.',
     ],
     contributions: [
-      'Contributed to backend and system integration work.',
-      'Analyzed existing system architecture and integration requirements.',
-      'Supported backend and API integration tasks.',
-      'Participated in technical planning and implementation discussions with teammates.',
+      'Collaborate with an engineering team on AI-assisted sales integration for an existing booking ecosystem.',
+      'Analyze legacy architecture and booking-query workflows to identify backend integration requirements.',
+      'Contribute to Laravel API endpoints, webhook handlers, and booking-query integration tasks.',
+      'Participate in technical planning and implementation discussions with teammates.',
     ],
     overview: [
-      'Existing transport booking ecosystem',
-      'Backend and API integration between systems',
-      'Team-based architecture analysis and technical planning',
+      'AI-assisted sales enquiries and a Python agent integration',
+      'Laravel API and webhook integration boundaries',
+      'Existing booking-system query workflows',
     ],
+    flow: {
+      caption:
+        'Conceptual integration scope for ongoing work, not a completed or publicly deployed agent. Arrows show the intended relationship between capabilities, not private endpoints or an exact execution sequence.',
+      steps: [
+        {
+          title: 'Sales enquiry',
+          detail: 'A customer question related to an existing booking workflow.',
+        },
+        {
+          title: 'Python / agent integration',
+          detail: 'Team-based AI-assisted sales integration work.',
+        },
+        {
+          title: 'Laravel API boundary',
+          detail: 'Backend endpoints and booking-query integration.',
+        },
+        { title: 'Existing booking system', detail: 'Legacy workflows used by the integration.' },
+      ],
+      supporting: [
+        {
+          title: 'Webhook handlers',
+          detail:
+            'Part of the ongoing backend integration scope; private event contracts are excluded.',
+        },
+        {
+          title: 'Team contribution',
+          detail: 'After-hours freelance collaboration, not sole product or model ownership.',
+        },
+      ],
+    },
     technicalNotes: [
       {
-        title: 'Integration with existing systems',
+        title: 'Integrate at the API boundary',
         confirmed:
-          'The CV describes analysis of existing architecture and contributions to backend, API, and system integration.',
+          'Analyze legacy workflows and contribute backend API endpoints and webhook handlers for automated booking queries.',
+        rationale:
+          'An API boundary lets an integration interact with application workflows without exposing the private system directly in this case study.',
         limitation:
-          'Frameworks, AI providers, model choices, agent orchestration, and production deployment details are not specified in the CV.',
+          'Exact contracts, authentication details, provider choices, and production rollout are not disclosed or claimed.',
       },
       {
-        title: 'Team contribution',
+        title: 'Separate agent scope from backend contribution',
         confirmed:
-          'The CV describes work with a small engineering team and participation in technical planning and implementation discussions.',
+          'Collaborate on an integration project whose technologies include Python, Laravel, REST APIs, webhooks, and LLM/agent integration.',
+        rationale:
+          'Describing the agent integration separately from API work makes the team responsibility and backend contribution easier to assess.',
         limitation:
-          'The CV does not establish sole ownership, model development responsibility, or measured sales outcomes.',
+          'No sole ownership of the Python agent, AI model development, deployed automation, or measured sales outcome is claimed.',
       },
     ],
-    stack: ['API integration', 'System integration'],
+    stack: ['Python', 'Laravel', 'PHP', 'REST APIs', 'Webhooks', 'LLM / Agent integration'],
     outcome:
-      'Ongoing in the CV. A launch date, implementation stack, and measured results have not been provided.',
+      'Ongoing team integration work covering legacy workflow analysis, API endpoints, and webhook integration. A completed launch, automated-booking success rate, and measured sales results are not claimed.',
     repository: null,
     liveDemo: null,
     disclosure: contributionDisclaimer,

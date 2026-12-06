@@ -63,6 +63,11 @@ describe('public content boundaries', () => {
     }
     const featured = publicProjects.filter((project) => project.featured)
     expect(featured.length).toBe(3)
+    expect(featured.map((project) => project.slug)).toEqual([
+      'telemedicine-workflows',
+      'transport-mobile-maintenance',
+      'ai-sales-agent',
+    ])
     expect(featured.length).toBeLessThanOrEqual(3)
     expect(featured.every((project) => project.type === 'professional')).toBe(true)
   })

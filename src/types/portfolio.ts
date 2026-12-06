@@ -4,6 +4,7 @@ export interface TechnicalNote {
   title: string
   confirmed: string
   limitation: string
+  rationale?: string
 }
 export interface Project {
   slug: string
@@ -23,6 +24,11 @@ export interface Project {
   cardHighlights: string[]
   contributions: string[]
   overview: string[]
+  flow?: {
+    caption: string
+    steps: { title: string; detail: string }[]
+    supporting: { title: string; detail: string }[]
+  }
   technicalNotes: TechnicalNote[]
   stack: string[]
   outcome: string
