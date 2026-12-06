@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { profile } from '../data/portfolio'
 import AppIcon from './AppIcon.vue'
-import { ref } from 'vue'
+import { useTransientFeedback } from '../composables/transientFeedback'
 defineProps<{ requestViaEmail?: boolean; prominent?: boolean; requestOnly?: boolean }>()
-const feedback = ref('')
+const { feedback, showFeedback } = useTransientFeedback()
 </script>
 
 <template>
@@ -13,8 +13,9 @@ const feedback = ref('')
       :href="`mailto:${profile.email}?subject=CV%20request`"
       :class="prominent ? 'button button-light' : 'text-link'"
       @click="
-        feedback =
-          'Email app requested for a CV enquiry. If no app opens, copy the email address in the contact section.'
+        showFeedback(
+          'Email app requested for a CV enquiry. If no app opens, copy the email address in the contact section.',
+        )
       "
     >
       Request CV <AppIcon name="mail" :size="16" />
@@ -26,7 +27,7 @@ const feedback = ref('')
         class="text-link"
         target="_blank"
         rel="noopener noreferrer"
-        @click="feedback = 'CV requested in a new tab. If it did not open, use Download CV.'"
+        @click="showFeedback('CV requested in a new tab. If it did not open, use Download CV.')"
       >
         View CV (PDF) <AppIcon name="arrow" :size="16" />
       </a>
@@ -34,7 +35,7 @@ const feedback = ref('')
         :href="profile.cvUrl"
         :class="prominent ? 'button button-light' : 'text-link'"
         download
-        @click="feedback = 'CV download requested. Check your browser downloads, or use View CV.'"
+        @click="showFeedback('CV download requested. Check your browser downloads.')"
       >
         Download CV <AppIcon name="download" :size="16" />
       </a>
@@ -44,8 +45,9 @@ const feedback = ref('')
       :href="`mailto:${profile.email}?subject=CV%20request`"
       class="text-link"
       @click="
-        feedback =
-          'Email app requested for a CV enquiry. If no app opens, use Copy email or Open Gmail below.'
+        showFeedback(
+          'Email app requested for a CV enquiry. If no app opens, use Copy email or Open Gmail below.',
+        )
       "
     >
       Request CV by email <AppIcon name="arrow" :size="16" />

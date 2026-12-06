@@ -74,9 +74,9 @@ export const engineeringEvidence = [
   },
   {
     title: 'Production maintenance',
-    summary: 'Feature updates and fixes in existing applications',
+    summary: 'Web interfaces, admin dashboards, and application fixes',
     detail:
-      'Feature updates and maintenance within existing booking, commerce, and mobile codebases.',
+      'Feature updates and fixes across customer-facing web interfaces, responsive mobile web layouts, admin dashboards, and Flutter apps in existing booking and commerce systems.',
   },
   {
     title: 'Git & delivery workflows',
@@ -156,6 +156,7 @@ export const techStack = [
       'Google Play publishing / App Store participation',
       'Blade / jQuery / Bootstrap',
       'JavaScript / HTML / CSS',
+      'Responsive web views / Admin dashboards',
       'Vue.js / TypeScript',
     ],
   },
@@ -171,6 +172,7 @@ export const experience = [
     contributions: [
       'Designed relational MySQL data models and developed Laravel REST APIs, authentication, authorization, and business logic.',
       'Contributed Flutter features and API integrations to healthcare, transport booking, and commerce workflows.',
+      'Maintained customer-facing web interfaces, responsive mobile layouts, and admin dashboards across transport, hotel booking, and e-commerce applications.',
       'Worked with Redis, queues, jobs, scheduling, notifications, and third-party service integrations.',
       'Contributed to hotel inventory and booking API integration, and an ongoing AI-assisted sales workflow with a development team.',
       'Supported Linux server setup, application deployment, Google Play publishing, and Apple App Store release processes.',
@@ -368,19 +370,19 @@ export const projects: Project[] = [
     shortTitle: 'Keeping booking apps moving.',
     type: 'professional',
     published: true,
-    categories: ['backend', 'mobile', 'integrations'],
+    categories: ['backend', 'frontend', 'mobile', 'integrations'],
     domain: 'Transport',
     status: 'Contribution',
     evidence: 'cv_reported',
     featured: true,
     visual: 'transport',
     summary:
-      'Feature development, API integration, and release participation across existing Flutter booking applications.',
+      'Web and admin dashboard maintenance, responsive mobile views, API integration, and Flutter release contributions across existing booking applications.',
     context:
       'Established transport applications need ongoing feature work, integrations, and application updates. My work involved feature development and maintenance within existing production codebases.',
-    role: 'Application features, Flutter maintenance, REST API integration, and mobile releases.',
+    role: 'Web frontend and admin dashboard maintenance, Flutter features, REST API integration, and mobile releases.',
     cardHighlights: [
-      'Extended existing booking application features.',
+      'Updated booking web interfaces, mobile layouts, and admin dashboards.',
       'Integrated REST APIs and push notifications.',
       'Contributed to mobile updates and store releases.',
     ],
@@ -389,9 +391,11 @@ export const projects: Project[] = [
       'Contributed to Flutter development, prepared and uploaded production releases, published versions to Google Play, and participated in Apple App Store release processes.',
       'Added features, updated existing functionality, and prepared and released a new application version.',
       'Contributed to backend and application features across existing transport booking systems.',
+      'Maintained customer-facing web interfaces, responsive mobile web views, and admin dashboards within existing transport booking systems.',
     ],
     overview: [
       'Existing Flutter booking applications',
+      'Customer-facing web interfaces, responsive layouts, and admin dashboards',
       'Backend REST API integration',
       'Application-specific feature and notification work',
       'Version updates and store release processes',
@@ -425,31 +429,34 @@ export const projects: Project[] = [
     shortTitle: 'Connecting hotel services.',
     type: 'professional',
     published: true,
-    categories: ['backend', 'integrations'],
+    categories: ['backend', 'frontend', 'integrations'],
     domain: 'Travel',
     status: 'Contribution',
     evidence: 'cv_reported',
     featured: true,
     visual: 'hotel',
-    summary: 'External API request and response workflows for an existing hotel booking platform.',
+    summary:
+      'Hotel API integration alongside web interface, responsive layout, and admin dashboard maintenance in an existing booking platform.',
     context:
       'An existing production hotel booking platform. The CV describes contribution to international hotel-service integration through external hotel APIs, including hotel-related data and booking workflows.',
-    role: 'Laravel backend and third-party API integration contribution.',
+    role: 'Laravel backend, third-party API integration, web frontend, and admin dashboard maintenance.',
     cardHighlights: [
       'Integrated external hotel-service APIs.',
       'Handled API request and response workflows.',
-      'Supported hotel data and booking integrations.',
+      'Maintained booking web views and admin dashboards.',
     ],
     contributions: [
       'Worked within the existing hotel booking platform.',
       'Integrated international hotel services through external hotel APIs.',
       'Handled API request and response workflows.',
       'Supported hotel data, booking, and external-system integration requirements.',
+      'Updated customer-facing hotel booking web views, responsive mobile layouts, and admin dashboard interfaces within the existing application.',
     ],
     overview: [
       'Existing Laravel hotel booking application',
       'External API requests and responses',
       'Hotel-related data and booking integration',
+      'Booking web views, responsive layouts, and admin dashboards',
     ],
     technicalNotes: [
       {
@@ -480,7 +487,7 @@ export const projects: Project[] = [
     shortTitle: 'Extending an existing storefront.',
     type: 'professional',
     published: true,
-    categories: ['backend', 'mobile', 'integrations'],
+    categories: ['backend', 'frontend', 'mobile', 'integrations'],
     domain: 'Commerce',
     status: 'Contribution',
     evidence: 'cv_reported',
@@ -490,15 +497,16 @@ export const projects: Project[] = [
       'Cross-layer feature and maintenance contributions to the existing e-commerce platform.',
     context:
       'An existing production e-commerce platform requiring maintenance and feature enhancements across frontend, backend, and mobile application layers.',
-    role: 'Laravel, Blade / jQuery, and Flutter contribution work.',
+    role: 'Laravel, Blade / jQuery storefront and admin dashboard maintenance, responsive layouts, and Flutter contributions.',
     cardHighlights: [
       'Maintained Laravel backend functionality.',
-      'Added Blade, jQuery, and JavaScript features.',
+      'Updated storefront views, mobile layouts, and admin dashboards.',
       'Contributed to Flutter features and notifications.',
     ],
     contributions: [
       'Added features and maintained existing application functionality.',
       'Developed frontend functionality with Blade, jQuery, JavaScript, HTML, and CSS.',
+      'Maintained responsive storefront layouts and admin dashboard interfaces in the existing e-commerce application.',
       'Developed and maintained Laravel backend functionality.',
       'Participated in Flutter mobile feature development and push notification integration.',
     ],

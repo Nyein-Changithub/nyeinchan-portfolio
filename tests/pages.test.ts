@@ -234,6 +234,19 @@ describe('recruiter-facing pages', () => {
     expect(html).toContain('Vue.js Developer Portfolio')
     expect(html).not.toContain('/work/telemedicine-workflows')
   })
+  it('includes anonymized professional web maintenance in frontend filters', async () => {
+    const { html } = await renderPage('/work?category=frontend&type=professional')
+    for (const slug of [
+      'transport-mobile-maintenance',
+      'hotel-api-integration',
+      'ecommerce-maintenance',
+    ]) {
+      expect(html).toContain(`/work/${slug}`)
+    }
+    expect(html).toContain('admin dashboard')
+    expect(html).not.toContain('/work/developer-portfolio')
+    expect(html).not.toContain('Vue.js')
+  })
   it('offers recovery for empty category/type combinations', async () => {
     const { html } = await renderPage('/work?category=mobile&type=independent')
     expect(html).toContain('No projects in this combination.')

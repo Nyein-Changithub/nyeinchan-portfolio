@@ -3,21 +3,26 @@ import { computed, ref, watch } from 'vue'
 import AppIcon from './AppIcon.vue'
 import CvLinks from './CvLinks.vue'
 import { profile } from '../data/portfolio'
+import { useTransientFeedback } from '../composables/transientFeedback'
 const name = ref('')
 const email = ref('')
 const message = ref('')
-const feedback = ref('')
-const emailFeedback = ref('')
 const manualDraft = ref('')
 const form = ref<HTMLFormElement | null>(null)
 const emailCopied = ref(false)
 const draftCopied = ref(false)
+const { feedback, showFeedback, clearFeedback } = useTransientFeedback(() => {
+  draftCopied.value = false
+})
+const { feedback: emailFeedback, showFeedback: showEmailFeedback } = useTransientFeedback(() => {
+  emailCopied.value = false
+})
 const copyingEmail = ref(false)
 const copyingDraft = ref(false)
 watch([name, email, message], () => {
   draftCopied.value = false
   manualDraft.value = ''
-  feedback.value = ''
+  clearFeedback()
 })
 const subject = computed(
   () => `Portfolio enquiry${name.value.trim() ? ` from ${name.value.trim()}` : ''}`,
@@ -36,7 +41,7 @@ const gmailUrl = computed(
 function validDraft() {
   if (!form.value?.reportValidity()) return false
   if (!name.value.trim() || !message.value.trim()) {
-    feedback.value = 'Please add your name and a message; spaces alone are not enough.'
+    showFeedback('Please add your name and a message; spaces alone are not enough.')
     return false
   }
   return true
@@ -44,8 +49,9 @@ function validDraft() {
 function compose() {
   if (!validDraft()) return
   window.location.href = mailUrl.value
-  feedback.value =
-    'Email app requested. Your message has not been sent. If no app opens, copy the draft or open Gmail below.'
+  showFeedback(
+    'Email app requested. Your message has not been sent. If no app opens, copy the draft or open Gmail below.',
+  )
 }
 async function copyEmail() {
   copyingEmail.value = true
@@ -53,9 +59,9 @@ async function copyEmail() {
   try {
     await navigator.clipboard.writeText(profile.email)
     emailCopied.value = true
-    emailFeedback.value = 'Email address copied. Paste it into your preferred email service.'
+    showEmailFeedback('Email address copied. Paste it into your preferred email service.')
   } catch {
-    emailFeedback.value = `Clipboard unavailable. Select and copy the address above: ${profile.email}`
+    showEmailFeedback(`Clipboard unavailable. Select and copy the address above: ${profile.email}`)
   } finally {
     copyingEmail.value = false
   }
@@ -69,10 +75,10 @@ async function copyDraft() {
     await navigator.clipboard.writeText(draft)
     manualDraft.value = ''
     draftCopied.value = true
-    feedback.value = 'Draft copied. Paste it into any email service, review it, then send.'
+    showFeedback('Draft copied. Paste it into any email service, review it, then send.')
   } catch {
     manualDraft.value = draft
-    feedback.value = 'Clipboard unavailable. Select and copy your draft below.'
+    showFeedback('Clipboard unavailable. Select and copy your draft below.')
   } finally {
     copyingDraft.value = false
   }

@@ -19,6 +19,9 @@ describe('shareable project filters', () => {
       filterProjects(projects, 'frontend', 'independent').map((project) => project.slug),
     ).toEqual(['developer-portfolio'])
     expect(filterProjects(projects, 'mobile', 'independent')).toEqual([])
+    expect(
+      filterProjects(projects, 'frontend', 'professional').map((project) => project.slug),
+    ).toEqual(['transport-mobile-maintenance', 'hotel-api-integration', 'ecommerce-maintenance'])
   })
   it('excludes unpublished and planned entries even when a draft is accidentally supplied', () => {
     const draft = { ...projects[0], published: false }
