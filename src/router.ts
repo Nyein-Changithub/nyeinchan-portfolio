@@ -7,12 +7,12 @@ export const router = createRouter({
     {
       path: '/',
       component: HomeView,
-      meta: { title: 'Nyein Chan Aung · Backend & Mobile Developer' },
+      meta: { title: 'Nyein Chan Aung · Full-Stack Developer | PHP, Laravel & Vue.js' },
     },
     {
       path: '/work',
       component: () => import('./views/WorkView.vue'),
-      meta: { title: 'Selected work · Nyein Chan Aung' },
+      meta: { title: 'Work · Nyein Chan Aung | PHP, Laravel & Vue.js' },
     },
     { path: '/work/:slug', component: () => import('./views/CaseStudyView.vue') },
     {

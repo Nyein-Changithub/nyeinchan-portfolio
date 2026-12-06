@@ -4,7 +4,7 @@ defineProps<{ number: string; eyebrow: string; title: string; description?: stri
 <template>
   <div class="section-heading">
     <p class="eyebrow">
-      <span>{{ number }}</span> {{ eyebrow }}
+      <span class="section-number" aria-hidden="true">{{ number }}</span> {{ eyebrow }}
     </p>
     <h2>{{ title }}</h2>
     <p v-if="description" class="section-description">{{ description }}</p>

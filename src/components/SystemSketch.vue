@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import AppIcon from './AppIcon.vue'
+import type { Project } from '../types/portfolio'
 defineProps<{
   compact?: boolean
-  variant?: 'health' | 'transport' | 'hotel' | 'commerce' | 'lab'
+  variant?: Project['visual']
 }>()
 </script>
 <template>
@@ -63,15 +64,21 @@ defineProps<{
       </div>
       <span class="visual-caption transport-caption">CONCEPTUAL WORKFLOW</span>
     </template>
-    <template v-else-if="variant === 'hotel'">
+    <template v-else-if="variant === 'hotel' || variant === 'integration'">
       <div class="mini-integration">
         <div class="integration-node">
-          <AppIcon name="backend" :size="27" /><span>Laravel</span>
+          <AppIcon name="backend" :size="27" /><span>{{
+            variant === 'hotel' ? 'Laravel' : 'Backend'
+          }}</span>
         </div>
         <div class="integration-link">
           <span>REQUEST</span><span>⟶</span><span>⟵</span><span>RESPONSE</span>
         </div>
-        <div class="integration-node"><AppIcon name="cloud" :size="27" /><span>TBO API</span></div>
+        <div class="integration-node">
+          <AppIcon name="cloud" :size="27" /><span>{{
+            variant === 'hotel' ? 'External API' : 'APIs'
+          }}</span>
+        </div>
       </div>
       <span class="visual-caption">CONCEPTUAL INTEGRATION</span>
     </template>

@@ -1,11 +1,14 @@
 # Public CV
 
-Place your reviewed, public-safe CV here as `nyein-chan-aung-cv.pdf`, then rebuild
-or redeploy (restart the Vite dev server during local development).
+`nyein-chan-aung-cv.pdf` is the anonymized public CV derived from the owner's
+supplied source document. The original is unchanged and remains outside `public/`.
+Company/client identities, detailed home address, phone numbers, and private
+project references are omitted. Independent Vue.js portfolio evidence is labeled
+separately from professional experience. Review this copy before deployment.
 
-The build prefers this filename, or uses the only PDF in this directory. If
-multiple PDFs exist without the preferred filename, Request CV remains visible.
-The homepage and contact section automatically offer View CV and Download CV.
+Everything in this directory is public. Replace the preferred filename only with
+a reviewed public-safe PDF. Rebuild/redeploy after changes; restart Vite locally.
 
-Everything in this directory is public. Include only information you intend to
-share with recruiters. Do not commit the original private CV or unrelated files.
+The build prefers this filename or uses the only PDF in this directory. View CV
+and Download CV link to the actual file. If no PDF exists, Request CV remains;
+multiple PDFs without the preferred filename also keep the request fallback.

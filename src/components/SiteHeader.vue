@@ -4,6 +4,12 @@ import { useRoute } from 'vue-router'
 import AppIcon from './AppIcon.vue'
 import { profile } from '../data/portfolio'
 const open = ref(false)
+const menuButton = ref<HTMLButtonElement | null>(null)
+function closeMenu() {
+  if (!open.value) return
+  open.value = false
+  menuButton.value?.focus()
+}
 const route = useRoute()
 watch(
   () => route.fullPath,
@@ -13,17 +19,17 @@ watch(
 )
 const links = [
   { label: 'Work', to: '/work' },
-  { label: 'Expertise', to: '/#expertise' },
-  { label: 'Approach', to: '/#approach' },
+  { label: 'Skills', to: '/#expertise' },
   { label: 'Experience', to: '/#experience' },
+  { label: 'Contact', to: '/#contact' },
 ]
 </script>
 <template>
-  <header class="site-header" @keydown.esc="open = false">
+  <header class="site-header" @keydown.esc="closeMenu">
     <div class="shell header-inner">
-      <RouterLink to="/" class="wordmark" aria-label="Nyein Chan Aung — home"
-        >nca<span>.</span><span class="wordmark-caption">DEVELOPER PORTFOLIO</span></RouterLink
-      >
+      <RouterLink to="/" class="wordmark" aria-label="Nyein Chan Aung — home">{{
+        profile.name
+      }}</RouterLink>
       <nav class="desktop-nav" aria-label="Main navigation">
         <RouterLink
           v-for="link in links"
@@ -33,10 +39,11 @@ const links = [
           >{{ link.label }}</RouterLink
         >
       </nav>
-      <RouterLink to="/#contact" class="header-contact"
-        >Let's talk <AppIcon name="arrow" :size="16"
-      /></RouterLink>
+      <a :href="`mailto:${profile.email}?subject=CV%20request`" class="header-contact"
+        >Request CV</a
+      >
       <button
+        ref="menuButton"
         class="mobile-toggle"
         :aria-expanded="open"
         aria-controls="mobile-navigation"
@@ -46,7 +53,12 @@ const links = [
         <AppIcon :name="open ? 'close' : 'menu'" :size="22" />
       </button>
     </div>
-    <nav v-if="open" id="mobile-navigation" class="mobile-nav shell" aria-label="Mobile navigation">
+    <nav
+      v-show="open"
+      id="mobile-navigation"
+      class="mobile-nav shell"
+      aria-label="Mobile navigation"
+    >
       <RouterLink v-for="link in links" :key="link.label" :to="link.to"
         >{{ link.label }}<AppIcon name="arrow"
       /></RouterLink>

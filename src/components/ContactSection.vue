@@ -82,11 +82,11 @@ async function copyDraft() {
   <section id="contact" class="contact-section">
     <div class="shell contact-grid">
       <div class="contact-copy">
-        <p class="eyebrow"><span>05</span> GET IN TOUCH</p>
-        <h2>Good work starts<br />with a conversation<span>.</span></h2>
+        <p class="eyebrow">Contact</p>
+        <h2>Have a backend or full-stack role in mind?</h2>
         <p>
-          Have a backend or mobile engineering role in mind? I'd be happy to hear about your team
-          and what you're building.
+          I'm open to full-time onsite opportunities. Get in touch to discuss the role, team, or
+          business workflows.
         </p>
         <a class="contact-email" :href="`mailto:${profile.email}`"
           >{{ profile.email }}<AppIcon name="arrow" :size="21"
@@ -106,9 +106,15 @@ async function copyDraft() {
           /></a>
         </div>
         <p class="contact-feedback" role="status" aria-live="polite">{{ emailFeedback }}</p>
+        <a
+          :href="`mailto:${profile.email}?subject=CV%20request`"
+          class="button button-light contact-cv"
+          >Request CV <AppIcon name="mail" :size="16"
+        /></a>
         <CvLinks request-via-email />
         <p class="contact-help">
-          No email app? Copy the address and use any email service. You can also request my CV here.
+          No email app? Copy the address and use any email service.
+          {{ profile.cvUrl ? 'My CV is also available above.' : 'You can request my CV here.' }}
         </p>
         <span class="contact-location"
           ><AppIcon name="location" :size="15" />{{ profile.location }}
@@ -117,7 +123,7 @@ async function copyDraft() {
       </div>
       <form ref="form" class="contact-form" @submit.prevent="compose">
         <div class="form-topline">
-          <span>START A CONVERSATION</span><AppIcon name="mail" :size="19" />
+          <span>Start a conversation</span><AppIcon name="mail" :size="19" />
         </div>
         <div class="form-row">
           <label

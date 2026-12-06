@@ -2,14 +2,26 @@
 import { profile } from '../data/portfolio'
 import AppIcon from './AppIcon.vue'
 import { ref } from 'vue'
-defineProps<{ requestViaEmail?: boolean }>()
+defineProps<{ requestViaEmail?: boolean; prominent?: boolean; requestOnly?: boolean }>()
 const feedback = ref('')
 </script>
 
 <template>
-  <div class="cv-links">
-    <template v-if="profile.cvUrl">
+  <div class="cv-links" :class="{ 'cv-links-prominent': prominent }">
+    <a
+      v-if="requestOnly"
+      :href="`mailto:${profile.email}?subject=CV%20request`"
+      :class="prominent ? 'button button-light' : 'text-link'"
+      @click="
+        feedback =
+          'Email app requested for a CV enquiry. If no app opens, copy the email address in the contact section.'
+      "
+    >
+      Request CV <AppIcon name="mail" :size="16" />
+    </a>
+    <template v-else-if="profile.cvUrl">
       <a
+        v-if="!prominent"
         :href="profile.cvUrl"
         class="text-link"
         target="_blank"
@@ -20,7 +32,7 @@ const feedback = ref('')
       </a>
       <a
         :href="profile.cvUrl"
-        class="text-link"
+        :class="prominent ? 'button button-light' : 'text-link'"
         download
         @click="feedback = 'CV download requested. Check your browser downloads, or use View CV.'"
       >
@@ -38,7 +50,7 @@ const feedback = ref('')
     >
       Request CV by email <AppIcon name="arrow" :size="16" />
     </a>
-    <RouterLink v-else to="/#contact" class="text-link">
+    <RouterLink v-else to="/#contact" :class="prominent ? 'button button-light' : 'text-link'">
       Request CV <AppIcon name="arrow" :size="16" />
     </RouterLink>
     <p class="cv-feedback" role="status" aria-live="polite">{{ feedback }}</p>

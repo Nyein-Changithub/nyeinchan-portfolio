@@ -5,6 +5,7 @@ defineEmits<{ category: [value: CategoryFilter]; type: [value: TypeFilter] }>()
 const options: { value: CategoryFilter; label: string }[] = [
   { value: 'all', label: 'All work' },
   { value: 'backend', label: 'Backend & APIs' },
+  { value: 'frontend', label: 'Frontend / Vue.js' },
   { value: 'mobile', label: 'Mobile' },
   { value: 'integrations', label: 'Integrations' },
 ]
@@ -29,8 +30,8 @@ const options: { value: CategoryFilter; label: string }[] = [
         @change="$emit('type', ($event.target as HTMLSelectElement).value as TypeFilter)"
       >
         <option value="all">All project types</option>
-        <option value="professional">Professional work</option>
-        <option value="demo">Planned demos</option>
+        <option value="professional">Professional Contribution</option>
+        <option value="independent">Independent Portfolio Project</option>
       </select></label
     >
   </div>

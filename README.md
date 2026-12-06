@@ -1,99 +1,74 @@
-# Nyein Chan Aung — Developer Portfolio
+# Nyein Chan Aung - Developer Portfolio
 
-Vue 3 + TypeScript + Vite + Tailwind CSS static portfolio. No PHP, SSR, database, API keys, or server functions are required.
+Vue 3 + TypeScript + Vite + Tailwind CSS static portfolio for PHP / Laravel / Vue.js roles. No API keys, backend, database, or message storage is required.
 
-## Local development
+## Development and validation
 
-Use Node.js 20.19+ or 22.12+ (an active LTS release is recommended).
+Use Node.js 20.19+ or 22.12+.
 
 ```sh
 npm ci
 npm run dev
-```
-
-```sh
 npm test
 npm run build
 npm run preview
 ```
 
-## Structure
+## Content and architecture
 
-- `src/data/portfolio.ts`: typed profile, strengths, standards, career timeline, and project content.
-- `src/types/portfolio.ts`: content contracts; professional work and demos have explicit evidence and status fields.
-- `src/composables/projectFilters.ts`: category/type filtering and URL value normalization.
-- `src/components/`: reusable header, cards, filters, contact composer, and conceptual system sketches.
-- `src/views/`: homepage, project index, detail page, and not-found view.
-- `src/router.ts`: history-based routes, section scrolling, and lazy-loaded secondary pages.
-- `src/style.css`: Tailwind entry point, design tokens, responsive styles, and reduced-motion handling.
-- `tests/portfolio.test.ts`: filters and public-content integrity checks.
-- `vercel.json`: static Vite deployment, history-route fallback, and basic response headers.
+- `src/data/portfolio.ts`: profile, proof bar, engineering evidence, grouped skills, anonymized experience, and projects.
+- `src/types/portfolio.ts`: Professional Contribution, Independent Portfolio Project, and Planned Technical Experiment content types.
+- `src/composables/projectFilters.ts`: URL filter normalization and publication boundaries.
+- `src/views/`: homepage, filterable work archive, direct case studies, and not-found recovery.
+- `src/components/`: reusable navigation, concise cards, filters, contact composer, and CV links.
+- `src/style.css`: Tailwind entry, design tokens, responsive layouts, focus states, and reduced-motion support.
+- `tests/`: project publication/confidentiality checks, direct page rendering, filters, CV assets, internal links, and fragment targets.
 
-## Content policy
+Homepage order: hero and CTAs, proof bar, up to three professional contributions, engineering evidence, grouped skills, experience, contact. Healthcare, transport, and hotel API contributions are featured. All six case studies remain available in Work, including e-commerce, sales integration, and the independent Vue.js portfolio. The old planned experiment route renders not-found recovery; unbuilt work is not listed or featured.
 
-The copy is based on the supplied CV and the user's confirmed framing. No performance metrics, repository URLs, implementation internals, or sole-ownership claims are invented. Each professional case study includes an explicit note about details not specified in the CV. The visual diagrams are labeled conceptual rather than verified internal architecture. Product-reference URLs are separate from demo/repository links.
+`publicProjects` is shared by the archive, case-study lookup, and next-project navigation. Drafts and planned entries are excluded. Categories distinguish backend, frontend, mobile, and integration work. Project labels identify provenance rather than imply sole ownership.
 
-The Booking Consistency Lab is planned, not built. Its page describes proposed work and planned verification. It is excluded from the homepage's featured professional work. The GitHub profile is linked; individual repositories have not been verified or invented.
+## Public content rules
 
-The experience timeline retains the CV's Apr 2025–Present entry, explicitly labeled “Current in CV.” Update this when employment status changes. Freelance dates remain unspecified.
+Professional contributions are anonymized throughout titles, copy, data, employment entries, and downloadable CV. No client/product names, product references, private URLs, source code, company screenshots, credentials, customer data, or metrics are published. Every professional card and case study carries the contribution disclaimer. Original source documents outside `public/` are not copied into the static build.
 
-### Public CV
+Professional claims stay within the supplied CV. Vue.js evidence comes from this independent portfolio, not company production work. Portfolio Vitest checks do not imply automated backend testing experience. Docker production experience is not claimed. The original professional job title is retained in experience; the headline describes the target full-stack positioning. Dates remain as reported in the CV, with no invented freelance dates or years-of-experience claim.
 
-The original CV is intentionally not copied into the public directory. To enable a download:
+## Public CV
 
-1. Prepare a public-safe PDF with the contact information you want to share.
-2. Put it in `public/cv/nyein-chan-aung-cv.pdf`.
-3. Rebuild or redeploy. Restart Vite if developing locally. `vite.config.ts` detects the PDF automatically.
+`public/cv/nyein-chan-aung-cv.pdf` is a separate anonymized public version derived from the authorized source CV, with independent portfolio evidence labeled separately. The original source file remains unchanged and outside the build. The public version omits detailed home address, phone numbers, company/client identities, and project-specific provider references.
 
-The preferred filename wins; a single differently named PDF also works. Multiple PDFs without the preferred filename leave the request fallback enabled. No network probe is used, so Vercel’s SPA fallback cannot be mistaken for a PDF.
+`vite.config.ts` detects the preferred public filename at startup/build time, or a single other PDF. View CV and Download CV point directly to the real file. If no PDF exists, Request CV links to contact. Multiple PDFs without the preferred filename keep the request fallback. Restart Vite after adding or replacing files; rebuild/redeploy to publish updates.
 
-Until then, Request CV links to the contact section, where visitors can copy the address, compose an email, or open Gmail. With a PDF present, View CV opens it in a new tab and Download CV uses a direct same-origin download link. The public profile contains city, email, and GitHub, not phone numbers or a detailed home address.
+## Future independent demo
 
-### Contact behavior
+No unimplemented project, placeholder link, or demo credential is shown. When an independent Laravel + Vue.js project actually exists, add an evidence-backed entry with `type: 'independent'`, `published: true`, verified public URLs, and a truthful status. Add demo/API documentation/sandbox access only when available; use synthetic data. A new demo CTA must resolve to a working public destination. Do not mark a planned experiment as published or professional work.
 
-The form validates name, email, and message in the browser, then opens a `mailto:` draft in the visitor's configured email app. It never claims that an email was sent. The site has no submission endpoint and stores no messages. A copy-email button, direct email link, copy-draft button, and browser Gmail composer are available as fallbacks. Clipboard failures show manual-copy instructions and a selectable draft. Feedback never claims delivery, and form contents remain available after composing or copying. Gmail receives draft fields only when the visitor follows its link and may require sign-in. To add actual form delivery later, connect an appropriate service and implement server-side validation, abuse protection, and honest error states.
+## Contact and accessibility
 
-## Vercel deployment
+The form validates locally and opens a mail draft; the visitor reviews and sends it in their email app or Gmail. No email is submitted by the site. Copy-address and copy-draft fallbacks remain available. Clipboard failure provides manual-copy instructions. Gmail receives draft fields only when explicitly opened.
 
-Import this repository in Vercel, choose the **Vite** preset, and use:
+The site includes semantic headings, navigation labels, form labels, skip navigation, visible focus states, live feedback, locally bundled fonts, and reduced-motion handling. Browser checks are still required for keyboard interactions, contrast, responsive rendering, overflow, and console errors; server-render tests cannot prove those behaviors.
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- Install command: `npm ci`
-- Node: a supported LTS version meeting Vite's minimum
-- Environment variables: none
+## Deployment and manual review
 
-The committed `vercel.json` serves SPA routes such as `/work/telemedicine-workflows` through `index.html`, preserving generated asset and CV paths. A static SPA's not-found view does not produce a server-side 404 status. Deployment is not performed by the local build.
+Vercel settings: Vite preset, `npm ci`, `npm run build`, output `dist`, no environment variables. Existing `vercel.json` supports direct history-route refreshes and excludes CV/asset paths from the SPA fallback. Static not-found views do not produce server-side 404 status codes.
 
-DM Sans and Manrope variable fonts are bundled locally through Fontsource with system fallbacks and font-display: swap. There are no third-party font requests, analytics, or tracking integrations.
+Before deployment:
 
-## Review checklist
+- Review the public CV for factual accuracy and the chosen omissions.
+- Confirm current employment/project status and onsite availability.
+- Confirm that anonymous contribution descriptions comply with employer/client obligations.
+- Review mobile and desktop layouts, keyboard navigation, 200% zoom, horizontal overflow, and browser console.
+- Test direct case-study refreshes, CV viewing/downloading, and visitor email behavior on the deployed URL.
+- Supply only approved screenshots or independently created demo assets later; none are fabricated here.
 
-- Confirm any employment-status updates and whether all named project attributions remain suitable for publication.
-- Review the public-safe CV before enabling downloads.
-- Supply verified public repository URLs before linking individual demos.
-- Test the final deployed URL, including direct detail-page refreshes and the visitor email-app behavior.
+## Visual system and content mapping
 
-## မြန်မာလို အကျဉ်း
+The light editorial theme uses one locally bundled font family (DM Sans), a centered 1160px maximum container, and mobile-first grids. Shared CSS tokens define background `#F8FAFC`, surface `#FFFFFF`, primary text `#0F172A`, secondary text `#475569`, border `#E2E8F0`, control border `#64748B`, accent `#2563EB`, accent text/hover `#1D4ED8`, accent background `#EFF6FF`, and status `#15803D`. Spacing follows 4, 8, 12, 16, 24, 32, 48, and 64px steps. Existing legacy CSS overrides were consolidated into the new global stylesheet; Vue components, routing, filtering, and contact behavior are reused.
 
-Content ပြင်ရန် `src/data/portfolio.ts` ကို အသုံးပြုပါ။ CV မှာ မဖော်ပြထားတဲ့ technical အသေးစိတ်တွေကို ခန့်မှန်းမရေးထားပါဘူး။ Demo ကို planned အဖြစ်သာပြထားပါတယ်။ Contact form က email app ဖွင့်ပေးတာဖြစ်ပြီး website ကနေ message တိုက်ရိုက်မပို့ပါဘူး။ Public CV မထည့်ရသေးသ၍ “Request CV” action ကို ပြထားပါတယ်။
+The hero makes role and stack primary, followed by the value proposition, source clarification for Vue.js, and real actions. View Work is the filled primary button; Request CV is secondary; GitHub and Contact Me use quieter actions. Header and hero requests open an email draft; the real public PDF remains available through contact View CV / Download CV links.
 
-## Recruiter readiness
+Cards show type, explicit status text, role, three concise contributions, and technology tags. Each card has one case-study action. The full confidentiality text is retained in a native keyboard-accessible disclosure; opening it expands the card. Full summaries, contributions, technical notes, outcomes, and stack lists remain in case studies. The original Vue.js and testing evidence remains in the independent portfolio case study; the homepage links directly to it. No professional or independent project was removed, and no screenshot/demo/metric was invented.
 
-Primary prose is 16px with 1.65 line height; labels and diagram captions have a
-12px minimum across breakpoints. Cards name the actual projects and show their
-CV-reported status. Professional contributions are separate from planned work.
-The hero and contact section expose GitHub, direct email, and shared CV actions.
-
-Before making stronger mid/senior claims, supply evidence: a public-safe CV,
-verified repository URLs, and a concrete engineering decision from actual work
-(problem, personal responsibility, alternatives, tradeoff, verification, result).
-Add measurements only when documented. The original CV is not in this checkout;
-this refinement preserves the existing CV-based content rather than independently
-verifying it. Ongoing employment and project status still need current confirmation.
-
-Set each project's `repository` / `liveDemo` in `src/data/portfolio.ts` only when
-the public URL exists. A repository containing a plan does not mean the demo is
-built: update status, evidence, and contributions together when implementation is
-verified. Do not publish employer code. This local refinement does not deploy to
-Vercel; push the reviewed changes through the existing deployment workflow.
+The proof strip uses 2/3/6 columns as space permits. Project cards use one column on small screens, two from 800px, and three featured columns from 1100px. Navigation switches to a labeled mobile menu below 1000px. Forms stack on small screens; article navigation becomes a sticky sidebar on desktop. Controls have at least 44px touch targets, visible focus, and reduced-motion handling. Native disclosures and menu behavior still need browser verification when a browser connection is available.

@@ -4,7 +4,9 @@ declare const __PUBLIC_CV_URL__: string | null
 
 export const profile = {
   name: 'Nyein Chan Aung',
-  role: 'Backend & Mobile Application Developer',
+  role: 'Full-Stack Developer',
+  focus: 'PHP · Laravel · Vue.js',
+  availability: 'Open to full-time onsite opportunities',
   location: 'Yangon, Myanmar',
   email: 'nyeinchanos400@gmail.com',
   github: 'https://github.com/Nyein-Changithub',
@@ -12,73 +14,117 @@ export const profile = {
   cvUrl: typeof __PUBLIC_CV_URL__ === 'undefined' ? null : __PUBLIC_CV_URL__,
 }
 
-export const strengths = [
+export const contributionDisclaimer =
+  'This case study describes my contribution at a high level. Company names, source code, private endpoints, customer data, internal screenshots, and release credentials are excluded.'
+
+export const projectLabels = {
+  professional: 'Professional Contribution',
+  independent: 'Independent Portfolio Project',
+  planned: 'Planned Technical Experiment',
+} as const
+
+export const proofPoints = [
+  { title: 'Laravel APIs', basis: 'Professional contributions' },
+  { title: 'Vue.js Interfaces', basis: 'This portfolio' },
+  { title: 'MySQL Data Models', basis: 'Professional contributions' },
+  { title: 'REST Integrations', basis: 'Professional contributions' },
+  { title: 'Production Maintenance', basis: 'Existing applications' },
+  { title: 'Flutter Releases', basis: 'Secondary strength' },
+]
+
+export const engineeringEvidence = [
+  {
+    title: 'Authentication & authorization',
+    basis: 'CV-reported skills',
+    detail: 'API authentication, authorization, and role / permission management.',
+  },
+  {
+    title: 'Request validation',
+    basis: 'CV-reported skills',
+    detail: 'Request validation for APIs and backend business workflows.',
+  },
+  {
+    title: 'Relational database design',
+    basis: 'Professional contribution',
+    detail: 'MySQL data models and relational structures for healthcare workflows.',
+  },
+  {
+    title: 'Transactions & consistency',
+    basis: 'CV-reported skill',
+    detail:
+      'Database transactions and backend business logic. Project-specific locking strategies are not claimed.',
+  },
+  {
+    title: 'Queues & background jobs',
+    basis: 'Professional contribution',
+    detail: 'Redis, Laravel queues, jobs, and scheduler in healthcare workflows.',
+  },
+  {
+    title: 'Third-party API integration',
+    basis: 'Professional contribution',
+    detail: 'External hotel APIs, notifications, video services, and object storage.',
+  },
+  {
+    title: 'Production maintenance',
+    basis: 'Professional contribution',
+    detail:
+      'Feature updates and maintenance across existing booking, commerce, and mobile codebases.',
+  },
+  {
+    title: 'Git & deployment workflows',
+    basis: 'CV-reported skills',
+    detail:
+      'Git, CI/CD configuration, Linux / Ubuntu, cloud server setup, and mobile release contributions.',
+  },
+]
+
+export const techStack = [
   {
     icon: 'backend',
     number: '01',
-    title: 'Backend & APIs',
-    description: 'Business workflows with clear boundaries.',
+    title: 'Backend',
+    description: 'Laravel business logic, REST APIs, and external-service integration.',
     skills: [
       'PHP / Laravel',
       'REST APIs',
       'Validation & authorization',
       'Service layer / Repository / DTOs',
+      'Transactions / Roles & permissions',
+      'Queues / Jobs / Scheduler / Reverb',
+      'Third-party APIs / Postman',
     ],
   },
   {
-    icon: 'data',
-    number: '02',
-    title: 'Async, real-time & data',
-    description: 'Work beyond the request-response cycle.',
-    skills: ['MySQL / Redis', 'Transactions', 'Queues, jobs & scheduler', 'Reverb / WebSockets'],
-  },
-  {
     icon: 'mobile',
-    number: '03',
-    title: 'Flutter & mobile releases',
-    description: 'From API integration to application updates.',
+    number: '02',
+    title: 'Frontend & Mobile',
+    description:
+      'Vue.js in this portfolio; web maintenance and Flutter contributions in professional work.',
     skills: [
-      'Flutter / Dart',
+      'Vue.js / TypeScript — this portfolio',
+      'JavaScript / HTML / CSS',
+      'Flutter / Dart — secondary strength',
       'GetX / Provider',
-      'FCM / OneSignal',
+      'Firebase Auth / Google Sign-In',
+      'FCM / Push notifications',
+      'Blade / jQuery / Bootstrap',
       'Google Play & App Store releases',
     ],
   },
   {
     icon: 'cloud',
-    number: '04',
-    title: 'Server & cloud basics',
-    description: 'Practical setup and deployment experience.',
-    skills: ['Linux / Ubuntu', 'DigitalOcean Droplets', 'Cloudflare R2', 'CI/CD configuration'],
-  },
-]
-
-export const standards = [
-  {
-    number: '01',
-    title: 'Validate at the boundary',
-    description: 'Check inputs and permissions before changing application state.',
-  },
-  {
-    number: '02',
-    title: 'Respect data consistency',
-    description: 'Consider related writes, transaction boundaries, and conflicting updates.',
-  },
-  {
     number: '03',
-    title: 'Make failures understandable',
-    description: 'Return useful errors while keeping sensitive implementation details private.',
-  },
-  {
-    number: '04',
-    title: 'Keep change manageable',
-    description:
-      'Use focused business logic, readable code, and abstractions that fit the problem.',
-  },
-  {
-    number: '05',
-    title: 'Leave a clear Git history',
-    description: 'Aim for focused changes and commits that explain their purpose.',
+    title: 'Database & Cloud/DevOps',
+    description: 'Relational data, caching, storage, and practical deployment experience.',
+    skills: [
+      'MySQL / Relational database design',
+      'Redis / Caching',
+      'Cloudflare R2 / Object storage',
+      'DigitalOcean Droplets / Server setup',
+      'Linux / Ubuntu',
+      'Git / GitHub / Bitbucket / Gitea',
+      'CI/CD configuration',
+    ],
   },
 ]
 
@@ -86,7 +132,7 @@ export const experience = [
   {
     period: 'Apr 2025 — Present',
     title: 'Backend & Mobile Application Developer',
-    organization: 'GMBF Group Co., Ltd.',
+    organization: 'Yangon, Myanmar',
     detail:
       'Development and maintenance across Laravel backends, Flutter applications, APIs, and production releases.',
     current: true,
@@ -96,7 +142,7 @@ export const experience = [
     title: 'Freelance Software Developer',
     organization: 'Integration & collaboration',
     detail:
-      'Hotel booking integration with TBO APIs, alongside backend and system integration contributions to an ongoing AI Sales Agent project.',
+      'Hotel booking API integration, alongside backend and system integration contributions to an ongoing AI-assisted sales workflow.',
     current: false,
   },
   {
@@ -109,14 +155,14 @@ export const experience = [
   },
 ]
 
-// Add verified public URLs to repository/liveDemo when available. Keep planned
-// work marked Planned until implementation is actually complete.
+// Publish only evidence-backed work. Unbuilt experiments have no public entry.
 export const projects: Project[] = [
   {
     slug: 'telemedicine-workflows',
-    title: 'Telemedicine Appointment & Consultation Workflows',
+    title: 'Healthcare Appointment & Consultation Platform',
     shortTitle: 'Connecting care, from API to app.',
     type: 'professional',
+    published: true,
     categories: ['backend', 'mobile', 'integrations'],
     domain: 'Healthcare',
     status: 'Ongoing in CV',
@@ -125,8 +171,13 @@ export const projects: Project[] = [
     visual: 'health',
     summary: 'Laravel APIs and Flutter features supporting appointment and consultation workflows.',
     context:
-      'The SayarWun telemedicine platform brings together patient, doctor, appointment, consultation, prescription, payment, and notification workflows. The CV describes development from the ground up across database, backend, API, and mobile layers.',
-    role: 'Database design, Laravel backend and REST API development, and Flutter feature development.',
+      'A healthcare application brings together patient, doctor, appointment, consultation, prescription, payment, and notification workflows. My contributions cover database, Laravel backend, REST API, and mobile layers.',
+    role: 'Database design, Laravel APIs, backend workflows, and Flutter features.',
+    cardHighlights: [
+      'Designed relational healthcare data models.',
+      'Developed Laravel APIs and appointment workflows.',
+      'Integrated queues, real-time updates, and storage.',
+    ],
     contributions: [
       'Designed relational database structures for telemedicine workflows.',
       'Developed Laravel REST APIs and backend business logic across patient, doctor, appointment, consultation, prescription, payment, and notification workflows.',
@@ -136,7 +187,7 @@ export const projects: Project[] = [
     ],
     overview: [
       'Flutter application and Laravel REST APIs',
-      'Relational data and backend workflow logic',
+      'MySQL data, Redis queues, and Reverb / WebSocket communication',
       'Background processing and real-time communication',
       'External video consultation and media storage services',
     ],
@@ -157,36 +208,36 @@ export const projects: Project[] = [
       {
         title: 'Background work & integrations',
         confirmed:
-          'The CV reports work with Redis, Laravel Queues / Jobs / Scheduler, Reverb, Cloudflare R2, and ZEGOCLOUD.',
+          'The CV reports work with Redis, Laravel Queues / Jobs / Scheduler, Reverb, Cloudflare R2, and external video services.',
         limitation: 'Specific job-by-job retry and failure rules are not detailed in the CV.',
       },
     ],
     stack: [
       'Laravel',
       'PHP',
-      'Flutter',
-      'Dart',
+      'REST APIs',
       'MySQL',
       'Redis',
+      'Flutter',
+      'Dart',
       'Laravel Queues',
       'Laravel Reverb',
       'Cloudflare R2',
-      'ZEGOCLOUD',
+      'Video integration',
     ],
     outcome:
       'Described as ongoing in the CV. The available material does not include measured performance results or a confirmed launch date.',
     repository: null,
     liveDemo: null,
-    publicReferences: [],
-    disclosure:
-      'This is a CV-based contribution summary. Workflow illustrations are conceptual; patient data, private schemas, endpoints, and company code are excluded.',
+    disclosure: contributionDisclaimer,
   },
   {
     slug: 'transport-mobile-maintenance',
-    title: 'Transport Booking Mobile Maintenance & Releases',
+    title: 'Intercity Transport Booking Applications',
     shortTitle: 'Keeping booking apps moving.',
     type: 'professional',
-    categories: ['mobile', 'integrations'],
+    published: true,
+    categories: ['backend', 'mobile', 'integrations'],
     domain: 'Transport',
     status: 'Contribution',
     evidence: 'cv_reported',
@@ -195,12 +246,18 @@ export const projects: Project[] = [
     summary:
       'Feature development, API integration, and release participation across existing Flutter booking applications.',
     context:
-      'Established transport applications need ongoing feature work, integrations, and application updates. The CV describes contribution work across Famous Traveller International, Shwe Mandalar Express, and BNF Express within existing production codebases.',
-    role: 'Flutter feature development, existing-codebase maintenance, API integration, and mobile release contributions.',
+      'Established transport applications need ongoing feature work, integrations, and application updates. My work involved feature development and maintenance within existing production codebases.',
+    role: 'Application features, Flutter maintenance, REST API integration, and mobile releases.',
+    cardHighlights: [
+      'Extended existing booking application features.',
+      'Integrated REST APIs and push notifications.',
+      'Contributed to mobile updates and store releases.',
+    ],
     contributions: [
-      'Famous Traveller: analyzed an existing Flutter codebase, continued feature development, integrated REST APIs, and integrated OneSignal notifications.',
-      'Shwe Mandalar: contributed to Flutter development, prepared and uploaded production releases, published versions to Google Play, and participated in Apple App Store release processes.',
-      'BNF Express: added features, updated existing functionality, and prepared and released a new application version.',
+      'Analyzed an existing Flutter codebase, continued feature development, integrated REST APIs, and integrated push notifications.',
+      'Contributed to Flutter development, prepared and uploaded production releases, published versions to Google Play, and participated in Apple App Store release processes.',
+      'Added features, updated existing functionality, and prepared and released a new application version.',
+      'Contributed to backend and application features across existing transport booking systems.',
     ],
     overview: [
       'Existing Flutter booking applications',
@@ -219,79 +276,79 @@ export const projects: Project[] = [
       {
         title: 'Release responsibility',
         confirmed:
-          'Shwe Mandalar work includes Google Play publishing and Apple App Store release participation. BNF work includes preparing and releasing an application version.',
+          'The CV describes Google Play publishing, Apple App Store release participation, and preparation of application version updates.',
         limitation:
           'Exact store-account ownership, signing responsibility, release versions, and dates are not specified in the CV.',
       },
     ],
-    stack: ['Flutter', 'Dart', 'REST APIs', 'OneSignal'],
+    stack: ['Flutter', 'Dart', 'REST APIs', 'Push notifications'],
     outcome:
       'The CV reports feature updates and release contributions. Exact version numbers, release dates, and measured outcomes are not provided.',
     repository: null,
     liveDemo: null,
-    publicReferences: [
-      { label: 'Shwe Mandalar Express', url: 'https://shwemandalarexpress.com.mm/' },
-      { label: 'Famous Traveller', url: 'https://famoustravellerinternational.com/' },
-      { label: 'BNF Express', url: 'https://bnfexpress.com/' },
-    ],
-    disclosure:
-      'Public product links provide domain context. They are not source repositories or evidence of sole authorship. Internal code and release credentials are excluded.',
+    disclosure: contributionDisclaimer,
   },
   {
     slug: 'hotel-api-integration',
-    title: 'Hotel Booking API Integration',
+    title: 'Hotel Inventory & Booking API Integration',
     shortTitle: 'Connecting hotel services.',
     type: 'professional',
+    published: true,
     categories: ['backend', 'integrations'],
     domain: 'Travel',
     status: 'Contribution',
     evidence: 'cv_reported',
     featured: true,
     visual: 'hotel',
-    summary: 'TBO API request and response workflows for an existing hotel booking platform.',
+    summary: 'External API request and response workflows for an existing hotel booking platform.',
     context:
-      'Book Myanmar Hotels is an existing hotel booking platform. The CV describes contribution to international hotel-service integration through TBO APIs, including hotel-related data and booking workflows.',
+      'An existing production hotel booking platform. The CV describes contribution to international hotel-service integration through external hotel APIs, including hotel-related data and booking workflows.',
     role: 'Laravel backend and third-party API integration contribution.',
+    cardHighlights: [
+      'Integrated external hotel-service APIs.',
+      'Handled API request and response workflows.',
+      'Supported hotel data and booking integrations.',
+    ],
     contributions: [
       'Worked within the existing hotel booking platform.',
-      'Integrated international hotel services through TBO APIs.',
+      'Integrated international hotel services through external hotel APIs.',
       'Handled API request and response workflows.',
       'Supported hotel data, booking, and external-system integration requirements.',
     ],
     overview: [
       'Existing Laravel hotel booking application',
-      'External TBO API requests and responses',
+      'External API requests and responses',
       'Hotel-related data and booking integration',
     ],
     technicalNotes: [
       {
         title: 'Provider response mapping',
         confirmed:
-          'The CV reports TBO API integration, request / response handling, and hotel data and booking integration.',
+          'The CV reports external API integration, request / response handling, and hotel data and booking integration.',
         limitation:
           'Specific fields, payload transformations, and provider-to-application mappings are not detailed in the CV.',
       },
       {
         title: 'Failure handling',
-        confirmed: 'The CV reports TBO API integration and request / response workflow support.',
+        confirmed:
+          'The CV reports external API integration and request / response workflow support.',
         limitation:
           'Specific timeout, retry, failure, and uncertain-booking handling details are not specified in the CV.',
       },
     ],
-    stack: ['Laravel', 'PHP', 'REST APIs', 'MySQL', 'TBO APIs'],
+    stack: ['Laravel', 'PHP', 'REST APIs', 'MySQL', 'Third-party APIs'],
     outcome:
       'Integration work is reported in the CV. Detailed delivery milestones and measured outcomes are not provided.',
     repository: null,
     liveDemo: null,
-    publicReferences: [],
-    disclosure:
-      'This summary excludes supplier credentials, contracted rates, private payloads, and customer booking data.',
+    disclosure: contributionDisclaimer,
   },
   {
     slug: 'ecommerce-maintenance',
-    title: 'E-commerce Feature Development & Maintenance',
+    title: 'E-commerce Platform Maintenance',
     shortTitle: 'Extending an existing storefront.',
     type: 'professional',
+    published: true,
     categories: ['backend', 'mobile', 'integrations'],
     domain: 'Commerce',
     status: 'Contribution',
@@ -299,20 +356,25 @@ export const projects: Project[] = [
     featured: false,
     visual: 'commerce',
     summary:
-      'Cross-layer feature and maintenance contributions to the Padesar e-commerce platform.',
+      'Cross-layer feature and maintenance contributions to the existing e-commerce platform.',
     context:
       'An existing production e-commerce platform requiring maintenance and feature enhancements across frontend, backend, and mobile application layers.',
     role: 'Laravel, Blade / jQuery, and Flutter contribution work.',
+    cardHighlights: [
+      'Maintained Laravel backend functionality.',
+      'Added Blade, jQuery, and JavaScript features.',
+      'Contributed to Flutter features and notifications.',
+    ],
     contributions: [
       'Added features and maintained existing application functionality.',
       'Developed frontend functionality with Blade, jQuery, JavaScript, HTML, and CSS.',
       'Developed and maintained Laravel backend functionality.',
-      'Participated in Flutter mobile feature development and OneSignal integration.',
+      'Participated in Flutter mobile feature development and push notification integration.',
     ],
     overview: [
       'Existing web frontend and Flutter mobile application',
       'Laravel backend and API workflows',
-      'MySQL data and OneSignal notification integration',
+      'MySQL data and push notification integration',
     ],
     technicalNotes: [
       {
@@ -322,64 +384,137 @@ export const projects: Project[] = [
           'Specific checkout, payment, inventory, and concurrency implementations are not detailed in the CV.',
       },
     ],
-    stack: ['Laravel', 'PHP', 'MySQL', 'Blade', 'jQuery', 'JavaScript', 'Flutter', 'OneSignal'],
+    stack: [
+      'Laravel',
+      'PHP',
+      'MySQL',
+      'Blade',
+      'jQuery',
+      'JavaScript',
+      'Flutter',
+      'Push notifications',
+    ],
     outcome:
       'Feature and maintenance contributions are reported in the CV; measured commercial outcomes are not provided.',
     repository: null,
     liveDemo: null,
-    publicReferences: [],
-    disclosure:
-      'Existing-system contribution summary. Internal source code, customer data, and company-specific business rules are excluded.',
+    disclosure: contributionDisclaimer,
   },
   {
-    slug: 'booking-consistency-demo',
-    title: 'Booking Consistency Lab',
-    shortTitle: 'One seat. Two requests.',
-    type: 'demo',
-    categories: ['backend'],
-    domain: 'Engineering lab',
-    status: 'Planned',
-    evidence: 'proposed_not_built',
+    slug: 'ai-sales-agent',
+    title: 'AI-Assisted Sales Workflow Integration',
+    shortTitle: 'Connecting sales and booking systems.',
+    type: 'professional',
+    published: true,
+    categories: ['backend', 'integrations'],
+    domain: 'Sales & transport',
+    status: 'Ongoing in CV',
+    evidence: 'cv_reported',
     featured: false,
-    visual: 'lab',
+    visual: 'integration',
     summary:
-      'A planned public demo exploring concurrent booking requests and duplicate submissions with synthetic data.',
+      'Backend and system integration contributions within a small engineering team, connected to an existing transport booking ecosystem.',
     context:
-      'A proposed standalone learning project to make booking consistency behavior reproducible. It has not been built or published and does not represent a production implementation.',
-    role: 'Proposed personal demo — implementation has not started.',
+      'An ongoing freelance AI-assisted sales workflow integration project connected to an existing transport booking ecosystem. The CV describes team collaboration, architecture analysis, and backend integration work.',
+    role: 'Freelance backend and API integration contributor within a small engineering team.',
+    cardHighlights: [
+      'Supported backend and system integration.',
+      'Analyzed existing integration requirements.',
+      'Collaborated on technical planning.',
+    ],
     contributions: [
-      'Planned: validate booking requests using synthetic seat inventory.',
-      'Planned: explore transactions and row locking for seat confirmation.',
-      'Planned: handle duplicate submissions using an idempotency key.',
-      'Planned: explore notification dispatch after a successful commit.',
+      'Contributed to backend and system integration work.',
+      'Analyzed existing system architecture and integration requirements.',
+      'Supported backend and API integration tasks.',
+      'Participated in technical planning and implementation discussions with teammates.',
     ],
     overview: [
-      'Synthetic booking requests',
-      'Proposed Laravel workflow and MySQL transaction',
-      'A single confirmed booking and post-commit notification',
+      'Existing transport booking ecosystem',
+      'Backend and API integration between systems',
+      'Team-based architecture analysis and technical planning',
     ],
     technicalNotes: [
       {
-        title: 'Proposed transaction boundary',
+        title: 'Integration with existing systems',
         confirmed:
-          'Plan: keep the availability check and confirmation in a short transaction with row locking.',
+          'The CV describes analysis of existing architecture and contributions to backend, API, and system integration.',
         limitation:
-          'This is a proposed approach, not a completed implementation. Requests for the same seat would serialize.',
+          'Frameworks, AI providers, model choices, agent orchestration, and production deployment details are not specified in the CV.',
       },
       {
-        title: 'Proposed duplicate handling',
-        confirmed: 'Plan: use a database uniqueness constraint for idempotency keys.',
+        title: 'Team contribution',
+        confirmed:
+          'The CV describes work with a small engineering team and participation in technical planning and implementation discussions.',
         limitation:
-          'Key reuse with changed payloads and concurrent retries still need an explicit design and implementation.',
+          'The CV does not establish sole ownership, model development responsibility, or measured sales outcomes.',
       },
     ],
-    stack: ['Laravel (planned)', 'MySQL (planned)', 'Queues (planned)'],
+    stack: ['API integration', 'System integration'],
     outcome:
-      'Not built. Planned verification: concurrent requests cannot confirm the same seat; repeated submissions return the same booking; rolled-back writes do not dispatch confirmation jobs.',
+      'Ongoing in the CV. A launch date, implementation stack, and measured results have not been provided.',
     repository: null,
     liveDemo: null,
-    publicReferences: [],
+    disclosure: contributionDisclaimer,
+  },
+  {
+    slug: 'developer-portfolio',
+    title: 'Vue.js Developer Portfolio',
+    shortTitle: 'Vue.js interfaces in practice.',
+    type: 'independent',
+    published: true,
+    categories: ['frontend'],
+    domain: 'Web development',
+    status: 'Published',
+    evidence: 'repository_demonstrated',
+    featured: false,
+    visual: 'commerce',
+    summary:
+      'The Vue 3 and TypeScript application you are browsing, built with reusable components and responsive layouts.',
+    context:
+      'An independent frontend portfolio for presenting professional contributions without disclosing company or client information.',
+    role: 'Developer of this portfolio frontend.',
+    cardHighlights: [
+      'Built reusable Vue 3 and TypeScript components.',
+      'Implemented routes and shareable project filters.',
+      'Added Vitest content and page-render checks.',
+    ],
+    contributions: [
+      'Implemented Vue components for navigation, project cards, filtering, CV access, and contact composition.',
+      'Used Vue Router for project pages and shareable category filters.',
+      'Added Vitest checks for project data, page rendering, links, and confidentiality boundaries.',
+      'Used Tailwind CSS and responsive styles with keyboard focus and reduced-motion support.',
+    ],
+    overview: [
+      'Vue 3 components and TypeScript content contracts',
+      'Vue Router pages and URL-based filtering',
+      'Static Vite build with locally bundled fonts',
+    ],
+    technicalNotes: [
+      {
+        title: 'Frontend evidence',
+        confirmed:
+          'Vue components, router configuration, and project filters are implemented in this repository.',
+        limitation:
+          'This demonstrates independent frontend work. It does not establish Vue.js production experience in a company project.',
+      },
+      {
+        title: 'Verification',
+        confirmed: 'Vitest checks cover content, filters, routes, and rendered page behavior.',
+        limitation:
+          'Render tests do not replace browser accessibility and responsive checks. No automated production backend testing experience is claimed.',
+      },
+    ],
+    stack: ['Vue.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Vite', 'Vitest'],
+    outcome:
+      'Implemented as this public portfolio. No performance, business-impact, or client-delivery metrics are claimed.',
+    repository: null,
+    liveDemo: null,
     disclosure:
-      'Planned personal project using synthetic data and independently written code. No repository or working demo is currently available.',
+      'Independent frontend work. Professional contribution summaries are anonymized and kept separate from this project.',
   },
 ]
+
+// This boundary is shared by lists, direct case-study routes, and next-project links.
+export const publicProjects = projects.filter(
+  (project) => project.published && project.type !== 'planned',
+)

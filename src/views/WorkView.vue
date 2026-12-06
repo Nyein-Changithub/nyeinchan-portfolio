@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import ProjectFilters from '../components/ProjectFilters.vue'
 import ProjectCard from '../components/ProjectCard.vue'
 import AppIcon from '../components/AppIcon.vue'
-import { projects } from '../data/portfolio'
+import { publicProjects } from '../data/portfolio'
 import {
   filterProjects,
   normalizeCategory,
@@ -16,7 +16,7 @@ const route = useRoute()
 const router = useRouter()
 const category = computed(() => normalizeCategory(route.query.category))
 const type = computed(() => normalizeType(route.query.type))
-const filtered = computed(() => filterProjects(projects, category.value, type.value))
+const filtered = computed(() => filterProjects(publicProjects, category.value, type.value))
 function updateFilter(key: 'category' | 'type', value: CategoryFilter | TypeFilter) {
   const nextCategory = key === 'category' ? normalizeCategory(value) : category.value
   const nextType = key === 'type' ? normalizeType(value) : type.value
@@ -32,11 +32,11 @@ function updateFilter(key: 'category' | 'type', value: CategoryFilter | TypeFilt
 <template>
   <section class="shell page-heading">
     <RouterLink to="/" class="back-link"><AppIcon name="left" :size="16" />Back to home</RouterLink>
-    <p class="eyebrow"><span>THE WORK</span> PROFESSIONAL CONTRIBUTIONS & PERSONAL EXPLORATIONS</p>
-    <h1>Built with context.<br /><span>Explained with care.</span></h1>
+    <p class="eyebrow">Work · Professional contributions &amp; independent work</p>
+    <h1>Selected work</h1>
     <p>
-      CV-based case studies across backend and mobile development, alongside a clearly marked plan
-      for a future public demo.
+      Anonymized professional contributions across APIs, business workflows, and production
+      maintenance. Independent Vue.js work is demonstrated through this portfolio.
     </p>
   </section>
   <section class="shell work-list">
@@ -49,7 +49,7 @@ function updateFilter(key: 'category' | 'type', value: CategoryFilter | TypeFilt
     />
     <div class="results-line" role="status">
       {{ filtered.length }} {{ filtered.length === 1 ? 'project' : 'projects'
-      }}<span>Professional work is summarized from the CV.</span>
+      }}<span>Professional contributions and independent work are labeled separately.</span>
     </div>
     <div v-if="filtered.length" class="project-grid archive-grid">
       <ProjectCard

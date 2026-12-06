@@ -1,5 +1,5 @@
-export type Category = 'backend' | 'mobile' | 'integrations'
-export type ProjectType = 'professional' | 'demo'
+export type Category = 'backend' | 'frontend' | 'mobile' | 'integrations'
+export type ProjectType = 'professional' | 'independent' | 'planned'
 export interface TechnicalNote {
   title: string
   confirmed: string
@@ -10,15 +10,17 @@ export interface Project {
   title: string
   shortTitle: string
   type: ProjectType
+  published: boolean
   categories: Category[]
   domain: string
-  status: 'Ongoing in CV' | 'Contribution' | 'Planned'
-  evidence: 'cv_reported' | 'proposed_not_built'
+  status: 'Ongoing in CV' | 'Contribution' | 'Published' | 'Planned'
+  evidence: 'cv_reported' | 'repository_demonstrated' | 'proposed_not_built'
   featured: boolean
-  visual: 'health' | 'transport' | 'hotel' | 'commerce' | 'lab'
+  visual: 'health' | 'transport' | 'hotel' | 'commerce' | 'lab' | 'integration'
   summary: string
   context: string
   role: string
+  cardHighlights: string[]
   contributions: string[]
   overview: string[]
   technicalNotes: TechnicalNote[]
@@ -26,6 +28,5 @@ export interface Project {
   outcome: string
   repository: string | null
   liveDemo: string | null
-  publicReferences: { label: string; url: string }[]
   disclosure: string
 }
