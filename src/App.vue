@@ -24,18 +24,11 @@ provide(motionKey, active)
   >
     <PortfolioAtmosphere />
     <PointerEffects />
-    <button
-      type="button"
-      class="site-motion-control"
-      :disabled="reduced"
-      :aria-pressed="paused"
-      @click="toggleMotion"
-    >
-      <span class="motion-status-dot" aria-hidden="true"></span
-      >{{ reduced ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion' }}
-    </button>
+    <div class="assistant-placeholder" role="note" aria-label="AI Assistant — coming soon">
+      <AppIcon name="bot" :size="20" /><span>AI Assistant<small>Coming soon</small></span>
+    </div>
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader />
+    <SiteHeader :paused="paused" :reduced="reduced" @toggle-motion="toggleMotion" />
     <main id="main" tabindex="-1"><RouterView /></main>
     <footer class="footer-surface">
       <div class="site-footer shell">

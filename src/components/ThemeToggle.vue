@@ -13,6 +13,6 @@ const label = computed(() => `Switch to ${theme.value === 'dark' ? 'light' : 'da
     :title="label"
     @click="toggleTheme"
   >
-    <AppIcon :name="theme === 'dark' ? 'sun' : 'moon'" :size="19" />
+    <AppIcon :name="theme === 'dark' ? 'moon' : 'sun'" :size="20" />
   </button>
 </template>

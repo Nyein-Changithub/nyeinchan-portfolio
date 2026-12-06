@@ -17,6 +17,7 @@ import {
   proofPoints,
   publicProjects,
   techStack,
+  toolkit,
   workingPrinciples,
 } from '../data/portfolio'
 const homeRoot = ref<HTMLElement | null>(null)
@@ -72,6 +73,21 @@ const featuredProjects = publicProjects
           <span>Laravel</span><span>MySQL</span><span>Flutter</span>
         </div>
       </div>
+      <div
+        class="toolkit-marquee"
+        role="region"
+        aria-label="Technology and integration toolkit"
+        tabindex="0"
+      >
+        <div class="toolkit-track">
+          <ul class="toolkit-items">
+            <li v-for="tool in toolkit" :key="tool">{{ tool }}<span aria-hidden="true">✦</span></li>
+          </ul>
+          <ul class="toolkit-items" aria-hidden="true">
+            <li v-for="tool in toolkit" :key="tool">{{ tool }}<span>✦</span></li>
+          </ul>
+        </div>
+      </div>
       <div class="proof-bar hero-proof" aria-label="Skills and evidence at a glance">
         <ul>
           <li v-for="proof in proofPoints" :key="proof.title">
@@ -82,26 +98,67 @@ const featuredProjects = publicProjects
     </section>
 
     <section id="about" class="shell section-space about-section" aria-labelledby="about-title">
+      <div class="section-heading about-heading">
+        <p class="eyebrow">01 · Who I am</p>
+        <h2 id="about-title">About me</h2>
+      </div>
+      <aside class="about-profile">
+        <DeveloperPortrait />
+        <h3>{{ profile.name }}</h3>
+        <p>{{ profile.role }}</p>
+        <dl class="about-facts">
+          <div>
+            <dt>Location</dt>
+            <dd>{{ profile.location }}</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd>
+              <a :href="`mailto:${profile.email}`">{{ profile.email }}</a>
+            </dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd>
+              <a :href="profile.phoneUri">{{ profile.phone }}</a>
+            </dd>
+          </div>
+          <div>
+            <dt>Production experience</dt>
+            <dd>Since 2025</dd>
+          </div>
+        </dl>
+        <a
+          class="button button-light"
+          :href="profile.github"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub <AppIcon name="arrow" /></a
+        ><a
+          class="button button-light"
+          :href="profile.linkedin"
+          target="_blank"
+          rel="noopener noreferrer"
+          >LinkedIn <AppIcon name="arrow"
+        /></a>
+      </aside>
       <div class="about-intro">
-        <p class="eyebrow"><span class="section-number" aria-hidden="true">01</span> About</p>
-        <h2 id="about-title">{{ about.introduction }}</h2>
+        <h3>{{ about.introduction }}</h3>
         <p class="about-description">{{ about.description }}</p>
         <p class="about-background">{{ about.background }}</p>
+        <div class="about-strengths">
+          <article v-for="strength in about.strengths" :key="strength.title">
+            <div>
+              <h3>{{ strength.title }}</h3>
+              <p>{{ strength.detail }}</p>
+            </div>
+          </article>
+        </div>
         <div class="about-links">
           <RouterLink to="/#experience" class="text-link"
-            >My experience <AppIcon name="arrow"
-          /></RouterLink>
-          <CvLinks />
+            >My experience <AppIcon name="arrow" /></RouterLink
+          ><CvLinks />
         </div>
-      </div>
-      <div class="about-strengths" data-reveal>
-        <article v-for="(strength, index) in about.strengths" :key="strength.title">
-          <span class="about-strength-number" aria-hidden="true">0{{ index + 1 }}</span>
-          <div>
-            <h3>{{ strength.title }}</h3>
-            <p>{{ strength.detail }}</p>
-          </div>
-        </article>
       </div>
     </section>
 
@@ -120,8 +177,8 @@ const featuredProjects = publicProjects
             </div>
             <h3>{{ group.title }}</h3>
             <p>{{ group.description }}</p>
-            <ul>
-              <li v-for="skill in group.skills" :key="skill"><span></span>{{ skill }}</li>
+            <ul class="skill-chips">
+              <li v-for="skill in group.skills" :key="skill">{{ skill }}</li>
             </ul>
           </article>
         </div>
@@ -145,12 +202,15 @@ const featuredProjects = publicProjects
           <span class="timeline-dot" :class="{ current: item.current }"></span>
           <div class="timeline-meta">
             <span>{{ item.period }}</span><span v-if="item.current" class="current-badge"
-              >Current in CV</span
+              >Current</span
             >
           </div>
           <h3>{{ item.title }}</h3>
           <p class="timeline-org">{{ item.organization }}</p>
           <p>{{ item.detail }}</p>
+          <ul class="experience-contributions">
+            <li v-for="point in item.contributions" :key="point">{{ point }}</li>
+          </ul>
         </article>
       </div>
     </section>

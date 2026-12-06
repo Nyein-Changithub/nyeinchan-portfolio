@@ -84,7 +84,6 @@ describe('recruiter-facing pages', () => {
     ['/', '/#home', 'location'],
     ['/#home', '/#home', 'location'],
     ['/#about', '/#about', 'location'],
-    ['/#education', '/#education', 'location'],
     ['/#work', '/#work', 'location'],
     ['/#expertise', '/#expertise', 'location'],
     ['/#experience', '/#experience', 'location'],
@@ -103,9 +102,9 @@ describe('recruiter-facing pages', () => {
     }
   })
 
-  it('provides all seven destinations in order without losing the engineering evidence', async () => {
+  it('provides six header destinations in order without losing the engineering evidence', async () => {
     const { html } = await renderPage('/')
-    const ids = ['home', 'about', 'expertise', 'experience', 'work', 'education', 'contact']
+    const ids = ['home', 'about', 'expertise', 'experience', 'work', 'contact']
     for (const nav of html.matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/g)) {
       const destinations = [...nav[0].matchAll(/href="\/#([^"]+)"/g)].map((match) => match[1])
       expect(destinations).toEqual(ids)
@@ -138,8 +137,25 @@ describe('recruiter-facing pages', () => {
     const { html } = await renderPage('/')
     expect(html).toMatch(/class="pointer-effects[^"]*"[^>]*aria-hidden="true"/)
     expect(html).not.toContain('developer-mascot')
-    expect(html).not.toContain('chatbot')
+    expect(html).toContain('AI Assistant')
+    expect(html).toContain('Coming soon')
+    expect(html).not.toContain('site-motion-control')
     expect(html).not.toContain('Naveen')
+  })
+
+  it('uses Hire Me, verifies the owner LinkedIn destination, and shows payment tools without invented freelance dates', async () => {
+    const { html } = await renderPage('/')
+    expect(html).toContain('Hire Me')
+    expect(html).toContain('https://www.linkedin.com/in/nyein-chan-aung-4ba726250/')
+    expect(html).toContain('KBZ Payment Gateway')
+    expect(html).toContain('AYA Payment Gateway')
+    expect(html).toContain('experience-contributions')
+    expect(html).toContain('skill-chips')
+    expect(html).not.toContain('dates not specified')
+    expect(html).not.toContain('Freelance Software Developer')
+    const header = html.split('</header>')[0]
+    expect(header).not.toContain('>Education<')
+    expect(header).not.toContain('Download CV')
   })
 
   it('keeps cards compact while preserving descriptions, full case studies, and real independent links', async () => {

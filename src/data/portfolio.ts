@@ -14,6 +14,7 @@ export const profile = {
   phone: '+959 257 412 865',
   phoneUri: 'tel:+959257412865',
   github: 'https://github.com/Nyein-Changithub',
+  linkedin: 'https://www.linkedin.com/in/nyein-chan-aung-4ba726250/',
   // Build-time detection; no link is shown until a public-safe PDF exists.
   cvUrl: typeof __PUBLIC_CV_URL__ === 'undefined' ? null : __PUBLIC_CV_URL__,
 }
@@ -121,6 +122,7 @@ export const techStack = [
       'Transactions / Roles & permissions',
       'Queues / Jobs / Scheduler / Reverb',
       'Third-party APIs / Postman',
+      'KBZ / AYA payment gateway integration',
     ],
   },
   {
@@ -157,27 +159,49 @@ export const experience = [
   {
     period: 'Apr 2025 — Present',
     title: 'Backend & Mobile Application Developer',
-    organization: 'Yangon, Myanmar',
+    organization: 'Yangon, Myanmar · Professional contributions',
     detail:
-      'Work across database design, Laravel APIs, Flutter applications, integrations, server setup, deployment, and release contributions.',
+      'Database, backend, integration, and mobile delivery across new and existing business applications.',
+    contributions: [
+      'Designed relational MySQL data models and developed Laravel REST APIs, authentication, authorization, and business logic.',
+      'Contributed Flutter features and API integrations to healthcare, transport booking, and commerce workflows.',
+      'Worked with Redis, queues, jobs, scheduling, notifications, and third-party service integrations.',
+      'Contributed to hotel inventory and booking API integration, and an ongoing AI-assisted sales workflow with a development team.',
+      'Supported Linux server setup, application deployment, Google Play publishing, and Apple App Store release processes.',
+    ],
     current: true,
-  },
-  {
-    period: 'Project-based · dates not specified',
-    title: 'Freelance Software Developer',
-    organization: 'Integration & collaboration',
-    detail:
-      'Hotel booking API integration, alongside backend and system integration contributions to an ongoing AI-assisted sales workflow.',
-    current: false,
   },
   {
     period: 'Earlier experience',
     title: 'Finance & Banking',
     organization: 'Business operations',
     detail:
-      'A background in financial workflows, credit administration, and structured operations before transitioning into software development.',
+      'Financial workflows and structured operations before transitioning into software development.',
+    contributions: [
+      'Experience with credit administration, financial workflows, and data accuracy.',
+      'Business process knowledge that informs application workflows and relational data design.',
+    ],
     current: false,
   },
+]
+
+// Payment integration skills supplied directly by the owner; no private project details.
+export const toolkit = [
+  'PHP',
+  'Laravel',
+  'REST APIs',
+  'MySQL',
+  'Redis',
+  'Flutter',
+  'Dart',
+  'KBZ Payment Gateway',
+  'AYA Payment Gateway',
+  'Linux / Ubuntu',
+  'DigitalOcean',
+  'Git / CI/CD',
+  'Firebase',
+  'Cloudflare R2',
+  'Google Play / App Store',
 ]
 
 // Add only owner-confirmed academic credentials. No course or degree is inferred.
@@ -471,8 +495,8 @@ export const projects: Project[] = [
     summary:
       'Backend and system integration contributions within a small engineering team, connected to an existing transport booking ecosystem.',
     context:
-      'An ongoing freelance AI-assisted sales workflow integration project connected to an existing transport booking ecosystem. The CV describes team collaboration, architecture analysis, and backend integration work.',
-    role: 'Freelance backend and API integration contributor within a small engineering team.',
+      'An ongoing professional AI-assisted sales workflow integration project connected to an existing transport booking ecosystem. The CV describes team collaboration, architecture analysis, and backend integration work.',
+    role: 'Backend and API integration contributor within a small engineering team.',
     cardHighlights: [
       'Supported backend and system integration.',
       'Analyzed existing integration requirements.',

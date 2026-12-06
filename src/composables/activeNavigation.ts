@@ -11,6 +11,7 @@ export const navigationItems = [
   { id: 'education', label: 'Education', to: '/#education' },
   { id: 'contact', label: 'Contact', to: '/#contact' },
 ] as const
+export const headerNavigationItems = navigationItems.filter((item) => item.id !== 'education')
 export const navigationSections = navigationItems.map((item) => item.id)
 export type NavigationSection = (typeof navigationSections)[number]
 

@@ -24,6 +24,9 @@ import {
   Sun,
   Moon,
   Phone,
+  Pause,
+  Play,
+  Bot,
 } from '@lucide/vue'
 const icons = {
   arrow: ArrowUpRight,
@@ -51,6 +54,9 @@ const icons = {
   sun: Sun,
   moon: Moon,
   phone: Phone,
+  pause: Pause,
+  play: Play,
+  bot: Bot,
 }
 defineProps<{ name: keyof typeof icons; size?: number }>()
 </script>

@@ -5,10 +5,12 @@ import AppIcon from './AppIcon.vue'
 import ThemeToggle from './ThemeToggle.vue'
 import { profile } from '../data/portfolio'
 import {
-  navigationItems,
+  headerNavigationItems,
   useActiveNavigation,
   type NavigationSection,
 } from '../composables/activeNavigation'
+defineProps<{ paused: boolean; reduced: boolean }>()
+defineEmits<{ toggleMotion: [] }>()
 const open = ref(false)
 const menuButton = ref<HTMLButtonElement | null>(null)
 const route = useRoute()
@@ -24,7 +26,7 @@ watch(
     open.value = false
   },
 )
-const links = navigationItems
+const links = headerNavigationItems
 async function followSection(
   event: MouseEvent,
   id: NavigationSection,
@@ -78,23 +80,7 @@ async function followSection(
         </RouterLink>
       </nav>
       <ThemeToggle />
-      <a
-        v-if="profile.cvUrl"
-        :href="profile.cvUrl"
-        class="header-contact"
-        aria-label="Download CV"
-        title="Download CV"
-        download
-        ><span class="header-cv-label">Download CV</span> <AppIcon name="download" :size="15"
-      /></a>
-      <a
-        v-else
-        :href="`mailto:${profile.email}?subject=CV%20request`"
-        class="header-contact"
-        aria-label="Request CV"
-        title="Request CV"
-        ><span class="header-cv-label">Request CV</span><AppIcon name="mail" :size="15"
-      /></a>
+      <RouterLink to="/#contact" class="header-contact header-hire">Hire Me</RouterLink>
       <button
         ref="menuButton"
         class="mobile-toggle"
@@ -129,6 +115,15 @@ async function followSection(
           >{{ link.label }}<AppIcon name="arrow"
         /></a>
       </RouterLink>
+      <button
+        type="button"
+        class="mobile-motion"
+        :disabled="reduced"
+        :aria-pressed="paused"
+        @click="$emit('toggleMotion')"
+      >
+        {{ reduced ? 'Reduced motion enabled' : paused ? 'Resume animations' : 'Pause animations' }}
+      </button>
       <a :href="profile.github" target="_blank" rel="noopener noreferrer"
         >GitHub <AppIcon name="github"
       /></a>
