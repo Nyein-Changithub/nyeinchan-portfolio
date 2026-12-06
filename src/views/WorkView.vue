@@ -35,8 +35,8 @@ function updateFilter(key: 'category' | 'type', value: CategoryFilter | TypeFilt
     <p class="eyebrow">Work · Professional contributions &amp; independent work</p>
     <h1>Selected work</h1>
     <p>
-      Anonymized professional contributions across APIs, business workflows, and production
-      maintenance. Independent Vue.js work is demonstrated through this portfolio.
+      Anonymized work across backend APIs, databases, Flutter apps, integrations, and production
+      maintenance. Independent portfolio work is labeled separately.
     </p>
   </section>
   <section class="shell work-list">

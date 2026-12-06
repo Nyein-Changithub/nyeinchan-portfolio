@@ -82,11 +82,11 @@ async function copyDraft() {
   <section id="contact" class="contact-section">
     <div class="shell contact-grid">
       <div class="contact-copy">
-        <p class="eyebrow">Contact</p>
-        <h2>Have a backend or full-stack role in mind?</h2>
+        <p class="eyebrow">Next conversation</p>
+        <h2>Have a backend or mobile role in mind?</h2>
         <p>
-          I'm open to full-time onsite opportunities. Get in touch to discuss the role, team, or
-          business workflows.
+          I'm open to backend, mobile, and application development roles. Get in touch about your
+          team or project.
         </p>
         <a class="contact-email" :href="`mailto:${profile.email}`"
           >{{ profile.email }}<AppIcon name="arrow" :size="21"

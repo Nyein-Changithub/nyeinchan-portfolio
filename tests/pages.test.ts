@@ -38,25 +38,30 @@ describe('recruiter-facing pages', () => {
   it('leads with the target stack, real CTAs, and at most three professional contributions', async () => {
     const { html } = await renderPage('/')
     const hero = html.split('<section class="hero')[1]?.split('</section>')[0]
-    expect(hero).toContain('Full-Stack Developer')
+    expect(hero).toContain('Backend &amp; Mobile Application Developer')
     for (const term of [
       'PHP',
       'Laravel',
-      'Vue.js',
+      'Flutter',
       'REST APIs',
       'MySQL',
       'View Work',
-      'Request CV',
+      'Download CV',
       'GitHub',
       'Contact Me',
     ])
       expect(hero).toContain(term)
-    expect(hero).toContain('Vue.js demonstrated through this portfolio')
+    expect(hero).not.toContain('Vue.js')
+    expect(hero).toContain('server setup')
+    expect(hero).toContain('mobile releases')
     expect(html).toContain('Production experience since 2025')
+    expect(hero).toContain('Work at a glance')
+    expect(hero).toContain('Choose a professional contribution')
+    expect(hero).toContain('aria-controls="contribution-preview-content"')
     expect(html).not.toContain('View Demo')
     expect(html).not.toContain('Booking Consistency')
     expect(html).not.toContain('OpsBoard')
-    const cards = html.match(/class="project-card/g) || []
+    const cards = html.match(/<article class="project-card(?:\s|")/g) || []
     expect(cards.length).toBeGreaterThan(0)
     expect(cards.length).toBeLessThanOrEqual(3)
     expect(html).toContain('Healthcare Appointment &amp; Consultation Platform')
@@ -71,6 +76,25 @@ describe('recruiter-facing pages', () => {
     expect(order.every((position) => position > 0)).toBe(true)
     expect(order).toEqual([...order].sort((a, b) => a - b))
   })
+  it.each([
+    ['/#work', '/#work', 'location'],
+    ['/#expertise', '/#expertise', 'location'],
+    ['/#experience', '/#experience', 'location'],
+    ['/#contact', '/#contact', 'location'],
+    ['/work', '/#work', 'page'],
+    ['/work/telemedicine-workflows', '/#work', 'page'],
+  ])('marks only the correct navigation item for %s', async (path, href, current) => {
+    const { html } = await renderPage(path)
+    for (const label of ['Main navigation', 'Mobile navigation']) {
+      const nav = [...html.matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/g)]
+        .map((match) => match[0])
+        .find((markup) => markup.includes(`aria-label="${label}"`))
+      expect(nav).toBeDefined()
+      expect(nav).toContain(`href="${href}" class="nav-current" aria-current="${current}"`)
+      expect((nav?.match(/aria-current=/g) || []).length).toBe(1)
+    }
+  })
+
   it('keeps the CV request fallback when the PDF is absent', async () => {
     profile.cvUrl = null
     const { html } = await renderPage('/')
@@ -130,6 +154,9 @@ describe('recruiter-facing pages', () => {
     for (const path of pages) rendered.set(path, (await renderPage(path)).html)
     for (const [path, html] of rendered) {
       expect((html.match(/<h1(?: |>)/g) || []).length).toBe(1)
+      for (const control of html.matchAll(/aria-controls="([^"]+)"/g)) {
+        expect(html).toContain(`id="${control[1]}"`)
+      }
       expect(html).not.toMatch(
         /Sayar\s?Wun|Padesar|Famous Traveller|Shwe Mandalar|BNF Express|JJ Express|Book Myanmar Hotels|GMBF|TBO|3\+ years/i,
       )

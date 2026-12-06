@@ -5,7 +5,7 @@ defineEmits<{ category: [value: CategoryFilter]; type: [value: TypeFilter] }>()
 const options: { value: CategoryFilter; label: string }[] = [
   { value: 'all', label: 'All work' },
   { value: 'backend', label: 'Backend & APIs' },
-  { value: 'frontend', label: 'Frontend / Vue.js' },
+  { value: 'frontend', label: 'Web frontend' },
   { value: 'mobile', label: 'Mobile' },
   { value: 'integrations', label: 'Integrations' },
 ]

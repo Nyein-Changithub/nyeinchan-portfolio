@@ -93,10 +93,10 @@ watch(
           <article v-for="note in project.technicalNotes" :key="note.title" class="technical-note">
             <h3>{{ note.title }}</h3>
             <p>{{ note.confirmed }}</p>
-            <div>
-              <span>Scope limitation</span>
+            <details class="scope-boundary">
+              <summary>Scope limitation</summary>
               <p>{{ note.limitation }}</p>
-            </div>
+            </details>
           </article>
         </section>
         <section id="outcome">

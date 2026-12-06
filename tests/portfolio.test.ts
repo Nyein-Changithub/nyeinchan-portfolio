@@ -59,7 +59,7 @@ describe('public content boundaries', () => {
       } else expect(project.evidence).toBe('repository_demonstrated')
     }
     const featured = publicProjects.filter((project) => project.featured)
-    expect(featured.length).toBeGreaterThan(0)
+    expect(featured.length).toBe(3)
     expect(featured.length).toBeLessThanOrEqual(3)
     expect(featured.every((project) => project.type === 'professional')).toBe(true)
   })
@@ -68,7 +68,13 @@ describe('public content boundaries', () => {
     expect(copy).not.toMatch(
       /Sayar\s?Wun|Padesar|Famous Traveller|Shwe Mandalar|BNF Express|JJ Express|Book Myanmar Hotels|GMBF|TBO|shwemandalarexpress|famoustravellerinternational|bnfexpress/i,
     )
-    expect(copy).not.toMatch(/https?:\/\//)
+    const professionalCopy = JSON.stringify(
+      projects.filter((project) => project.type === 'professional'),
+    )
+    expect(professionalCopy).not.toMatch(/https?:\/\//)
+    expect(projects.find((project) => project.slug === 'developer-portfolio')?.repository).toBe(
+      'https://github.com/Nyein-Changithub/nyeinchan-portfolio',
+    )
     expect(projects.some((project) => project.slug === 'booking-consistency-demo')).toBe(false)
   })
   it('links only to a real PDF in the public directory', () => {

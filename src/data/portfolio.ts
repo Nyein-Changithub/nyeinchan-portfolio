@@ -4,8 +4,8 @@ declare const __PUBLIC_CV_URL__: string | null
 
 export const profile = {
   name: 'Nyein Chan Aung',
-  role: 'Full-Stack Developer',
-  focus: 'PHP · Laravel · Vue.js',
+  role: 'Backend & Mobile Application Developer',
+  focus: 'PHP / Laravel · Flutter · MySQL',
   availability: 'Open to full-time onsite opportunities',
   location: 'Yangon, Myanmar',
   email: 'nyeinchanos400@gmail.com',
@@ -24,70 +24,79 @@ export const projectLabels = {
 } as const
 
 export const proofPoints = [
-  { title: 'Laravel APIs', basis: 'Professional contributions' },
-  { title: 'Vue.js Interfaces', basis: 'This portfolio' },
-  { title: 'MySQL Data Models', basis: 'Professional contributions' },
-  { title: 'REST Integrations', basis: 'Professional contributions' },
+  { title: 'Laravel APIs', basis: 'Professional work' },
+  { title: 'Server Setup', basis: 'Linux / Ubuntu' },
+  { title: 'MySQL Data Models', basis: 'Professional work' },
+  { title: 'REST Integrations', basis: 'Professional work' },
   { title: 'Production Maintenance', basis: 'Existing applications' },
-  { title: 'Flutter Releases', basis: 'Secondary strength' },
+  { title: 'Flutter Releases', basis: 'Google Play / App Store' },
 ]
 
 export const engineeringEvidence = [
   {
-    title: 'Authentication & authorization',
-    basis: 'CV-reported skills',
-    detail: 'API authentication, authorization, and role / permission management.',
-  },
-  {
-    title: 'Request validation',
-    basis: 'CV-reported skills',
-    detail: 'Request validation for APIs and backend business workflows.',
-  },
-  {
-    title: 'Relational database design',
-    basis: 'Professional contribution',
-    detail: 'MySQL data models and relational structures for healthcare workflows.',
-  },
-  {
-    title: 'Transactions & consistency',
-    basis: 'CV-reported skill',
+    title: 'Backend APIs & business logic',
+    basis: 'CV-reported skills and contributions',
     detail:
-      'Database transactions and backend business logic. Project-specific locking strategies are not claimed.',
+      'Laravel REST APIs, authentication, authorization, request validation, and role / permission management.',
   },
   {
-    title: 'Queues & background jobs',
+    title: 'Relational data & transactions',
+    basis: 'CV-reported skills and contributions',
+    detail:
+      'MySQL database design, relational modeling, and database transactions. Project-specific locking rules are not disclosed.',
+  },
+  {
+    title: 'Queues & real-time communication',
     basis: 'Professional contribution',
-    detail: 'Redis, Laravel queues, jobs, and scheduler in healthcare workflows.',
+    detail: 'Redis, Laravel queues, jobs, scheduler, Reverb, and WebSocket-based workflows.',
   },
   {
-    title: 'Third-party API integration',
+    title: 'Third-party integrations',
     basis: 'Professional contribution',
     detail: 'External hotel APIs, notifications, video services, and object storage.',
+  },
+  {
+    title: 'Server setup & deployment',
+    basis: 'CV-reported experience',
+    detail:
+      'Linux / Ubuntu, DigitalOcean Droplets, application environment configuration, basic server deployment, and object storage integration.',
+  },
+  {
+    title: 'Flutter apps & store releases',
+    basis: 'Professional contribution',
+    detail:
+      'Flutter features and API integration, Google Play publishing, and participation in Apple App Store releases.',
   },
   {
     title: 'Production maintenance',
     basis: 'Professional contribution',
     detail:
-      'Feature updates and maintenance across existing booking, commerce, and mobile codebases.',
+      'Feature updates and maintenance within existing booking, commerce, and mobile codebases.',
   },
   {
-    title: 'Git & deployment workflows',
+    title: 'Git & delivery workflows',
     basis: 'CV-reported skills',
     detail:
-      'Git, CI/CD configuration, Linux / Ubuntu, cloud server setup, and mobile release contributions.',
+      'Git-based collaboration, CI/CD pipeline configuration, application version updates, and release preparation.',
   },
+]
+
+export const deliveryScope = [
+  { title: 'Model the data', detail: 'MySQL schemas and relational workflows.' },
+  { title: 'Build & integrate', detail: 'Laravel APIs, business logic, and external services.' },
+  { title: 'Connect the app', detail: 'Flutter features and backend API integration.' },
+  { title: 'Deploy & release', detail: 'Server setup, application updates, and mobile releases.' },
 ]
 
 export const techStack = [
   {
     icon: 'backend',
     number: '01',
-    title: 'Backend',
-    description: 'Laravel business logic, REST APIs, and external-service integration.',
+    title: 'Backend & APIs',
+    description: 'Laravel application logic and integrations.',
     skills: [
       'PHP / Laravel',
-      'REST APIs',
-      'Validation & authorization',
+      'REST APIs / Authentication / Validation',
       'Service layer / Repository / DTOs',
       'Transactions / Roles & permissions',
       'Queues / Jobs / Scheduler / Reverb',
@@ -95,35 +104,31 @@ export const techStack = [
     ],
   },
   {
-    icon: 'mobile',
-    number: '02',
-    title: 'Frontend & Mobile',
-    description:
-      'Vue.js in this portfolio; web maintenance and Flutter contributions in professional work.',
-    skills: [
-      'Vue.js / TypeScript — this portfolio',
-      'JavaScript / HTML / CSS',
-      'Flutter / Dart — secondary strength',
-      'GetX / Provider',
-      'Firebase Auth / Google Sign-In',
-      'FCM / Push notifications',
-      'Blade / jQuery / Bootstrap',
-      'Google Play & App Store releases',
-    ],
-  },
-  {
     icon: 'cloud',
-    number: '03',
-    title: 'Database & Cloud/DevOps',
-    description: 'Relational data, caching, storage, and practical deployment experience.',
+    number: '02',
+    title: 'Database & Server',
+    description: 'Data modeling, server setup, and deployment.',
     skills: [
       'MySQL / Relational database design',
       'Redis / Caching',
+      'Linux / Ubuntu / Environment setup',
+      'DigitalOcean Droplets / Basic deployment',
       'Cloudflare R2 / Object storage',
-      'DigitalOcean Droplets / Server setup',
-      'Linux / Ubuntu',
-      'Git / GitHub / Bitbucket / Gitea',
-      'CI/CD configuration',
+      'Git / CI/CD configuration',
+    ],
+  },
+  {
+    icon: 'mobile',
+    number: '03',
+    title: 'Mobile & Web',
+    description: 'Flutter development, store releases, and web maintenance.',
+    skills: [
+      'Flutter / Dart / GetX / Provider',
+      'Firebase Auth / FCM / Push notifications',
+      'Google Play publishing / App Store participation',
+      'Blade / jQuery / Bootstrap',
+      'JavaScript / HTML / CSS',
+      'Vue.js / TypeScript — this portfolio only',
     ],
   },
 ]
@@ -134,7 +139,7 @@ export const experience = [
     title: 'Backend & Mobile Application Developer',
     organization: 'Yangon, Myanmar',
     detail:
-      'Development and maintenance across Laravel backends, Flutter applications, APIs, and production releases.',
+      'Work across database design, Laravel APIs, Flutter applications, integrations, server setup, deployment, and release contributions.',
     current: true,
   },
   {
@@ -171,7 +176,7 @@ export const projects: Project[] = [
     visual: 'health',
     summary: 'Laravel APIs and Flutter features supporting appointment and consultation workflows.',
     context:
-      'A healthcare application brings together patient, doctor, appointment, consultation, prescription, payment, and notification workflows. My contributions cover database, Laravel backend, REST API, and mobile layers.',
+      'A healthcare application brings together patient, doctor, appointment, consultation, prescription, payment, and notification workflows. I contributed across database design, Laravel backend, REST APIs, and Flutter development in a new application. This remains ongoing as reported in the CV.',
     role: 'Database design, Laravel APIs, backend workflows, and Flutter features.',
     cardHighlights: [
       'Designed relational healthcare data models.',
@@ -507,7 +512,7 @@ export const projects: Project[] = [
     stack: ['Vue.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Vite', 'Vitest'],
     outcome:
       'Implemented as this public portfolio. No performance, business-impact, or client-delivery metrics are claimed.',
-    repository: null,
+    repository: 'https://github.com/Nyein-Changithub/nyeinchan-portfolio',
     liveDemo: null,
     disclosure:
       'Independent frontend work. Professional contribution summaries are anonymized and kept separate from this project.',
