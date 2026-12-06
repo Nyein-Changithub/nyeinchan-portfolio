@@ -11,6 +11,11 @@ export interface Project {
   title: string
   shortTitle: string
   type: ProjectType
+  independentKind?:
+    | 'Independent Library / Package'
+    | 'Independent Application'
+    | 'Engineering Writing'
+    | 'Independent Frontend Project'
   published: boolean
   categories: Category[]
   domain: string
@@ -34,5 +39,6 @@ export interface Project {
   outcome: string
   repository: string | null
   liveDemo: string | null
+  resource?: { label: string; url: string; note: string }
   disclosure: string
 }

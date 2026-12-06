@@ -698,7 +698,269 @@ export const projects: Project[] = [
     disclosure: contributionDisclaimer,
   },
   {
+    slug: 'payment-gateway-package',
+    title: 'PHP / Laravel Payment Gateway Package',
+    shortTitle: 'Reusable payment integration.',
+    type: 'independent',
+    independentKind: 'Independent Library / Package',
+    published: true,
+    categories: ['backend', 'integrations'],
+    domain: 'Payment tooling',
+    status: 'Published',
+    evidence: 'repository_demonstrated',
+    featured: false,
+    visual: 'integration',
+    summary:
+      'A reusable PHP payment client with Laravel integration, hosted checkout requests, response handling, and signed webhook verification.',
+    context:
+      'Payment integration needs clear request handling and verified callbacks while leaving order data and fulfillment rules in the consuming application.',
+    role: 'Developer of this independent PHP / Laravel integration package.',
+    cardHighlights: [
+      'Implemented payment requests and response decoding.',
+      'Added timestamped HMAC webhook verification.',
+      'Included mocked contract tests and compatibility workflow configuration.',
+    ],
+    contributions: [
+      'Implemented configuration, token requests, payment initiation, transaction queries, and response decoding.',
+      'Added webhook verification using HMAC signatures, timestamp checks, and merchant validation.',
+      'Provided an optional Laravel service provider, setup documentation, and offline contract tests.',
+    ],
+    overview: [
+      'Consuming PHP / Laravel application',
+      'Payment gateway client and response decoder',
+      'Hosted checkout and signed webhook verification',
+    ],
+    technicalNotes: [
+      {
+        title: 'Keep fulfillment outside the package',
+        confirmed:
+          'The gateway client handles integration requests; the consuming application owns orders, customers, and fulfillment rules.',
+        rationale:
+          'A narrow package boundary keeps domain workflows separate from gateway transport.',
+        limitation:
+          'No merchant credentials, customer data, or completed real-money transaction is demonstrated here.',
+      },
+      {
+        title: 'Verification and test scope',
+        confirmed:
+          'Public source includes HMAC verification, mocked HTTP contract tests, and a PHP/Laravel compatibility workflow.',
+        limitation:
+          'Source was reviewed; the package tests and CI matrix were not executed as part of this portfolio update. Workflow configuration is not a guarantee that every target passes.',
+      },
+    ],
+    stack: ['PHP', 'Laravel', 'Guzzle', 'HMAC', 'GitHub Actions'],
+    outcome:
+      'Published source and package documentation are available for reviewing the integration API and test cases. No merchant adoption, payment volume, or production certification is claimed.',
+    repository: 'https://github.com/Nyein-Changithub/kbz-payment-gateway',
+    liveDemo: null,
+    resource: {
+      label: 'View package',
+      url: 'https://packagist.org/packages/nca/kbz-payment-gateway',
+      note: 'Package registry and installation documentation; this is not an interactive checkout demo.',
+    },
+    disclosure:
+      'Independent integration package. No company project source, merchant credentials, private endpoints, or customer data are included in this case study.',
+  },
+  {
+    slug: 'employee-self-assessment',
+    title: 'Employee Self-Assessment Application',
+    shortTitle: 'Structured assessment workflows.',
+    type: 'independent',
+    independentKind: 'Independent Application',
+    published: true,
+    categories: ['backend', 'frontend'],
+    domain: 'Business applications',
+    status: 'Published',
+    evidence: 'repository_demonstrated',
+    featured: false,
+    visual: 'lab',
+    summary:
+      'A Laravel assessment application with bilingual forms, configurable questions, permission-controlled admin pages, and exports.',
+    context:
+      'An assessment workflow needs configurable questions, consistent submission handling, and administrative access that matches each role.',
+    role: 'Developer of this independent Laravel business application.',
+    cardHighlights: [
+      'Built bilingual assessment forms and admin interfaces.',
+      'Applied permission checks to management and export routes.',
+      'Included submission, localization, and RBAC feature tests.',
+    ],
+    contributions: [
+      'Implemented assessment periods, dynamic questions, department/position lookups, and bilingual form views.',
+      'Used database transactions for assessment submission and handled duplicate submissions.',
+      'Added permission-protected admin routes, role management, and Excel/CSV/PDF export paths.',
+      'Included feature tests for assessment workflows, localization, and role-based access.',
+    ],
+    overview: [
+      'Employee assessment form',
+      'Laravel validation and transactional submission',
+      'Assessment records and answers',
+      'Permission-controlled dashboard and exports',
+    ],
+    technicalNotes: [
+      {
+        title: 'Submission boundaries',
+        confirmed:
+          'The submission controller validates form data and saves assessment records inside a database transaction.',
+        rationale:
+          'Grouping related writes prevents a partial assessment record when an operation fails.',
+        limitation:
+          'This is not evidence of high-concurrency load testing or a production throughput target.',
+      },
+      {
+        title: 'Access control and tests',
+        confirmed:
+          'Routes use authentication and permission middleware. Public feature tests exercise submission behavior and RBAC restrictions.',
+        limitation:
+          'Repository tests were inspected, not executed during this portfolio update. Hosted data and admin credentials are not included.',
+      },
+    ],
+    stack: [
+      'Laravel',
+      'PHP',
+      'Blade',
+      'Tailwind CSS',
+      'Alpine.js',
+      'MySQL',
+      'PostgreSQL',
+      'PHPUnit',
+    ],
+    outcome:
+      'Public source demonstrates forms, transactional submissions, admin permissions, and export workflows. The hosted entry point opens a sign-in page; unrestricted demo access is not provided.',
+    repository: 'https://github.com/Nyein-Changithub/employee-self-assessment',
+    liveDemo: null,
+    resource: {
+      label: 'Open app (sign-in)',
+      url: 'https://employee-self-assessment-psi.vercel.app',
+      note: 'Hosted application entry point requires sign-in. No public demo credentials or access to stored assessments are provided.',
+    },
+    disclosure:
+      'Independent application, confirmed by the owner. This case study excludes employee records, internal screenshots, access credentials, and company identities.',
+  },
+  {
+    slug: 'flutter-engineering-guide',
+    title: 'Flutter Engineering Guide',
+    shortTitle: 'Engineering practices, documented.',
+    type: 'independent',
+    independentKind: 'Engineering Writing',
+    published: true,
+    categories: ['frontend'],
+    domain: 'Technical writing',
+    status: 'Published',
+    evidence: 'repository_demonstrated',
+    featured: false,
+    visual: 'lab',
+    summary:
+      'An engineering guide with Markdown source and an interactive HTML reader covering Flutter structure, state management, quality, and delivery.',
+    context:
+      'Engineering guidance needs to be readable by different roles and easy to navigate without presenting every suggested practice as shipped project experience.',
+    role: 'Author and maintainer of this independent engineering guide and its generated reader.',
+    cardHighlights: [
+      'Organized Flutter practices into practical guidance.',
+      'Provided searchable HTML and Markdown versions.',
+      'Included state-management examples and review checklists.',
+    ],
+    contributions: [
+      'Structured guidance on project organization, state management, networking, error handling, testing, and delivery.',
+      'Included GetX, Provider, Riverpod, and Bloc examples for comparing approaches.',
+      'Maintained Markdown source and a Python generator for the interactive HTML reader.',
+    ],
+    overview: [
+      'Markdown engineering guide',
+      'Python HTML generator',
+      'Browser reader with search, filters, and checklists',
+    ],
+    technicalNotes: [
+      {
+        title: 'One source, multiple reading formats',
+        confirmed:
+          'The repository contains Markdown guidance, a Python generator, and generated HTML with role filters and searchable content.',
+        rationale: 'Generating the reader from a source document helps keep the formats aligned.',
+        limitation:
+          'This is engineering writing and a web reader, not a runnable Flutter application or proof that every discussed tool was used in production.',
+      },
+    ],
+    stack: ['Flutter guidance', 'Dart examples', 'Markdown', 'Python', 'HTML', 'JavaScript'],
+    outcome:
+      'A public engineering reference is available as source and a hosted reader. No team adoption metrics, certification, or production use of every described pattern is claimed.',
+    repository: 'https://github.com/Nyein-Changithub/flutter-dev-guidelines',
+    liveDemo: null,
+    resource: {
+      label: 'Read guide',
+      url: 'https://flutter-dev-guidelines.vercel.app',
+      note: 'Opens the published engineering guide, not a Flutter app demo.',
+    },
+    disclosure:
+      'Independent engineering writing. Examples and recommendations describe approaches rather than additional production experience.',
+  },
+  {
+    slug: 'qr-vcard',
+    title: 'QR vCard Contact Application',
+    shortTitle: 'From QR scan to saved contact.',
+    type: 'independent',
+    independentKind: 'Independent Application',
+    published: true,
+    categories: ['backend', 'frontend', 'integrations'],
+    domain: 'Contact tools',
+    status: 'Published',
+    evidence: 'repository_demonstrated',
+    featured: false,
+    visual: 'lab',
+    summary:
+      'A PHP and Supabase application for editable contact cards, QR customization, and downloadable vCard contact files.',
+    context:
+      'A printed QR code needs a stable contact link while the underlying contact details remain editable. Contact export also needs a format that devices can import.',
+    role: 'Developer of this independent PHP contact-card application.',
+    cardHighlights: [
+      'Implemented contact pages and vCard generation.',
+      'Added QR customization and downloadable QR assets.',
+      'Connected PHP routes to Supabase data and storage.',
+    ],
+    contributions: [
+      'Implemented contact-card routes, vCard 3.0 output, and QR design views.',
+      'Connected PHP handlers to Supabase REST data and storage helpers.',
+      'Added sign-in-protected management routes and CSRF checks for administrative changes.',
+      'Implemented contact information and image handling without exposing private records in this portfolio.',
+    ],
+    overview: [
+      'QR code contains a contact-card URL',
+      'PHP route renders the selected card',
+      'Supabase data and storage supply card content',
+      'vCard output lets a visitor import contact details',
+    ],
+    technicalNotes: [
+      {
+        title: 'Stable link and contact export',
+        confirmed:
+          'The public source includes slug-based card routes, vCard generation, and customizable QR views.',
+        rationale:
+          'Keeping the contact data behind a URL allows edits without changing a printed QR code, provided the card slug stays unchanged.',
+        limitation:
+          'Device-specific contact import behavior was not tested during this portfolio update.',
+      },
+      {
+        title: 'Management boundary',
+        confirmed:
+          'Management routes require sign-in and POST routes perform CSRF checks. Supabase access is handled by server-side helpers.',
+        limitation:
+          'No security audit or automated test coverage is claimed. Hosted contact records and credentials are not reproduced.',
+      },
+    ],
+    stack: ['PHP', 'Supabase', 'JavaScript', 'CSS', 'vCard', 'Vercel'],
+    outcome:
+      'Public source demonstrates editable contact cards, QR customization, and vCard export. The hosted entry point requires sign-in; no unrestricted admin demo or private contact records are presented.',
+    repository: 'https://github.com/Nyein-Changithub/qr-vcard',
+    liveDemo: null,
+    resource: {
+      label: 'Open app (sign-in)',
+      url: 'https://qr-vcard-cyan.vercel.app',
+      note: 'Hosted application entry point requires sign-in. Public sample cards and demo credentials have not been supplied.',
+    },
+    disclosure:
+      'Independent application, confirmed by the owner. Company identities, staff records, private images, and credentials are excluded from this case study.',
+  },
+  {
     slug: 'developer-portfolio',
+    independentKind: 'Independent Frontend Project',
     title: 'Vue.js Developer Portfolio',
     shortTitle: 'Vue.js interfaces in practice.',
     type: 'independent',

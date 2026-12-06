@@ -33,6 +33,7 @@ watch(
         ><AppIcon name="left" :size="16" />All work</RouterLink
       >
       <p class="eyebrow">{{ project.domain }} <span>/</span> {{ projectLabels[project.type] }}</p>
+      <p v-if="project.independentKind" class="eyebrow">{{ project.independentKind }}</p>
       <h1>{{ project.title }}</h1>
       <p class="case-summary">{{ project.summary }}</p>
       <div class="case-facts">
@@ -131,7 +132,10 @@ watch(
             <span v-for="tech in project.stack" :key="tech">{{ tech }}</span>
           </div>
           <div
-            v-if="project.type === 'independent' && (project.repository || project.liveDemo)"
+            v-if="
+              project.type === 'independent' &&
+              (project.repository || project.liveDemo || project.resource)
+            "
             class="hero-actions"
           >
             <a
@@ -143,6 +147,14 @@ watch(
               >GitHub Repository <AppIcon name="github"
             /></a>
             <a
+              v-if="project.resource"
+              :href="project.resource.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="button button-light"
+              >{{ project.resource.label }} <AppIcon name="external"
+            /></a>
+            <a
               v-if="project.liveDemo"
               :href="project.liveDemo"
               target="_blank"
@@ -151,6 +163,7 @@ watch(
               >Live Demo <AppIcon name="arrow"
             /></a>
           </div>
+          <p v-if="project.resource" class="scope-caption">{{ project.resource.note }}</p>
         </section>
         <div class="disclosure-note">
           <AppIcon name="layers" :size="18" />

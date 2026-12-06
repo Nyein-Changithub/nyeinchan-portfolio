@@ -17,7 +17,12 @@ describe('shareable project filters', () => {
     ).toEqual(['telemedicine-workflows', 'transport-mobile-maintenance', 'ecommerce-maintenance'])
     expect(
       filterProjects(projects, 'frontend', 'independent').map((project) => project.slug),
-    ).toEqual(['developer-portfolio'])
+    ).toEqual([
+      'employee-self-assessment',
+      'flutter-engineering-guide',
+      'qr-vcard',
+      'developer-portfolio',
+    ])
     expect(filterProjects(projects, 'mobile', 'independent')).toEqual([])
     expect(
       filterProjects(projects, 'frontend', 'professional').map((project) => project.slug),

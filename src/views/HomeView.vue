@@ -26,6 +26,7 @@ useRevealMotion(homeRoot)
 const featuredProjects = publicProjects
   .filter((project) => project.type === 'professional' && project.featured)
   .slice(0, 3)
+const independentProjects = publicProjects.filter((project) => project.type === 'independent')
 </script>
 
 <template>
@@ -160,8 +161,8 @@ const featuredProjects = publicProjects
         </div>
         <div class="about-links" role="group" aria-label="Experience and CV">
           <RouterLink to="/#experience" class="button button-light"
-            >My Experience <AppIcon name="arrow" /></RouterLink
-          >
+            >My Experience <AppIcon name="arrow"
+          /></RouterLink>
           <a
             v-if="profile.cvUrl"
             :href="profile.cvUrl"
@@ -169,11 +170,11 @@ const featuredProjects = publicProjects
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View CV (PDF, opens in a new tab)"
-            >View CV (PDF) <AppIcon name="arrow" /></a
-          >
+            >View CV (PDF) <AppIcon name="arrow"
+          /></a>
           <RouterLink v-else to="/#contact" class="button button-light"
-            >Request CV <AppIcon name="mail" /></RouterLink
-          >
+            >Request CV <AppIcon name="mail"
+          /></RouterLink>
         </div>
       </div>
     </section>
@@ -237,7 +238,7 @@ const featuredProjects = publicProjects
             number="04"
             eyebrow="Selected work"
             title="Projects"
-            description="Anonymized contributions across healthcare, transport, and hotel booking."
+            description="Anonymized contributions across healthcare, transport, and AI-assisted booking integration."
           />
           <RouterLink to="/work" class="text-link all-work"
             >View all work <AppIcon name="arrow"
@@ -250,6 +251,40 @@ const featuredProjects = publicProjects
             :project="project"
             :index="index"
           />
+        </div>
+        <div class="independent-work" aria-labelledby="independent-work-title">
+          <h3 id="independent-work-title">Independent Projects &amp; Engineering Writing</h3>
+          <p>
+            Public source, applications, and practical documentation, separate from professional
+            contributions.
+          </p>
+          <ul class="independent-work-list">
+            <li v-for="project in independentProjects" :key="project.slug">
+              <p class="eyebrow">{{ project.independentKind }}</p>
+              <h4>{{ project.title }}</h4>
+              <div class="compact-project-actions">
+                <RouterLink :to="`/work/${project.slug}`" class="text-link"
+                  >Case study <AppIcon name="arrow" :size="16"
+                /></RouterLink>
+                <a
+                  v-if="project.repository"
+                  :href="project.repository"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-link"
+                  >GitHub <AppIcon name="github" :size="15"
+                /></a>
+                <a
+                  v-if="project.resource"
+                  :href="project.resource.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-link"
+                  >{{ project.resource.label }} <AppIcon name="external" :size="15"
+                /></a>
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

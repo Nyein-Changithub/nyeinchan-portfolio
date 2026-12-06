@@ -229,11 +229,30 @@ describe('recruiter-facing pages', () => {
     expect(html).toContain('aria-expanded="false"')
     expect(html).toContain('aria-live="polite"')
   })
-  it('shows only independent Vue evidence for frontend/independent filters', async () => {
+  it('shows independent frontend work separately from professional contributions', async () => {
     const { html } = await renderPage('/work?category=frontend&type=independent')
     expect(html).toContain('Independent Portfolio Project')
     expect(html).toContain('Vue.js Developer Portfolio')
     expect(html).not.toContain('/work/telemedicine-workflows')
+  })
+  it.each([
+    ['payment-gateway-package', 'Independent Library / Package', 'View package'],
+    ['employee-self-assessment', 'Independent Application', 'Open app (sign-in)'],
+    ['flutter-engineering-guide', 'Engineering Writing', 'Read guide'],
+    ['qr-vcard', 'Independent Application', 'Open app (sign-in)'],
+  ])('exposes the source and correct resource type for %s', async (slug, kind, action) => {
+    const project = publicProjects.find((item) => item.slug === slug)!
+    expect(project.repository).toBeTruthy()
+    expect(project.resource?.url).toMatch(/^https:\/\//)
+    expect(project.liveDemo).toBeNull()
+    for (const path of ['/', '/work?type=independent', `/work/${slug}`]) {
+      const { html } = await renderPage(path)
+      expect(html).toContain(kind)
+      expect(html).toContain(`href="${project.repository}"`)
+      expect(html).toContain(`href="${project.resource!.url}"`)
+      expect(html).toContain(action)
+      expect(html).not.toContain('Live demo')
+    }
   })
   it('includes anonymized professional web maintenance in frontend filters', async () => {
     const { html } = await renderPage('/work?category=frontend&type=professional')

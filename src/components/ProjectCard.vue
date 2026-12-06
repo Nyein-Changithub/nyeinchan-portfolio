@@ -13,6 +13,9 @@ defineProps<{ project: Project; index: number }>()
         {{ projectLabels[project.type]
         }}<span v-if="project.status === 'Ongoing in CV'"> · Ongoing in CV</span>
       </p>
+      <p v-if="project.independentKind" class="compact-project-kind">
+        {{ project.independentKind }}
+      </p>
       <h3>{{ project.title }}</h3>
       <p class="compact-project-description">{{ project.summary }}</p>
       <div class="tag-list" aria-label="Technologies">
@@ -34,6 +37,14 @@ defineProps<{ project: Project; index: number }>()
           >Live demo <AppIcon name="external" :size="15"
         /></a>
         <a
+          v-if="project.type === 'independent' && project.resource"
+          :href="project.resource.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-link"
+          >{{ project.resource.label }} <AppIcon name="external" :size="15"
+        /></a>
+        <a
           v-if="project.type === 'independent' && project.repository"
           :href="project.repository"
           target="_blank"
@@ -47,6 +58,7 @@ defineProps<{ project: Project; index: number }>()
         <summary>Role &amp; scope</summary>
         <p><strong>My role:</strong> {{ project.role }}</p>
         <p>{{ project.disclosure }}</p>
+        <p v-if="project.resource">{{ project.resource.note }}</p>
       </details>
     </div>
   </article>
