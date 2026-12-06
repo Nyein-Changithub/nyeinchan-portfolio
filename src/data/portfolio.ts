@@ -39,48 +39,48 @@ export const proofPoints = [
 export const engineeringEvidence = [
   {
     title: 'Backend APIs & business logic',
-    basis: 'CV-reported skills and contributions',
+    summary: 'API endpoints, access control, and business workflows',
     detail:
       'Laravel REST APIs, authentication, authorization, request validation, and role / permission management.',
   },
   {
     title: 'Relational data & transactions',
-    basis: 'CV-reported skills and contributions',
+    summary: 'MySQL schemas, relationships, and transactional updates',
     detail:
       'MySQL database design, relational modeling, and database transactions. Project-specific locking rules are not disclosed.',
   },
   {
     title: 'Queues & real-time communication',
-    basis: 'Professional contribution',
+    summary: 'Background jobs, scheduled tasks, and live updates',
     detail: 'Redis, Laravel queues, jobs, scheduler, Reverb, and WebSocket-based workflows.',
   },
   {
     title: 'Third-party integrations',
-    basis: 'Professional contribution',
+    summary: 'External APIs, notifications, video, and media storage',
     detail:
       'External hotel APIs, OneSignal push notifications, ZEGOCLOUD audio / video integration, Cloudflare image uploads, and R2 object storage.',
   },
   {
     title: 'Server setup & deployment',
-    basis: 'CV-reported experience',
+    summary: 'Linux environments, application setup, and deployment',
     detail:
       'Linux / Ubuntu, DigitalOcean Droplets, application environment configuration, basic server deployment, and object storage integration.',
   },
   {
     title: 'Flutter apps & store releases',
-    basis: 'Professional contribution',
+    summary: 'Mobile features, API integration, and release contributions',
     detail:
       'Flutter features and API integration, Google Play publishing, and participation in Apple App Store releases.',
   },
   {
     title: 'Production maintenance',
-    basis: 'Professional contribution',
+    summary: 'Feature updates and fixes in existing applications',
     detail:
       'Feature updates and maintenance within existing booking, commerce, and mobile codebases.',
   },
   {
     title: 'Git & delivery workflows',
-    basis: 'CV-reported skills',
+    summary: 'Version control, team collaboration, and CI/CD configuration',
     detail:
       'Git-based collaboration using GitHub, Bitbucket, and company-owned Git servers (Gitea), CI/CD pipeline configuration, application version updates, and release preparation.',
   },
@@ -246,8 +246,23 @@ export interface EducationEntry {
   institution: string
   period: string
   status: 'Completed' | 'In progress'
+  skills?: string
 }
-export const education: EducationEntry[] = []
+export const education: EducationEntry[] = [
+  {
+    qualification: 'Professional Web Developer Course',
+    institution: 'Fairway Technology',
+    period: 'March–June 2023',
+    status: 'Completed',
+    skills: 'HTML, CSS, JavaScript, Bootstrap, jQuery, MySQL, PHP, Laravel',
+  },
+  {
+    qualification: 'Bachelor of Arts (Myanmar)',
+    institution: 'Magway University',
+    period: '2019',
+    status: 'Completed',
+  },
+]
 
 export const about = {
   introduction: 'Backend foundations. Connected applications.',

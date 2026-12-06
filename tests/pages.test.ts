@@ -123,8 +123,13 @@ describe('recruiter-facing pages', () => {
     for (const id of ids) expect(html.match(new RegExp(`id="${id}"`, 'g'))).toHaveLength(1)
     expect(html).toContain('Backend foundations. Connected applications.')
     expect(html).toContain('Engineering &amp; delivery')
-    expect(html).toContain('Ask about education')
-    expect(html).not.toMatch(/IBM|Bachelor|Master of|university|graduated/i)
+    expect(html).toContain('Education &amp; Training')
+    expect(html).toContain('Professional Web Developer Course')
+    expect(html).toContain('Fairway Technology · March–June 2023')
+    expect(html).toContain('Bachelor of Arts (Myanmar)')
+    expect(html).toContain('Magway University · 2019')
+    expect(html).not.toContain('Ask about education')
+    expect(html).not.toMatch(/IBM|Master of/i)
   })
   it('renders only supplied education entries and keeps the enquiry fallback honest', async () => {
     education.push({
@@ -137,7 +142,7 @@ describe('recruiter-facing pages', () => {
       const { html } = await renderPage('/')
       expect(html).toContain('Verified qualification fixture')
       expect(html).toContain('Verified institution fixture')
-      expect(html).toContain('Completed')
+      expect(html).toContain('Test period')
       expect(html).not.toContain('Ask about education')
     } finally {
       education.pop()

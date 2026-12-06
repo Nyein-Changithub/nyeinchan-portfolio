@@ -257,9 +257,9 @@ const featuredProjects = publicProjects
     <section id="engineering" class="shell section-space">
       <SectionHeading
         number="04 / A"
-        eyebrow="Engineering evidence"
+        eyebrow="How I contribute"
         title="Engineering & delivery"
-        description="Backend, infrastructure, integrations, and mobile delivery across projects."
+        description="My contribution across the delivery lifecycle: data design, APIs, integrations, deployment, and mobile releases. Expand an area to see the details."
       />
       <div class="principles-strip" aria-label="Working principles">
         <article v-for="principle in workingPrinciples" :key="principle.title">
@@ -273,7 +273,7 @@ const featuredProjects = publicProjects
             <summary>
               <span
                 ><strong>{{ item.title }}</strong
-                ><small>{{ item.basis }}</small></span
+                ><small>{{ item.summary }}</small></span
               ><AppIcon name="chevron" :size="18" />
             </summary>
             <p>{{ item.detail }}</p>
@@ -302,7 +302,7 @@ const featuredProjects = publicProjects
     >
       <div class="section-heading">
         <p class="eyebrow"><span class="section-number" aria-hidden="true">05</span> Education</p>
-        <h2 id="education-title">Education & background</h2>
+        <h2 id="education-title">Education &amp; Training</h2>
       </div>
       <div v-if="education.length" class="education-list">
         <article
@@ -310,11 +310,10 @@ const featuredProjects = publicProjects
           :key="`${entry.institution}-${entry.qualification}`"
           class="education-card"
         >
-          <div class="education-meta">
-            <span>{{ entry.period }}</span><span>{{ entry.status }}</span>
-          </div>
           <h3>{{ entry.qualification }}</h3>
-          <p>{{ entry.institution }}</p>
+          <p>{{ entry.institution }} · {{ entry.period }}</p>
+          <p v-if="entry.skills">{{ entry.skills }}</p>
+          <p v-if="entry.status === 'In progress'">{{ entry.status }}</p>
         </article>
       </div>
       <div v-else class="education-enquiry">
