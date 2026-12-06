@@ -3,7 +3,6 @@ import type { Project } from '../types/portfolio'
 import { projectLabels } from '../data/portfolio'
 import AppIcon from './AppIcon.vue'
 import ProjectVisual from './ProjectVisual.vue'
-import DemoCredentials from './DemoCredentials.vue'
 defineProps<{ project: Project; index: number }>()
 </script>
 <template>
@@ -55,7 +54,6 @@ defineProps<{ project: Project; index: number }>()
           >GitHub <AppIcon name="github" :size="15"
         /></a>
       </div>
-      <DemoCredentials v-if="project.demoAccess" :access="project.demoAccess" />
       <details class="compact-project-scope">
         <summary>Role &amp; scope</summary>
         <p><strong>My role:</strong> {{ project.role }}</p>

@@ -8,7 +8,6 @@ import SectionHeading from '../components/SectionHeading.vue'
 import ProjectCard from '../components/ProjectCard.vue'
 import ContactSection from '../components/ContactSection.vue'
 import CvLinks from '../components/CvLinks.vue'
-import DemoCredentials from '../components/DemoCredentials.vue'
 import {
   about,
   education,
@@ -284,7 +283,6 @@ const independentProjects = publicProjects.filter((project) => project.type === 
                   >{{ project.resource.label }} <AppIcon name="external" :size="15"
                 /></a>
               </div>
-              <DemoCredentials v-if="project.demoAccess" :access="project.demoAccess" />
             </li>
           </ul>
         </div>

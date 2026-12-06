@@ -449,10 +449,14 @@ body {
 }
 .independent-work-list {
   display: grid;
+  align-items: start;
   gap: 14px;
   margin: 20px 0 0;
   padding: 0;
   list-style: none;
+}
+.archive-grid {
+  align-items: start;
 }
 .independent-work-list > li {
   min-width: 0;
@@ -465,49 +469,6 @@ body {
   margin-top: 8px;
   font-size: 1rem;
   overflow-wrap: anywhere;
-}
-.demo-access {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-  font-size: 0.875rem;
-}
-.demo-access summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  color: var(--cyan);
-  cursor: pointer;
-  font-weight: 600;
-}
-.demo-access summary:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 3px;
-}
-.demo-access dl {
-  display: grid;
-  gap: 10px;
-  margin: 12px 0;
-}
-.demo-access dt,
-.demo-access > p {
-  color: var(--text-secondary);
-}
-.demo-access dd {
-  margin: 4px 0 0;
-  overflow-wrap: anywhere;
-}
-.demo-access code {
-  user-select: all;
-}
-.demo-access > p {
-  font-size: 0.8125rem;
-  line-height: 1.65;
-}
-.demo-access > button {
-  margin-top: 12px;
-  white-space: normal;
 }
 .independent-work-list .compact-project-actions {
   flex-wrap: wrap;

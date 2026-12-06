@@ -268,21 +268,17 @@ describe('recruiter-facing pages', () => {
     expect(html).not.toContain('Vue.js')
   })
   it.each(['employee-self-assessment', 'qr-vcard'])(
-    'shows only the isolated public demo access for %s',
+    'keeps demo sign-in on the application instead of portfolio cards for %s',
     async (slug) => {
       const project = publicProjects.find((item) => item.slug === slug)!
       expect(project.resource!.url).toMatch(/\/demo\/login$/)
-      expect(project.demoAccess?.password).toBe('PortfolioDemo2026!')
       for (const path of ['/', '/work?type=independent', `/work/${slug}`]) {
         const { html } = await renderPage(path)
-        expect(html).toContain('Demo credentials')
-        expect(html).toContain('Copy demo credentials')
-        expect(html).toContain('PortfolioDemo2026!')
+        expect(html).not.toContain('Demo credentials')
+        expect(html).not.toContain('Copy demo credentials')
+        expect(html).not.toContain('PortfolioDemo2026!')
         expect(html).toContain(`href="${project.resource!.url}"`)
       }
-      const { html } = await renderPage(`/work/${slug}`)
-      if (slug === 'employee-self-assessment') expect(html).toContain('demo@example.com')
-      else expect(html).toContain('no email is required')
     },
   )
   it('offers recovery for empty category/type combinations', async () => {

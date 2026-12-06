@@ -4,7 +4,6 @@ import { useRoute } from 'vue-router'
 import AppIcon from '../components/AppIcon.vue'
 import ProjectVisual from '../components/ProjectVisual.vue'
 import CaseStudyFlow from '../components/CaseStudyFlow.vue'
-import DemoCredentials from '../components/DemoCredentials.vue'
 import NotFoundView from './NotFoundView.vue'
 import { projectLabels, publicProjects } from '../data/portfolio'
 import { caseStudySections, useCaseStudyNavigation } from '../composables/caseStudyNavigation'
@@ -165,7 +164,6 @@ watch(
             /></a>
           </div>
           <p v-if="project.resource" class="scope-caption">{{ project.resource.note }}</p>
-          <DemoCredentials v-if="project.demoAccess" :access="project.demoAccess" />
         </section>
         <div class="disclosure-note">
           <AppIcon name="layers" :size="18" />
