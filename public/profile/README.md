@@ -1,5 +1,8 @@
 # Developer portrait
 
+`portrait.png` is the owner-supplied `dev-pp.png`, copied unchanged for the hero
+and About portrait. Existing image detection and initials-on-error behavior apply.
+
 Add an owner-approved image named `portrait.webp` (preferred), `portrait.avif`,
 `portrait.jpg`, `portrait.jpeg`, or `portrait.png` here. Vite detects the first
 matching filename in that order at startup/build time. Restart Vite and rebuild

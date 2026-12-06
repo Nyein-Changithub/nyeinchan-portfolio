@@ -64,7 +64,10 @@ describe('recruiter-facing pages', () => {
     expect(hero).toContain('mobile releases')
     expect(html).toContain('Production experience since 2025')
     expect(hero).toContain('portrait-featured')
-    expect(hero).toContain('Nyein Chan Aung initials')
+    if (profile.portraitUrl) {
+      expect(hero).toContain(`src="${profile.portraitUrl}"`)
+      expect(hero).toContain('alt="Portrait of Nyein Chan Aung"')
+    } else expect(hero).toContain('Nyein Chan Aung initials')
     expect(hero).not.toContain('developer-mascot')
     expect(hero).not.toContain('Work at a glance')
     expect(html).not.toContain('View Demo')
